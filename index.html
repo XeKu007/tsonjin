@@ -4533,6 +4533,55 @@ const _homeV3715=R.home;R.home=()=>{_homeV3715();if(isStaff())return;const w=$('
 .v3715c i{font-style:normal;font-size:10.5px;color:var(--mute)}
 .v3715src{font-size:11px;color:var(--mute);opacity:.8;margin:10px 2px 0}`;document.head.appendChild(st);}
 
+/* ===== V37.16: «ҮНЭ, ТООЦОО» товч, нягт — сонгогч = харьцуулах (4 карт), төлбөрийн хувилбар нэг мөрөнд, хариу 3 баганат, бэлэг нэг мөр ===== */
+c15res=function(){const c=C15[ST.c15.i],o=c.o.find(x=>x[0]===ST.c15.m)||c.o[0],k=c.m2?ST.c15.sz:1;
+ let [,nm,up,mon,n,tot,nt]=o;if(c.m2){up=up==null?null:up*k;tot=tot==null?null:tot*k;}
+ const tots=c.o.map(x=>x[5]==null?null:x[5]*k).filter(x=>x!=null),mx=Math.max(...tots),sv=tot!=null&&mx-tot>0.001?mx-tot:0,
+  low=tot!=null&&tots.length>1&&Math.abs(tot-Math.min(...tots))<0.001,pc=up!=null&&tot?Math.round(up/tot*100):null;
+ const cells=[];
+ if(up!=null&&up!==tot)cells.push([mon?'Эхний төлбөр':'Урьдчилгаа',sm15(up)]);
+ if(mon)cells.push(['Сар бүр',`${sm15(mon)}<small> × ${n}</small>`]);
+ if(c.m2)cells.push(['1 м²',o[5]+' сая ₮']);
+ const notes=[nt,c.sold?'80 нэгж бүгд зарагдсан · дахин худалдах нэгжийг лавлана':''].filter(Boolean);
+ return`<div class="v3716r"><div class="v3716rh"><b>${c.e} ${c.n} · ${nm}${c.m2?` · ${k} м²`:''}</b>${c.sold?'<em class="so">Зарагдсан</em>':low?'<em>Хамгийн хямд</em>':''}</div>
+  <small class="v3716meta">${c.sz} · ${c.st} · ${c.why}</small>
+  <div class="v3716g">${cells.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}<div class="tot"><small>Нийт</small><strong>${tot==null?'Үнэлгээгээр':sm15(tot)}</strong></div></div>
+  ${pc!=null&&pc<100?`<div class="v3715bar"><i style="width:${pc}%"></i></div>`:''}
+  ${sv||pc!=null&&pc<100||notes.length?`<p class="v3716nt">${[pc!=null&&pc<100?`Эхний төлбөр ${pc}%`:'',sv?`<span class="ok">✓ ${sm15(sv)} хямд</span>`:'',...notes].filter(Boolean).join(' · ')}</p>`:''}
+  <div class="v3716a"><button class="btn" data-act="c15req">📩 Энэ тооцоогоор хүсэлт илгээх</button><a class="btn l" href="tel:${c.tel.replace('-','')}" aria-label="Залгах ${c.tel}">📞</a></div></div>`;};
+c15html=function(){const c=C15[ST.c15.i];if(!c.o.find(x=>x[0]===ST.c15.m))ST.c15.m=c.o[0][0];
+ return`<div class="v3715 v3716">
+ <div class="v3716s">${ORD15.map(k=>{const x=C15[k],b=x.o[0];return`<button data-c37="c15i:${k}" class="${k===ST.c15.i?'on':''}"><span>${x.e}</span><b>${x.n}</b><small>${b[5]}${x.m2?'/м²':''} сая</small><i class="${x.sold?'so':''}">${x.sold?'Зарагдсан':x.st.replace(' (зорилт)','')}</i></button>`;}).join('')}</div>
+ ${c.m2?`<div class="v3716row"><small>Талбай</small>${chip37('c15s',[[20,'20 м²'],[40,'40 м²'],[60,'60 м²'],[80,'80 м²']],ST.c15.sz)}</div>`:''}
+ <div class="v3716row"><small>Төлбөр</small>${chip37('c15m',c.o.map(x=>[x[0],x[1]]),ST.c15.m)}</div>
+ ${c15res()}
+ <button class="v3716gift" data-c37="c15p:${ST.c15.path?0:1}"><span>🎁</span><span><b>Сингл хаус авбал</b> Захад 40 м² бэлэг (84 сая ₮) · 2 хүүхэд сургуульд үнэгүй · цэцэрлэг төлбөргүй</span><i>${ST.c15.path?'˄':'›'}</i></button>${ST.c15.path?g5path():''}
+ <p class="v3715src">Үнэ: tsonjin.com (12-07/08), ТУЗ 11-19 · эцсийн нөхцөл гэрээгээр</p></div>`;};
+{const st=document.createElement('style');st.textContent=`
+.v3716 .v3715src{margin-top:8px}
+.v3716s{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.v3716s button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;cursor:pointer;min-width:0}
+.v3716s button.on{border-color:var(--acc);background:rgba(34,179,108,.12);box-shadow:inset 0 0 0 1px var(--acc)}
+.v3716s span{font-size:18px;line-height:1.1}.v3716s b{font-size:12px;font-weight:600!important;white-space:nowrap}
+.v3716s small{font-size:10.5px;color:var(--acc);white-space:nowrap}.v3716s i{font-style:normal;font-size:9px;color:var(--mute);text-align:center;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px}.v3716s i.so{color:#e5a44d}
+.v3716row{display:flex;align-items:center;gap:8px;margin:9px 0 0;min-width:0}
+.v3716row>small{flex:none;width:42px;font-size:11px;color:var(--mute)}
+.v3716row .v37c{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;flex:1;min-width:0}.v3716row .v37c::-webkit-scrollbar{display:none}
+.v3716row .v37c button{flex:none;white-space:nowrap;padding:6px 11px;font-size:12px}
+.v3716r{margin:10px 0 0;padding:12px 13px;border-radius:16px;background:radial-gradient(120% 90% at 100% 0%,rgba(34,179,108,.14),transparent 60%),var(--card);border:1px solid rgba(34,179,108,.35)}
+.v3716rh{display:flex;justify-content:space-between;align-items:center;gap:8px}.v3716rh b{font-size:13.5px;font-weight:600!important}
+.v3716rh em{font-style:normal;font-size:10px;padding:3px 7px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}.v3716rh em.so{background:rgba(229,164,77,.18);color:#e5a44d}
+.v3716meta{display:block;font-size:11px;color:var(--mute);margin:2px 0 9px}
+.v3716g{display:flex;gap:8px;align-items:flex-end}
+.v3716g>div{flex:1;min-width:0}.v3716g small{display:block;font-size:10.5px;color:var(--mute)}
+.v3716g b{font-size:14px;font-weight:600!important;white-space:nowrap}.v3716g b small{display:inline;font-size:11px}
+.v3716g .tot{flex:1.4;text-align:right}.v3716g strong{font-size:23px;color:var(--acc);font-weight:600!important;white-space:nowrap}
+.v3716r .v3715bar{margin-top:9px;height:6px}
+.v3716nt{margin:7px 0 0;font-size:11.5px;color:var(--mute);line-height:1.45}.v3716nt .ok{color:var(--acc)}
+.v3716a{display:flex;gap:8px;margin-top:11px}.v3716a .btn{margin:0}.v3716a .btn:first-child{flex:1}.v3716a .btn.l{flex:none;width:48px;padding:0;display:grid;place-items:center}
+.v3716gift{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:10px 12px;border-radius:14px;border:1px dashed rgba(232,196,106,.45);background:rgba(232,196,106,.06);color:inherit;font:inherit;font-size:12px;line-height:1.4;text-align:left;cursor:pointer}
+.v3716gift>span:first-child{font-size:20px}.v3716gift b{font-weight:600!important;color:#e8c46a}.v3716gift i{font-style:normal;margin-left:auto;font-size:16px;color:var(--mute)}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
