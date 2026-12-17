@@ -4689,6 +4689,29 @@ bundle3718=function(){const h=ST.c15.i==='house'&&ST.c15.m==='f10'?550:650,r=252
 .v3719chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .v3719chips span{font-size:11.5px;padding:4px 9px;border-radius:9px;background:rgba(255,255,255,.06)}.v3719chips .ok{background:rgba(34,179,108,.16);color:var(--acc);font-weight:600}`;document.head.appendChild(st);}
 
+/* ===== V37.20: «ҮНЭ, ТООЦОО» ойлгомж — гол цэгүүдэд богино үг буцааж нэмэв (Эхний төлбөр, зураасны тайлбар, бэлэг, багцын нэрс), төлбөрийн мөрийн хоёр зах бүдгэрнэ ===== */
+C15.house.gift=`<b class="v3719gt">Хаус авбал үнэгүй:</b><span class="v3719gf">${L('zakh')}<b>Зах 40 м²</b></span><span class="v3719gf">🎓<b>2 хүүхэд сургууль</b></span><span class="v3719gf">🧸<b>Цэцэрлэг</b></span>`;
+C15.zakh.gift=`<b class="v3719gt">Хаус авбал үнэгүй:</b><span class="v3719gf">${L('zakh')}<b>Зах 40 м² талбай</b></span>`;
+const _c15resV3720=c15res;c15res=function(){return _c15resV3720()
+ .replace(/<small>Эхэнд<\/small>/,'<small>Эхний төлбөр</small>')
+ .replace(/(<div class="v3719bar"><i style="width:)(\d+)(%"><\/i><span>)\d+%(<\/span>)/,'$1$2$3эхний төлбөр $2%$4');};
+bundle3718=function(){const h=ST.c15.i==='house'&&ST.c15.m==='f10'?550:650,r=252,z=84,sep=h+r+z,tot=h+r,p=x=>(x/sep*100).toFixed(1)+'%';
+ return`<div class="v3718 v3719b"><div class="v3720h"><b>Хаус + Ресорт + Зах хамт авбал</b><small>${h===550?'эхний 10 айлын':'бэлэн'} үнээр</small></div>
+ <div class="v3719seg"><i class="h" style="width:${p(h)}"></i><i class="r" style="width:${p(r)}"></i><i class="z" style="width:${p(z)}"></i></div>
+ <div class="v3719lg"><span><i class="h"></i>Хаус ${h}</span><span><i class="r"></i>Ресорт ${r}</span><span><i class="z"></i>Зах <s>${z}</s> 0 <em>бэлэг</em></span></div>
+ <div class="v3718t"><span>Нийт</span><strong>${sm15(tot)}</strong></div>
+ <div class="v3719chips"><span class="ok">${z} сая хэмнэнэ</span><span>Эхний төлбөр 130 саяас</span></div></div>`;};
+const _homeV3720=R.home;R.home=()=>{_homeV3720();document.querySelectorAll('#bd .v3716row .v37c').forEach(c=>{const f=()=>c.classList.toggle('st',c.scrollLeft<=4);f();c.addEventListener('scroll',f,{passive:true});});};
+{const st=document.createElement('style');st.textContent=`
+.v3716row .v37c{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 82%,transparent)}
+.v3716row .v37c.st{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.v3716row .v37c.end:not(.st){-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
+.v3716row .v37c.st.end{-webkit-mask-image:none;mask-image:none}
+.v3719bar span{white-space:nowrap}
+.v3716gift{position:relative;padding-right:30px!important}.v3716gift>i{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.v3720h{margin-bottom:9px}.v3720h b{display:block;font-size:13px;font-weight:600!important}.v3720h small{font-size:10.5px;color:var(--mute)}
+.v3719lg em{font-style:normal;font-size:10px;color:#e8c46a;margin-left:2px}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
