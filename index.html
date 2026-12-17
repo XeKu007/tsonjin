@@ -4712,6 +4712,26 @@ const _homeV3720=R.home;R.home=()=>{_homeV3720();document.querySelectorAll('#bd 
 .v3720h{margin-bottom:9px}.v3720h b{display:block;font-size:13px;font-weight:600!important}.v3720h small{font-size:10.5px;color:var(--mute)}
 .v3719lg em{font-style:normal;font-size:10px;color:#e8c46a;margin-left:2px}`;document.head.appendChild(st);}
 
+/* ===== V37.21: «ҮНЭ, ТООЦОО» — ойлгуулах тайлбар: алхмын заавар, бэлэн үед «Нэг дор төлнө», бэлгийн гарчиг тусдаа мөрөнд, багцад нэгж + тайлбар ===== */
+C15.house.gift=`<b class="v3719gt">🎁 Сингл хаус авбал үнэгүй авна:</b><span class="v3719gf">${L('zakh')}<b>Зах 40 м² талбай</b></span><span class="v3719gf">🎓<b>2 хүүхэд сургуульд</b></span><span class="v3719gf">🧸<b>Цэцэрлэг</b></span>`;
+C15.zakh.gift=`<b class="v3719gt">🎁 Сингл хаус авбал үнэгүй авна:</b><span class="v3719gf">${L('zakh')}<b>Зах 40 м² талбай (84 сая ₮)</b></span>`;
+const _c15resV3721=c15res;c15res=function(){const c=C15[ST.c15.i];let s=_c15resV3721();
+ s=s.replace('<div class="v3716g"><div class="tot">',`<div class="v3716g"><div class="lf"><small>Төлөх хэлбэр</small><b>Нэг дор, бүтэн</b></div><div class="tot">`);
+ return s;};
+const _c15htmlV3721=c15html;c15html=function(){return _c15htmlV3721().replace('<div class="v3716s">','<p class="v3721hint"><b>①</b> Юу авахаа сонго <b>②</b> Яаж төлөхөө сонго → үнэ доор гарна</p><div class="v3716s">');};
+bundle3718=function(){const h=ST.c15.i==='house'&&ST.c15.m==='f10'?550:650,r=252,z=84,sep=h+r+z,tot=h+r,p=x=>(x/sep*100).toFixed(1)+'%';
+ return`<div class="v3718 v3719b"><div class="v3720h"><b>Хаус + Ресорт + Зах хамт авбал</b><small>${h===550?'Эхний 10 айлын':'Бэлэн'} үнээр тооцов · дүн сая ₮-өөр</small></div>
+ <div class="v3719seg"><i class="h" style="width:${p(h)}"></i><i class="r" style="width:${p(r)}"></i><i class="z" style="width:${p(z)}"></i></div>
+ <div class="v3719lg"><span><i class="h"></i>Хаус ${h}</span><span><i class="r"></i>Ресорт ${r}</span><span><i class="z"></i>Зах <s>${z}</s> 0 <em>бэлэг</em></span></div>
+ <div class="v3718t"><span>Нийт төлөх</span><strong>${sm15(tot)}</strong></div>
+ <p class="v3721n">Тус тусад нь авбал ${sm15(sep)} болно. Зах бэлэг тул <b class="ok">${z} сая ₮ хэмнэнэ</b>.</p>
+ <p class="v3721n">Хамгийн бага эхний төлбөр <b>130 сая ₮</b> — хаусыг ногоон зээлээр авбал.</p></div>`;};
+{const st=document.createElement('style');st.textContent=`
+.v3721hint{margin:0 0 8px;font-size:11.5px;color:var(--mute)}.v3721hint b{color:var(--acc);font-weight:600!important}
+.v3716gift .v3719gt{flex-basis:100%;margin-bottom:2px}
+.v3719r .v3716g .lf{display:flex;flex-direction:column;gap:2px}.v3719r .v3716g .lf b{font-size:14px}
+.v3721n{margin:5px 0 0;font-size:12px;color:var(--mute);line-height:1.45}.v3721n b{color:#dfe9e3;font-weight:600!important}.v3721n .ok{color:var(--acc)}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
