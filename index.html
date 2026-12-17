@@ -4375,6 +4375,56 @@ const _homeV3711=R.home;R.home=()=>{_homeV3711();init3711();};
 .v3712h{font-size:12px;color:rgba(255,255,255,.7);display:flex;gap:10px;align-items:center}
 .v3712n{padding:3px 9px;border-radius:9px;background:rgba(255,255,255,.12);color:#fff}`;document.head.appendChild(st);}
 
+/* ===== V37.13: ПОСТЕРЫН ДЭЛГЭРЭНГҮЙ ХУУДАС — дээр том зураг, доор мэдээлэл, үнэ, нөхцөл, хамгийн доор «Авах» хэсэг + доод талын «Авах» товч ===== */
+ST.pdo={};ST.pdreq={};
+const TEL3713={house:'8022-6060',town:'8022-6060',zakh:'8651-6060',resort:'8648-6060',school:'7282-6060',kg:'9534-7097'};
+const TOWN3713={k:'town',n:'Таунхаус',nm:'Таунхаус · Баатрууд хотхон',co:'80 айл · 100 м² · 8 эгнээ × 10',mp:'town',sold:true,
+ f:['80 айл · 100 м² · 8 эгнээ × 10 (BOORCHI, ZELME, SUBUTAI, BELGUTEI, MUKHULAI, JELME, KHASAR, TEMUGE)','Дулаан зогсоол · 2 машин','Өөрийн газар','2026-05-27: 60 айл (8 блок) улсын комиссоор орсон','tsonjin.com дээр 80 нэгж бүгд зарагдсан'],
+ p:[['100% бэлэн','400 сая ₮'],['Ногоон зээл: урьдчилгаа','80 сая ₮'],['Лизинг 24 сар','200 сая + 8.33 сая × 24'],['Бартер','зах зээлийн үнээр']]};
+C37.pdo=v=>{const [k,i]=v.split('.');ST.pdo[k]=+i;};
+A37.pdbuy=d=>{const k=d.k,g=k==='town'?TOWN3713:G5.find(x=>x.k===k),o=g.p[ST.pdo[k]||0];ST.pdreq[k]=true;
+ CH.sales.m.push({w:'sys',t:`🛒 Авах хүсэлт · ${g.nm} · ${o[0]} (${o[1]})`});toast('🛒 Хүсэлт илгээгдлээ · борлуулагч тантай холбогдоно');rr37();};
+A37.pdtop=()=>{const b=$('#v3713buy');if(b)b.scrollIntoView({behavior:'smooth',block:'start'});};
+R.pd=k=>{const town=k==='town',g=town?TOWN3713:G5.find(x=>x.k===k),im=PC3710.find(x=>x[0]===k)[1],b=BN376.find(x=>x.im===im),[lb,pr,old,dc]=PR3710[k];
+ const s=town?'':g5st(k),res=ST.role==='resident',tel=TEL3713[k],free=k==='school'||k==='kg',sel=ST.pdo[k]||0;
+ const pill=res&&s?{own:'<em class="v37pl ok">✓ '+g.own+'</em>',gift:'<em class="v37pl gf">🎁 Бэлэн · авах л үлдсэн</em>',wait:'<em class="v37pl wt">⏳ Хүсэлт илгээсэн</em>',todo:''}[s]:'';
+ let buy;
+ if(town)buy=`<div class="warn" style="margin:0 0 10px">80 нэгж бүгд зарагдсан. Сул эсвэл дахин худалдах нэгж гарвал борлуулагч мэдэгдэнэ.</div>
+  <button class="btn" data-go="chat:sales">🔁 Дахин худалдах нэгж лавлах</button>`;
+ else if(res&&s==='own')buy=`<p class="v3713ok">✓ Та энэ зорилгыг эзэмшдэг</p><button class="btn" data-go="${g.dash}">📊 Миний самбар нээх</button>`;
+ else if(res&&s==='wait')buy=`<p class="v3713ok">⏳ Таны хүсэлт шийдэгдэж байна. Хариу ирэхэд мэдэгдэл очно.</p>`;
+ else if(res&&s==='gift'){const [t,sub,cta,to]=NX5[k]();buy=`<p class="v3713ok">${t}</p><p class="note" style="margin:0 0 10px">${sub}</p><button class="btn" ${tgt37(to)}>${cta}</button>`;}
+ else if(free)buy=`<p class="note" style="margin:0 0 10px">${g.pr}</p><button class="btn" data-act="g5enr" data-k="${k}">📝 Бүртгүүлэх хүсэлт</button>`;
+ else buy=`<label class="f">Төлбөрийн хувилбар</label>${chip37('pdo',g.p.map((x,i)=>[k+'.'+i,x[0]]),k+'.'+sel)}
+  <div class="v3713sel"><span>${g.p[sel][0]}</span><b>${g.p[sel][1]}</b></div>
+  ${ST.pdreq[k]?'<p class="v3713ok">✓ Авах хүсэлт илгээсэн · борлуулагч холбогдоно</p>':''}
+  <button class="btn" data-act="pdbuy" data-k="${k}">🛒 ${ST.pdreq[k]?'Дахин илгээх':'Авах хүсэлт илгээх'}</button>`;
+ show(g.n,`<div class="v3713h" style="background-image:url(${IMG376[im]})"><div class="v379tx"><small>ЦОНЖИН КИБЕР СИТИ</small><h1>${b.t}</h1><span>${b.s}</span><b>${b.h}</b><div class="v379ch">${b.ch.map((c,i)=>`<i class="${i?'':'g'}">${c}</i>`).join('')}</div></div>${dc?`<em class="${dc==='Зарагдсан'?'so':''}">${dc}</em>`:''}</div>`+
+ `<div class="v3713p"><div><small>${lb}</small><span class="v3710p"><strong>${pr}</strong>${old?`<s>${old}</s>`:''}</span></div>${pill}</div>`+
+ sh378('Мэдээлэл',g.co)+`<div class="sec"><ul class="ck">${g.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`+
+ sh378('Үнэ, нөхцөл','tsonjin.com · ТУЗ-ын шийдвэр')+`<div class="sec">${kv(g.p)}</div>`+
+ `<div class="sec">${srow('🧩',MPL[g.mp][3]+' · мини-програм',`data-go="mp:${g.mp}"`)}${srow('🗺','Хотын зураг дээр харах','data-tab2="city"')}${srow('💬','Борлуулагчаас асуух','data-go="chat:sales"')}</div>`+
+ `<div id="v3713buy">${sh378(town?'Лавлах':free?'Бүртгүүлэх':'Авах',town?'Бүх нэгж зарагдсан':free?'Хүсэлт илгээхэд сургууль, цэцэрлэг холбогдоно':'Хувилбараа сонгоод хүсэлт илгээнэ үү')}<div class="sec v3713b">${buy}
+ <div class="v31b2"><button class="btn l" data-go="chat:sales">🗓 Үзлэг товлох</button><a class="btn l" href="tel:${tel.replace('-','')}">📞 ${tel}</a></div></div></div>`+
+ `<div class="v3713bar"><div><small>${lb}</small><strong>${pr}</strong></div><button data-act="pdtop">${town?'Лавлах ›':free?'Бүртгүүлэх ›':'Авах ›'}</button></div>`,{back:true});};
+/* Постер карт → энэ хуудас */
+const _postersV3713=posters3710;posters3710=()=>_postersV3713().replace(/data-go="(?:g5:(\w+)|mp:town)"/g,(m,k)=>`data-go="pd:${k||'town'}"`);
+{const st=document.createElement('style');st.textContent=`
+.v3713h{position:relative;height:300px;margin:0 0 0;background-size:cover;background-position:center}
+.v3713h::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,12,.92) 0%,rgba(8,14,12,.68) 32%,rgba(8,14,12,.1) 62%,rgba(8,14,12,0) 78%,var(--bg) 100%)}
+.v3713h .v379tx{padding:16px 16px 0;padding-right:64px}.v3713h .v379tx h1{font-size:28px}.v3713h .v379ch{margin-right:-50px}
+.v3713h em{position:absolute;top:14px;right:14px;z-index:3;font-style:normal;font-size:13px;font-weight:700;padding:5px 10px;border-radius:10px;background:var(--acc);color:#fff}
+.v3713h em.so{background:rgba(8,14,12,.75);border:1px solid rgba(255,255,255,.35)}
+.v3713p{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-6px 10px 4px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);position:relative;z-index:2}
+.v3713p small{display:block;font-size:11px;color:var(--mute)}.v3713p .v3710p strong{font-size:22px}
+.v3713b .v30c,.v3713b .v37chip{margin-bottom:8px}
+.v3713sel{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;margin:4px 0 10px;border-radius:12px;background:rgba(34,179,108,.1);border:1px solid rgba(34,179,108,.3);font-size:13px}.v3713sel b{color:var(--acc);text-align:right}
+.v3713ok{margin:0 0 10px;font-size:13.5px;color:var(--acc)}
+.v3713b .v31b2{margin-top:8px}
+.v3713bar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(14,20,17,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.v3713bar small{display:block;font-size:10.5px;color:var(--mute)}.v3713bar strong{font-size:17px;color:var(--acc);font-weight:600!important}.v3713bar strong small{display:inline;font-size:11px;color:inherit}
+.v3713bar button{border:0;border-radius:12px;padding:11px 22px;font:inherit;font-size:14px;font-weight:600;background:var(--acc);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(34,179,108,.35)}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
