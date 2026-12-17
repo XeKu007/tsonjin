@@ -4088,7 +4088,7 @@ const _chatsV373=R.chats;R.chats=()=>{_chatsV373();const bd=$('#bd'),g=ST.cseg==
  const sg=document.createElement('div');sg.className='v373s';
  sg.innerHTML=`<button data-cseg="chat" class="${g?'':'on'}">Чат${uc?`<i>${uc}</i>`:''}</button><button data-cseg="grp" class="${g?'on':''}">Групп${ug?`<i>${ug}</i>`:''}</button>`;
  bd.prepend(sg);};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-cseg]');if(!b)return;e.stopPropagation();e.preventDefault();ST.cseg=b.dataset.cseg;$('#bd').scrollTop=0;R.chats();},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cseg]');if(!b)return;e.stopPropagation();e.preventDefault();ST.cseg=b.dataset.cseg;$('#bd').scrollTop=0;stack.at(-1)?.[0]==='contacts'?R.contacts():R.chats();},true);
 /* Групп үүсгэсний дараа буцахад «Групп» хэсэг нээлттэй байна */
 const _newgroupV373=R.newgroup;R.newgroup=(...a)=>{ST.cseg='grp';return _newgroupV373(...a);};
 {const st=document.createElement('style');st.textContent=`
@@ -4099,6 +4099,19 @@ const _newgroupV373=R.newgroup;R.newgroup=(...a)=>{ST.cseg='grp';return _newgrou
 .v373n{font-weight:400;font-size:12px;opacity:.55;margin-left:6px;white-space:nowrap}
 .v373e{text-align:center;padding:56px 24px 24px;opacity:.9}.v373e>div{font-size:44px;opacity:.5}.v373e b{display:block;font-size:17px;margin:10px 0 4px;opacity:.75}.v373e p{font-size:13.5px;opacity:.6;margin:0 0 16px}
 .v373e button{border:0;border-radius:14px;padding:12px 20px;font:inherit;font-weight:600;background:rgba(255,255,255,.1);color:inherit;cursor:pointer}`;document.head.appendChild(st);}
+
+/* ===== V37.4: ХАРИЛЦАГЧ (хайлт) дэлгэц «Чат | Групп» сэлгэгчтэй — чат жагсаалттай нэг төлөв (ST.cseg) ===== */
+const grpVisible=k=>{const c=CH[k];if(!isGrpChat(k))return false;if(isAil()&&AL()==='kid')return false;if(c.nbm)return nbOK();if(k==='team')return isStaff();return true;};
+const segHtml=g=>`<div class="v373s"><button data-cseg="chat" class="${g?'':'on'}">Чат</button><button data-cseg="grp" class="${g?'on':''}">Групп</button></div>`;
+const _contactsV374=R.contacts;R.contacts=()=>{_contactsV374();const bd=$('#bd'),g=ST.cseg==='grp';
+ if(g){const sr=bd.querySelector('.sr'),ks=Object.keys(CH).filter(grpVisible),kid=isAil()&&AL()==='kid';
+  bd.innerHTML='';if(sr)bd.appendChild(sr);
+  bd.insertAdjacentHTML('beforeend',(kid||!ks.length?'':row('➕','s','Групп үүсгэх',nbOK()?'Хөршүүд, блок, СӨХ':isStaff()?'Ажлын баг':'Борлуулагч, туслах','','data-go="newgroup"'))+
+   (ks.length?`<div class="lbl">Миний группүүд</div>`+ks.map(k=>{const c=CH[k],n=grpCnt(k);return row(c.e,c.c,esc(c.n)+(n?`<span class="v373n">👥 ${n}</span>`:''),esc(c.fixnote||(c.nbm?c.nbm.map(x=>NB[x].n).join(', ')+', Та':(c.grp||[]).join(', '))),'',`data-go="chat:${k}"`,ST.unread[k]);}).join('')
+   :`<div class="v373e"><div>👥</div><b>${kid?'Хүүхдийн түвшинд групп чат алга':'Групп байхгүй байна'}</b><p>${kid?'Сургууль, цэцэрлэгийн мэдээ «Чат» хэсэгт ирнэ.':ST.role==='guest'?'Айл болсны дараа хотхоны болон блокийн группт автоматаар нэгдэнэ.':'Шинэ групп үүсгэж хөршүүд, хамтран ажиллагсдаа урина уу.'}</p>${kid?'':'<button data-go="newgroup">＋ Групп үүсгэх</button>'}</div>`));}
+ else{bd.querySelectorAll('.row').forEach(r=>{const go=r.dataset.go||'',m=go.match(/^chat:(.+)$/);if(go==='newgroup'||(m&&isGrpChat(m[1])))r.remove();});
+  bd.querySelectorAll('.lbl').forEach(l=>{if(l.textContent==='Миний блок, групп, хариуцагч')l.textContent='Миний хариуцагч';});}
+ bd.insertAdjacentHTML('afterbegin',segHtml(g));};
 
 setTab('chats');
 }
