@@ -4207,6 +4207,45 @@ const _homeV376=R.home;R.home=()=>{_homeV376();if(isStaff())return;const bd=$('#
 .v376im .lg{display:none!important}
 .v376im em,.v376im u{z-index:1}`;document.head.appendChild(st);}
 
+/* ===== V37.8: НҮҮР дэлгэцийг цэгцлэв — давхардлыг авч, үнийн 3 хэрэгслийг нэг сэлгэгчид, үйлдлүүдийг товчлуурын торонд, гарчгийг нэг загвартай ===== */
+let pz378='path';
+const sh378=(t,s,r='')=>`<div class="v376sh"><div><i></i><div><h2>${t}</h2>${s?`<small>${s}</small>`:''}</div></div>${r}</div>`;
+const _homeV378=R.home;R.home=()=>{_homeV378();if(isStaff())return;const bd=$('#bd'),K=[...bd.children];
+ const lb=t=>K.find(e=>e.classList.contains('lbl')&&e.textContent.trim().startsWith(t));
+ const grab=l=>{const a=[];if(!l)return a;let n=l.nextElementSibling;while(n&&!n.classList.contains('lbl')&&!n.classList.contains('v31sh')&&!n.classList.contains('v376sh')){a.push(n);n=n.nextElementSibling;}l.remove();return a;};
+ if(bd.querySelector('.v376hero')){/* --- Зочин --- */
+  bd.querySelectorAll(':scope > .v37next,:scope > .v31sh').forEach(e=>e.remove());/* баннерын 2-р слайдтай давхардсан «Хамгийн дөт зам» */
+  const path=grab(lb('ҮНИЙН ЗАМ')).filter(e=>!e.classList.contains('v37proof')),cmp=grab(lb('Харьцуулах')),calc=grab(lb('🧮')),view=grab(lb('Үзэх')),inv=grab(lb('Найзаа урих')),news=grab(lb('Хотын мэдээ'));
+  const proof=bd.querySelector(':scope > .v37proof'),note=[...bd.querySelectorAll(':scope > .sec')].find(e=>e.textContent.trim().startsWith('Үнэ tsonjin.com'));
+  const rows=[...view,...inv,...news].filter(e=>e.matches('button.row')),dup=/Захын талбай|Ресортын өрөө|^Сингл хаус$/;
+  const T=[];rows.forEach(r=>{const b=r.querySelector('.tx b')?.textContent.trim()||'';if(dup.test(b))return r.remove();if(!r.classList.contains('sm'))return;
+   const t=document.createElement('button');t.className='v378t';[...r.attributes].forEach(a=>{if(a.name.startsWith('data-'))t.setAttribute(a.name,a.value);});
+   t.innerHTML=`<span>${r.querySelector('.av')?.innerHTML||''}</span><b>${{'Загвар байшингийн 3D аялал':'3D аялал','Хотын зураг · сул нэгж сонгох':'Хотын зураг','Урилгын холбоос хуваалцах':'Найзаа урих','Мини-програмууд':'Мини-програм'}[b]||b}</b>`;T.push(t);r.remove();});
+  const ask=document.createElement('button');ask.className='v378t';ask.dataset.go='chat:sales';ask.innerHTML='<span>💬</span><b>Борлуулагч</b>';T.splice(1,0,ask);const nt=document.createElement('button');nt.className='v378t';nt.dataset.go='notif';nt.innerHTML='<span>🔔</span><b>Мэдэгдэл</b>';T.push(nt);
+  const gr=bd.querySelector(':scope > .v376gr'),q=document.createElement('div');q.className='v378q';T.forEach(t=>q.appendChild(t));gr.after(q);
+  /* Үнэ, тооцоо — нэг сэлгэгч */
+  const P={path,cmp,calc},w=document.createElement('div');w.className='v378p';
+  w.innerHTML=sh378('Үнэ, тооцоо','5/5 хүртэлх зам, харьцуулалт, төлбөрийн хувилбар')+`<div class="v373s v378s">${[['path','Үнийн зам'],['cmp','Харьцуулах'],['calc','Тооцоолуур']].map(([k,n])=>`<button data-pz="${k}" class="${pz378===k?'on':''}">${n}</button>`).join('')}</div>`;
+  Object.entries(P).forEach(([k,a])=>a.forEach(e=>{e.dataset.pzb=k;e.hidden=k!==pz378;w.appendChild(e);}));q.after(w);
+  let at=w;if(proof){w.after(proof);at=proof;}
+  const nw=news.filter(e=>e.isConnected);if(nw.length){const h=document.createElement('div');h.innerHTML=sh378('Хотын мэдээ','Хаус, Зах, Ресорт, сургууль, цэцэрлэгийн шинэ мэдээ');const hh=h.firstChild;at.after(hh);let p=hh;nw.forEach(e=>{p.after(e);p=e;});at=p;}
+  if(note){note.classList.add('v378n');bd.appendChild(note);}}
+ /* --- Бүх нүүр: хуучин том үсгэн гарчгийг шинэ загварт --- */
+ bd.querySelectorAll(':scope > .lbl').forEach(l=>{let f=true;l.childNodes.forEach(n=>{if(n.nodeType!==3||!n.textContent.trim())return;const t=n.textContent.toLowerCase();n.textContent=f?t.replace(/\S/,c=>c.toUpperCase()):t;f=false;});const h=document.createElement('div');h.innerHTML=sh378(l.innerHTML);l.replaceWith(h.firstChild);});};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pz]');if(!b)return;e.stopPropagation();e.preventDefault();pz378=b.dataset.pz;
+ const w=b.closest('.v378p');w.querySelectorAll('[data-pz]').forEach(x=>x.classList.toggle('on',x===b));w.querySelectorAll('[data-pzb]').forEach(x=>x.hidden=x.dataset.pzb!==pz378);},true);
+{const st=document.createElement('style');st.textContent=`
+.v378q{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 10px 4px}
+.v378t{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px 9px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;cursor:pointer}
+.v378t>span{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:rgba(34,179,108,.12)}
+.v378t b{font-size:11px;line-height:1.2;text-align:center;font-weight:400!important}
+.v378t:active{transform:scale(.96)}
+.v378s{position:static;margin:0 10px 10px;width:auto;min-width:0;backdrop-filter:none}
+.v378s button{padding:7px 6px;font-size:13px}
+.v378p>.sec{margin-top:0}
+.v376sh h2{text-transform:none}
+.v378n{opacity:.7;font-size:12px}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
