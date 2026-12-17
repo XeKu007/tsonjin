@@ -4304,6 +4304,44 @@ const _homeV3710=R.home;R.home=()=>{_homeV3710();if(isStaff())return;const bd=$(
 .v3710p s{font-size:11.5px;color:var(--mute);white-space:nowrap}
 .v3710go{flex:none;padding:9px 16px;border-radius:12px;background:var(--acc);color:#fff;font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(34,179,108,.3)}`;document.head.appendChild(st);}
 
+/* ===== V37.11: 6 постер — ар араасаа гулсаж нэг нэгээрээ гарч ирдэг карусель (автомат 4.5 сек, цэг, хуруугаар гүйлгэх) + идэвхтэй картын текст дэс дараалан гарч ирнэ ===== */
+let tm3711=null;
+function init3711(){clearTimeout(tm3711);const w=$('#bd .v3710');if(!w||w.dataset.car)return;w.dataset.car=1;
+ const cs=[...w.children],N=cs.length,tr=document.createElement('div');tr.className='v3711tr';cs.forEach(c=>tr.appendChild(c));tr.appendChild(cs[0].cloneNode(true));w.appendChild(tr);
+ const dw=document.createElement('div');dw.className='v376dots v3711d';dw.innerHTML=cs.map((_,i)=>`<button aria-label="${i+1}-р карт"></button>`).join('');w.appendChild(dw);
+ const ds=[...dw.children],all=[...tr.children],D=4500;let pos=0;
+ const act=i=>{all.forEach((c,j)=>c.classList.toggle('on',j===i));};
+ const mv=(p,an=true)=>{tr.classList.toggle('na',!an);pos=p;tr.style.transform=`translateX(-${p*100}%)`;if(!an)void tr.offsetWidth;};
+ const sch=()=>{clearTimeout(tm3711);tm3711=setTimeout(()=>{if(w.isConnected)to(pos+1);},D);};
+ const to=i=>{if(i<0){mv(N,false);act(N);i=N-1;}mv(i);act(i);ds.forEach(d=>d.classList.remove('on'));const a=ds[i%N];void a.offsetWidth;a.classList.add('on');sch();};
+ tr.addEventListener('transitionend',e=>{if(e.target===tr&&pos===N){mv(0,false);all[N].classList.remove('on');all[0].classList.add('on');}});
+ ds.forEach((d,i)=>d.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();to(i);}));
+ let x0=null,sw=false;w.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;sw=false;},{passive:true});
+ w.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){sw=true;to(pos%N+(dx<0?1:-1));}x0=null;});
+ w.addEventListener('click',e=>{if(sw){e.stopPropagation();e.preventDefault();sw=false;}},true);/* гүйлгэхэд карт нээгдэхгүй */
+ act(0);ds[0].classList.add('on');sch();}
+const _homeV3711=R.home;R.home=()=>{_homeV3711();init3711();};
+{const st=document.createElement('style');st.textContent=`
+.v3710{position:relative;display:block;overflow:hidden;border-radius:18px;padding-bottom:22px}
+.v3711tr{display:flex;transition:transform .75s cubic-bezier(.65,0,.35,1)}.v3711tr.na{transition:none}
+.v3711tr>.v3710c{flex:0 0 100%;box-shadow:none}
+.v3711d{bottom:6px!important;left:50%!important;right:auto!important;transform:translateX(-50%)}
+.v3711d button{background:rgba(255,255,255,.25)}
+/* Идэвхтэй карт: зураг бага зэрэг томорч, текст дэс дараалан доороос гарч ирнэ */
+.v3711tr .v3710im{background-size:112%;transition:background-size 5s ease-out}
+.v3711tr .v3710c.on .v3710im{background-size:100%}
+.v3711tr .v379tx>*,.v3711tr .v379ch i,.v3711tr .v3710im em,.v3711tr .v3710ft>*{opacity:0;transform:translateY(12px)}
+.v3711tr .v3710c.on .v379tx>*,.v3711tr .v3710c.on .v379ch i,.v3711tr .v3710c.on .v3710im em,.v3711tr .v3710c.on .v3710ft>*{animation:v3711in .55s cubic-bezier(.2,.7,.3,1) forwards}
+.v3711tr .v3710c.on .v379tx>small{animation-delay:.25s}.v3711tr .v3710c.on .v379tx>h1{animation-delay:.35s}
+.v3711tr .v3710c.on .v379tx>span:not(.v379ch){animation-delay:.45s}.v3711tr .v3710c.on .v379tx>b{animation-delay:.55s}
+.v3711tr .v3710c.on .v379tx>.v379ch{animation:none;opacity:1;transform:none}
+.v3711tr .v3710c.on .v379ch i:nth-child(1){animation-delay:.65s}.v3711tr .v3710c.on .v379ch i:nth-child(2){animation-delay:.72s}
+.v3711tr .v3710c.on .v379ch i:nth-child(3){animation-delay:.79s}.v3711tr .v3710c.on .v379ch i:nth-child(4){animation-delay:.86s}
+.v3711tr .v3710c.on .v3710im em{animation-delay:.9s}
+.v3711tr .v3710c.on .v3710ft>:first-child{animation-delay:.95s}.v3711tr .v3710c.on .v3710ft>:last-child{animation-delay:1.05s}
+@keyframes v3711in{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.v3711tr{transition:none}.v3711tr *{animation:none!important;opacity:1!important;transform:none!important}}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
