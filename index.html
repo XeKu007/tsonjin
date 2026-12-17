@@ -4615,6 +4615,34 @@ const _homeV3717=R.home;R.home=()=>{_homeV3717();const sm=$('#bd > .v378p > .v37
 .v3716 .v3716gift{margin-bottom:2px}
 #bd > .v378p{margin-bottom:14px}`;document.head.appendChild(st);}
 
+/* ===== V37.18: Бэлэг мөрийг нээхэд хуучин 5/5 замын оронд жижиг «БАГЦ» карт (давхардалгүй, тайлбартай); төлбөрийн мөр гүйлгэх тэмдэгтэй ===== */
+function bundle3718(){const h=ST.c15.i==='house'&&ST.c15.m==='f10'?550:650,r=252,z=84,sep=h+r+z,tot=h+r;
+ return`<div class="v3718"><div class="v3718h"><b>Багц · Хаус + Ресорт + Зах</b><small>Сингл хаус авбал Захын 40 м² талбай бэлэг</small></div>
+ <div class="v3718l"><span>${L('house')} Сингл хаус${h===550?' · эхний 10 айл':''}</span><b>${sm15(h)}</b></div>
+ <div class="v3718l"><span>${L('resort')} Ресортын өрөө</span><b>${sm15(r)}</b></div>
+ <div class="v3718l v3718z"><span>${L('zakh')} Зах 40 м² · 🎁 бэлэг</span><b><s>${sm15(z)}</s> 0 ₮</b></div>
+ <div class="v3718t"><span>Багцаар нийт</span><strong>${sm15(tot)}</strong></div>
+ <p class="v3718n">Тус тусад нь авбал ${sm15(sep)} · <span class="ok">${sm15(z)} хэмнэнэ</span></p>
+ <p class="v3718n">Хамгийн бага эхний төлбөр: <b>130 сая ₮</b> (хаусын ногоон зээлийн урьдчилгаа)</p>
+ <p class="v3718n f">+ 🎓 2 хүүхэд сургуульд 12-р анги хүртэл үнэгүй · 🧸 цэцэрлэг сургалтын төлбөргүй</p></div>`;}
+const _c15htmlV3718=c15html;c15html=function(){const sv=ST.c15.path;ST.c15.path=false;let s=_c15htmlV3718();ST.c15.path=sv;
+ if(sv)s=s.replace(/(<button class="v3716gift"[^>]*data-c37="c15p:)1(">[\s\S]*?<i>)›(<\/i><\/button>)/,'$10$2˄$3'+bundle3718());return s;};
+const _homeV3718=R.home;R.home=()=>{_homeV3718();document.querySelectorAll('#bd .v3716row .v37c').forEach(c=>{const f=()=>c.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-4);f();c.addEventListener('scroll',f,{passive:true});
+ const on=c.querySelector('.on');if(on&&on.offsetLeft+on.offsetWidth>c.clientWidth)c.scrollLeft=on.offsetLeft-12;});};
+{const st=document.createElement('style');st.textContent=`
+.v3716row .v37c{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.v3716row .v37c.end{-webkit-mask-image:none;mask-image:none}
+.v3718{margin:8px 0 0;padding:12px 13px;border-radius:16px;background:var(--card);border:1px solid rgba(232,196,106,.35)}
+.v3718h b{display:block;font-size:13.5px;font-weight:600!important}.v3718h small{font-size:11px;color:var(--mute)}
+.v3718l{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;font-size:13px;border-bottom:1px dashed rgba(255,255,255,.08)}
+.v3718l:first-of-type{margin-top:6px}
+.v3718l span{display:flex;align-items:center;gap:7px}.v3718l .lg{width:20px;height:20px;object-fit:contain}
+.v3718l b{font-weight:600!important;white-space:nowrap}.v3718l.v3718z b{color:#e8c46a}.v3718l s{color:var(--mute);font-weight:400;margin-right:4px}
+.v3718t{display:flex;justify-content:space-between;align-items:baseline;margin:9px 0 4px}.v3718t span{font-size:13px;color:var(--mute)}
+.v3718t strong{font-size:22px;color:var(--acc);font-weight:600!important}
+.v3718n{margin:3px 0 0;font-size:11.5px;color:var(--mute);line-height:1.45}.v3718n .ok{color:var(--acc)}.v3718n b{color:inherit;font-weight:600!important}
+.v3718n.f{margin-top:7px;color:#b8cabf}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
