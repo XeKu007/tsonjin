@@ -4582,6 +4582,39 @@ c15html=function(){const c=C15[ST.c15.i];if(!c.o.find(x=>x[0]===ST.c15.m))ST.c15
 .v3716gift{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:10px 12px;border-radius:14px;border:1px dashed rgba(232,196,106,.45);background:rgba(232,196,106,.06);color:inherit;font:inherit;font-size:12px;line-height:1.4;text-align:left;cursor:pointer}
 .v3716gift>span:first-child{font-size:20px}.v3716gift b{font-weight:600!important;color:#e8c46a}.v3716gift i{font-style:normal;margin-left:auto;font-size:16px;color:var(--mute)}`;document.head.appendChild(st);}
 
+/* ===== V37.17: «ҮНЭ, ТООЦОО» засвар — богино төлөв (тасрахгүй), жинхэнэ лого, давхардалгүй, бэлэн үед нэг мөр, бэлэг зөвхөн хамаатай зүйлд, эх сурвалж картын дотор ===== */
+Object.assign(C15.resort,{lg:'resort',ss:'2027 III'});Object.assign(C15.zakh,{lg:'zakh',ss:'Нээлттэй',gift:'Сингл хаус авбал 40 м² талбай бэлгээр (84 сая ₮)'});
+Object.assign(C15.town,{lg:'house',ss:'Зарагдсан'});Object.assign(C15.house,{lg:'house',ss:'Загвар бэлэн',gift:'Захад 40 м² бэлэг (84 сая ₮) · 2 хүүхэд сургуульд үнэгүй · цэцэрлэг төлбөргүй'});
+c15res=function(){const c=C15[ST.c15.i],o=c.o.find(x=>x[0]===ST.c15.m)||c.o[0],k=c.m2?ST.c15.sz:1;
+ let [,nm,up,mon,n,tot,nt]=o;if(c.m2){up=up==null?null:up*k;tot=tot==null?null:tot*k;}
+ const tots=c.o.map(x=>x[5]==null?null:x[5]*k).filter(x=>x!=null),mx=Math.max(...tots),sv=tot!=null&&mx-tot>0.001?mx-tot:0,pc=up!=null&&tot&&up!==tot?Math.round(up/tot*100):null;
+ const cells=[];if(up!=null&&up!==tot)cells.push([mon?'Эхний төлбөр':'Урьдчилгаа',sm15(up)]);if(mon)cells.push(['Сар бүр',`${sm15(mon)}<small> × ${n}</small>`]);
+ const svT=sv?`<span class="ok">✓ ${sm15(sv)} хямд</span>`:'',notes=[nt,c.sold?'Бүгд зарагдсан · дахин худалдах нэгжийг лавлана':''].filter(Boolean);
+ const left=cells.length?cells.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join(''):`<div class="lf"><small>${c.m2?`${o[5]} сая ₮/м² × ${k} м²`:'Нэг дор төлнө'}</small>${svT}</div>`;
+ const line=[pc!=null?`Эхний төлбөр ${pc}%`:'',cells.length?svT:'',...notes].filter(Boolean);
+ return`<div class="v3716r v3717r"><div class="v3716rh"><b>${c.n} · ${nm}${c.m2?` · ${k} м²`:''}</b>${c.sold?'<em class="so">Зарагдсан</em>':''}</div>
+  <small class="v3716meta">${c.sz} · ${c.why}</small>
+  <div class="v3716g">${left}<div class="tot"><small>Нийт</small><strong>${tot==null?'Үнэлгээгээр':sm15(tot)}</strong></div></div>
+  ${pc!=null?`<div class="v3715bar"><i style="width:${pc}%"></i></div>`:''}
+  ${line.length?`<p class="v3716nt">${line.join(' · ')}</p>`:''}
+  <div class="v3716a"><button class="btn" data-act="c15req">📩 Энэ тооцоогоор хүсэлт илгээх</button><a class="btn l" href="tel:${c.tel.replace('-','')}" aria-label="Залгах ${c.tel}">📞</a></div>
+  <p class="v3717src">Үнэ: tsonjin.com (12-07/08), ТУЗ 11-19 · эцсийн нөхцөл гэрээгээр</p></div>`;};
+c15html=function(){const c=C15[ST.c15.i];if(!c.o.find(x=>x[0]===ST.c15.m))ST.c15.m=c.o[0][0];
+ return`<div class="v3715 v3716">
+ <div class="v3716s">${ORD15.map(k=>{const x=C15[k],b=x.o[0];return`<button data-c37="c15i:${k}" class="${k===ST.c15.i?'on':''}"><span>${L(x.lg)}</span><b>${x.n}</b><small>${b[5]}${x.m2?'/м²':''} сая</small><i class="${x.sold?'so':''}">${x.ss}</i></button>`;}).join('')}</div>
+ ${c.m2?`<div class="v3716row"><small>Талбай</small>${chip37('c15s',[[20,'20 м²'],[40,'40 м²'],[60,'60 м²'],[80,'80 м²']],ST.c15.sz)}</div>`:''}
+ <div class="v3716row"><small>Төлбөр</small>${chip37('c15m',c.o.map(x=>[x[0],x[1]]),ST.c15.m)}</div>
+ ${c15res()}
+ ${c.gift?`<button class="v3716gift" data-c37="c15p:${ST.c15.path?0:1}"><span>🎁</span><span>${c.gift}</span><i>${ST.c15.path?'˄':'›'}</i></button>${ST.c15.path?g5path():''}`:''}</div>`;};
+const _homeV3717=R.home;R.home=()=>{_homeV3717();const sm=$('#bd > .v378p > .v376sh small');if(sm)sm.remove();};
+{const st=document.createElement('style');st.textContent=`
+.v3716s span .lg{width:24px;height:24px;object-fit:contain;display:block}
+.v3716s i{font-size:9.5px}
+.v3717r .v3716g .lf{display:flex;flex-direction:column;gap:3px}.v3717r .lf .ok{font-size:12px;color:var(--acc)}
+.v3717src{margin:9px 0 0;font-size:10px;color:var(--mute);opacity:.75;text-align:center}
+.v3716 .v3716gift{margin-bottom:2px}
+#bd > .v378p{margin-bottom:14px}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
