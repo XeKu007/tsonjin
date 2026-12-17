@@ -4827,6 +4827,27 @@ const _homeV3723=R.home;R.home=()=>{_homeV3723();if(!isStaff())return;const bd=$
 .v31t button.v3723hi b{color:var(--acc)}
 .v31t button span{line-height:1.25}`;document.head.appendChild(st);}
 
+/* ===== V37.25: Ажилтны чеклистийн засвар — толгойн огноо, онооны шошгыг гарчгийн хажууд, «Өгөгдлөөс автоматаар» хэсгийг шинэ загварт ===== */
+tkItem=function(x,ro){const meta=x.due||x.live||x.auto||x.at?`<small>${[x.due?'⏰ '+x.due:'',x.live,x.auto?'🤖 автоматаар':'',x.at?'✓ '+x.at:''].filter(Boolean).join(' · ')}</small>`:'';
+ return`<div class="v33i v37ti ${x.done?'on':''}"><button ${ro?'disabled':`data-act="tk_t" data-k="${x.i}"`} class="${x.done?'on':''}"><i class="v38n">${x.done?CK38:(x.i??0)+1}</i><span><em class="v3725t">${x.t}<u class="v38pt">+${PT38(x.i)}</u></em>${meta}</span></button>${x.go&&!ro?`<button class="v33go" ${tgt37(x.go)}>Нээх ›</button>`:''}</div>`;};
+const _tasksV3725=R.tasks;R.tasks=(...a)=>{_tasksV3725(...a);const bd=$('#bd');
+ const th=bd.querySelector(':scope > .v37tkh:not(.v38h)');if(th&&th.children.length>=2){const rg=th.firstElementChild,tx=th.children[1];th.classList.add('v38h','v3725tm');tx.insertAdjacentHTML('afterbegin','<small class="v38k">БАГИЙН ЗАМ</small>');th.appendChild(rg);}
+ bd.querySelectorAll(':scope > .lbl').forEach(l=>{const n=l.nextElementSibling;if(!n||!n.classList.contains('v30ck')||n.classList.contains('v38ck'))return;
+  const tx=l.textContent.replace(/^[^\wА-Яа-яӨөҮүЁё]+/u,'').trim(),[h,...r]=tx.split(' · '),d=document.createElement('div');d.className='v38lt v3725lt';
+  d.innerHTML=`${h.charAt(0)+h.slice(1).toLowerCase()}${r.length?`<small>${r.join(' · ')}</small>`:''}`;l.replaceWith(d);n.classList.add('v38ck','v3725a');
+  n.querySelectorAll('.v37ti>button:first-child>i').forEach(i=>{i.className='v38n';i.innerHTML='';});});};
+{const st=document.createElement('style');st.textContent=`
+.v38h small>span,.v38h small .nw{display:inline!important;color:inherit!important;font-size:inherit!important;font-weight:inherit!important;margin:0!important}
+.v38ck em.v3725t{font-style:normal;display:block;background:none!important;color:inherit!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;font-size:inherit!important;font-weight:inherit!important;letter-spacing:0!important;text-transform:none!important}
+.v38ck small .nw,.v38ck small span{font-size:inherit!important;display:inline!important;color:inherit!important;font-weight:inherit!important;margin:0!important}
+.v38ck em.v3725t u.v38pt{margin-left:6px;white-space:nowrap}
+.v38ck .v37ti>button:first-child span small{display:block;margin-top:3px}
+.v38ck .v37ti{display:flex;align-items:center;gap:8px}.v38ck .v37ti>button:first-child{flex:1;min-width:0}
+.v3725lt{display:flex;align-items:baseline;gap:8px}.v3725lt small{font-size:10.5px;font-weight:400;opacity:.8}
+.v3725a i.v38n{border-style:dashed!important;color:transparent!important}
+.v3725a .v37ti:not(:last-child):after{display:none}
+.v3725a .v37ti:not(.on):first-child i.v38n{box-shadow:none!important;border-color:rgba(255,255,255,.14)!important}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
