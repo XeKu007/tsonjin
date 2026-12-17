@@ -4735,6 +4735,34 @@ bundle3718=function(){const h=ST.c15.i==='house'&&ST.c15.m==='f10'?550:650,r=252
 /* ===== V37.22: Нүүрээс 8 товчтой хурдан хэсгийг (.v378q) авав ===== */
 const _homeV3722=R.home;R.home=()=>{_homeV3722();document.querySelectorAll('#bd .v378q, #bd > .v37proof').forEach(e=>e.remove());};
 
+/* ===== V37.23: АЖИЛТНЫ НҮҮР ЭРХ БҮРТ — өөрийн өнөөдрийн ажил, санхүүгийн тоо зөвхөн ТУЗ/СЕО/Менежерт, худалдах хэсэг зөвхөн Борлуулагчид («Үнэ, тооцоо»), юүлүүр бүгдэд, гарчиг нэг загвартай ===== */
+const SUB3723={chair:'Хотын ерөнхий байдал, хоцролт',ceo:'Хуваарилах, батлах, хянах',pm:'Даалгавар, материал, талбайн явц',seller:'Лид, үзлэг, гэрээ',daamal:'Чеклист, явцын зураг, материал',lawyer:'Гэрээний төсөл, баталгаа'};
+const FIN3723=['chair','ceo','pm'];
+function tiles3723(){const r=ST.role,td=nowD(),A=rqAll(),op=rqOpen(A),mine=op.filter(x=>x.to===r).length,noAsn=op.filter(x=>!x.asn).length,late=op.filter(x=>rqAge(x)>=3).length,
+ unr=Object.entries(ST.unread).filter(([k])=>k!=='ai'&&k!=='notice').reduce((a,[,v])=>a+v,0),ckT=ST.ckLog.filter(x=>x.d===td).length,ck=ckT?'✓ '+ckT:'бөглөөгүй',
+ due=ST.crm.filter(l=>l.next<=td&&l.st<4).length,hot=ST.crm.filter(l=>l.tp==='hot'&&l.st<4).length,vis=ST.crm.filter(l=>l.st===2).length,newL=ST.crm.filter(l=>l.d===td).length,
+ lc=re=>ST.log.filter(x=>re.test(x.n)).length,ctrQ=Math.max(0,lc(/Гэрээний төсөл/)-lc(/Гэрээ батлах/)),matO=ST.mat.filter(m=>m.k==='order').length,matIn=Math.max(0,matO-ST.mat.filter(m=>m.k==='in').length),
+ asg=(ST.asg||[]).filter(a=>a.to===r&&!a.done).length,chat=['💬','Хариулаагүй чат',unr,'tab2:chats'];
+ return{chair:[['🙋','Хариуцагчгүй хүсэлт',noAsn,'rqin'],['⏰','3+ хоног хүлээсэн',late,'rqin'],['📋','Даамлын чеклист',ck,'ck'],chat],
+  ceo:[['🙋','Хариуцагчгүй хүсэлт',noAsn,'rqin'],['⏰','3+ хоног хүлээсэн',late,'rqin'],['🎯','Өнөөдрийн шинэ лид',newL,'crm'],chat],
+  pm:[['🏠','Надад оноосон хүсэлт',mine,'rqin'],['📋','Даамлын чеклист',ck,'ck'],['📦','Материалын захиалга',matO,'mat'],chat],
+  seller:[['📞','Өнөөдөр залгах',due,'crm'],['🔥','Халуун лид',hot,'crm'],['🗓','Үзлэгийн шатанд',vis,'crm'],chat],
+  daamal:[['📋','Өнөөдрийн чеклист',ck,'ck'],['🏠','Надад оноосон хүсэлт',mine,'rqin'],['🚚','Хүлээн авах материал',matIn,'mat'],['📝','Надад өгсөн даалгавар',asg,'ck']],
+  lawyer:[['🖋','Батлах гэрээ',ctrQ,'work'],['📄','Нэмсэн гэрээ',lc(/Гэрээ нэмэх/),'work'],['🏠','Надад оноосон хүсэлт',mine,'rqin'],chat]}[r]||[];}
+const _homeV3723=R.home;R.home=()=>{_homeV3723();if(!isStaff())return;const bd=$('#bd'),r=ST.role,fin=FIN3723.includes(r);
+ const lbl=t=>[...bd.querySelectorAll('.lbl')].find(e=>e.textContent.trim().startsWith(t)),drop=l=>{if(!l)return;l.nextElementSibling?.remove();l.remove();};
+ const hp=bd.querySelector('.mp-h p');if(hp)hp.textContent='Өнөөдөр · '+SUB3723[r];
+ const t=bd.querySelector('.v31t');if(t)t.innerHTML=tiles3723().map(x=>{const [i,n,v,g]=x,hi=typeof v==='number'&&v>0;return`<button ${g.startsWith('tab2:')?`data-tab2="${g.slice(5)}"`:`data-go="${g}"`} class="${hi?'v3723hi':''}"><i>${i}</i><b>${v}</b><span>${n}</span></button>`;}).join('');
+ if(!ACTS.some(a=>a[3]===r))drop(lbl('Хурдан нэмэх'));
+ if(!fin){drop(lbl('Компанийн тоо'));bd.querySelectorAll(':scope > [data-go="mgmt"]').forEach(e=>e.remove());}
+ const sh=bd.querySelector(':scope > .v31sh');if(sh){let n=sh;while(n){const x=n.nextElementSibling;n.remove();n=x;}}
+ if(r==='seller'){const d=document.createElement('div');d.className='v378p';d.innerHTML=sh378('Үнэ, тооцоо','Үйлчлүүлэгчдээ үзүүлэх')+c15html();bd.appendChild(d);}
+ bd.querySelectorAll('.lbl').forEach(l=>{if(l.closest('.v378p'))return;const [a,...b]=l.textContent.trim().split(' · '),T=a.charAt(0)+a.slice(1).toLowerCase(),w=document.createElement('div');w.innerHTML=sh378(T,b.join(' · '));l.replaceWith(w.firstChild);});
+ bd.querySelectorAll('.v3716row .v37c').forEach(c=>{const f=()=>{c.classList.toggle('st',c.scrollLeft<=4);c.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-4);};f();c.addEventListener('scroll',f,{passive:true});});};
+{const st=document.createElement('style');st.textContent=`
+.v31t button.v3723hi b{color:var(--acc)}
+.v31t button span{line-height:1.25}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
