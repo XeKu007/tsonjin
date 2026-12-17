@@ -4425,6 +4425,40 @@ const _postersV3713=posters3710;posters3710=()=>_postersV3713().replace(/data-go
 .v3713bar small{display:block;font-size:10.5px;color:var(--mute)}.v3713bar strong{font-size:17px;color:var(--acc);font-weight:600!important}.v3713bar strong small{display:inline;font-size:11px;color:inherit}
 .v3713bar button{border:0;border-radius:12px;padding:11px 22px;font:inherit;font-size:14px;font-weight:600;background:var(--acc);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(34,179,108,.35)}`;document.head.appendChild(st);}
 
+/* ===== V37.14: ДЭЛГЭРЭНГҮЙ ХУУДСАН ДОТРООС ДАРААГИЙН/ӨМНӨХ зорилго руу шилжих — зураг дээр ‹ › сум, 1/6 цэг, доод талд «Дараагийнх» карт, зургийг хуруугаар гүйлгэх ===== */
+const ORD3714=PC3710.map(x=>x[0]);let dir3714='';
+A37.pdnav=d=>{const k=d.k,s=stack.at(-1);if(s&&s[0]==='pd')s[1]=[k];dir3714=d.dir||'';R.pd(k);$('#bd').scrollTop=0;};
+const _pdV3714=R.pd;R.pd=k=>{_pdV3714(k);const bd=$('#bd'),h=bd.querySelector('.v3713h');if(!h)return;
+ const N=ORD3714.length,i=ORD3714.indexOf(k),nx=ORD3714[(i+1)%N],pv=ORD3714[(i-1+N)%N];
+ const nm=q=>BN376.find(x=>x.im===PC3710.find(y=>y[0]===q)[1]).t,img=q=>IMG376[PC3710.find(y=>y[0]===q)[1]];
+ h.insertAdjacentHTML('beforeend',`<button class="v3714a l" data-act="pdnav" data-k="${pv}" data-dir="fl" aria-label="Өмнөх: ${nm(pv)}">‹</button><button class="v3714a r" data-act="pdnav" data-k="${nx}" data-dir="fr" aria-label="Дараагийн: ${nm(nx)}">›</button>
+  <div class="v3714d">${ORD3714.map((q,j)=>`<button class="${j===i?'on':''}" data-act="pdnav" data-k="${q}" data-dir="${j<i?'fl':'fr'}" aria-label="${nm(q)}"></button>`).join('')}</div>`);
+ const [,pr]=PR3710[nx],nb=document.createElement('div');nb.className='v3714n';
+ nb.innerHTML=`<button data-act="pdnav" data-k="${pv}" data-dir="fl" class="pv">‹ ${nm(pv)}</button><button data-act="pdnav" data-k="${nx}" data-dir="fr" class="nx"><span class="im" style="background-image:url(${img(nx)})"></span><span class="tx"><small>Дараагийнх · ${(i+1)%N+1}/${N}</small><b>${nm(nx)}</b><i>${pr}</i></span><span class="go">›</span></button>`;
+ const bar=bd.querySelector('.v3713bar');bd.insertBefore(nb,bar);
+ if(dir3714){bd.classList.remove('v3714fr','v3714fl');void bd.offsetWidth;bd.classList.add('v3714'+dir3714.slice(1));dir3714='';setTimeout(()=>bd.classList.remove('v3714fr','v3714fl'),450);}
+ let x0=null,y0=0;h.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+ h.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))A37.pdnav({k:dx<0?nx:pv,dir:dx<0?'fr':'fl'});});};
+{const st=document.createElement('style');st.textContent=`
+.v3713h{touch-action:pan-y}
+.v3714a{position:absolute;top:58%;z-index:4;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(8,14,12,.55);backdrop-filter:blur(6px);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.v3714a.l{left:10px}.v3714a.r{right:10px}.v3714a:active{transform:scale(.92)}
+.v3714d{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:4;display:flex;gap:6px}
+.v3714d button{width:7px;height:7px;padding:0;border:0;border-radius:4px;background:rgba(255,255,255,.45);cursor:pointer;transition:width .3s}
+.v3714d button.on{width:22px;background:var(--acc)}
+.v3714n{display:flex;gap:8px;margin:16px 10px 0}
+.v3714n button{border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;border-radius:14px;cursor:pointer}
+.v3714n .pv{flex:none;padding:0 12px;font-size:12.5px;color:var(--mute);max-width:34%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v3714n .nx{flex:1;display:flex;align-items:center;gap:10px;padding:8px;text-align:left;min-width:0}
+.v3714n .im{width:58px;height:46px;flex:none;border-radius:10px;background-size:cover;background-position:center}
+.v3714n .tx{flex:1;min-width:0;display:flex;flex-direction:column}.v3714n small{font-size:10.5px;color:var(--mute)}
+.v3714n b{font-size:14px;font-weight:600!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v3714n i{font-style:normal;font-size:12px;color:var(--acc)}.v3714n i small{font-size:10px;color:inherit}
+.v3714n .go{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-size:18px}
+#bd.v3714fr>*{animation:v3714r .38s cubic-bezier(.2,.7,.3,1)}#bd.v3714fl>*{animation:v3714l .38s cubic-bezier(.2,.7,.3,1)}
+#bd.v3714fr>.v3713bar,#bd.v3714fl>.v3713bar{animation:none}
+@keyframes v3714r{from{opacity:0;transform:translateX(36px)}}@keyframes v3714l{from{opacity:0;transform:translateX(-36px)}}
+@media (prefers-reduced-motion:reduce){#bd.v3714fr>*,#bd.v3714fl>*{animation:none}}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
