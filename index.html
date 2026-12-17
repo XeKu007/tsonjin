@@ -4459,6 +4459,80 @@ const _pdV3714=R.pd;R.pd=k=>{_pdV3714(k);const bd=$('#bd'),h=bd.querySelector('.
 @keyframes v3714r{from{opacity:0;transform:translateX(36px)}}@keyframes v3714l{from{opacity:0;transform:translateX(-36px)}}
 @media (prefers-reduced-motion:reduce){#bd.v3714fr>*,#bd.v3714fl>*{animation:none}}`;document.head.appendChild(st);}
 
+/* ===== V37.15: «ҮНЭ, ТООЦОО» шинэ загвар — Ресорт · Зах · Таунхаус · Сингл хаус: 1) юу авах 2) яаж төлөх → 1 том хариу карт; Хамт авбал; Харьцуулах карт; хүсэлт илгээх ===== */
+ST.c15={i:'house',m:'cash',sz:20,path:false};
+/* [id, нэр, эхний төлбөр, сарын төлбөр, сар, нийт, тайлбар] — сая ₮; null = өгөгдөлгүй (зохиохгүй) */
+const C15={
+ resort:{n:'Ресорт',e:'🏨',sz:'72 м² + 36 м² тагт',st:'Ашиглалт 2027 III улирал (зорилт)',why:'Амралт, түрээсийн орлогын боломж',tel:'8648-6060',
+  o:[['cash','Бэлэн',252,0,0,252,''],['split','Хуваан',144,4,36,288,''],['barter','Бартер',null,null,0,null,'Бартерын үнэлгээ, нөхцөлийг борлуулагч тохирно']]},
+ zakh:{n:'Зах',e:'🟥',sz:'20 м² ба түүнээс дээш',st:'1-р шат нээлттэй',why:'Бизнес',tel:'8651-6060',m2:true,
+  o:[['cash','Бэлэн',2.1,0,0,2.1,''],['barter','Бартер',null,null,0,2.3,'Хойд эгнээ · 2.3 сая ₮/м² · бартерын төрлийг борлуулагч тохирно'],['split','Хуваан',null,null,0,2.5,'Хойд эгнээ · 2.5 сая ₮/м² · хуваах хугацаа, сарын дүнг борлуулагч тооцоолно']]},
+ town:{n:'Таунхаус',e:'🏘',sz:'100 м²',st:'80/80 зарагдсан',why:'Амьдрах',tel:'8022-6060',sold:true,
+  o:[['cash','Бэлэн',400,0,0,400,''],['green','Ногоон зээл',80,null,0,400,'Үлдэгдэл 320 сая ₮ банкны зээл · сарын төлбөр банкны нөхцөлөөр'],['lease','Лизинг 24 сар',200,8.33,24,400,''],['barter','Бартер',null,null,0,null,'Зах зээлийн үнээр үнэлнэ']]},
+ house:{n:'Сингл хаус',e:'🏡',sz:'126–134 м² · 2 давхар',st:'Загвар байшин бэлэн',why:'Амьдрах · 5-аас 4 зорилго',tel:'8022-6060',
+  o:[['cash','Бэлэн',650,0,0,650,''],['f10','Эхний 10 айл',550,0,0,550,'Эхний 10 айлын үнэ үлдсэн эсэхийг борлуулагчаас лавлана'],['green','Ногоон зээл',130,null,0,650,'Үлдэгдэл 520 сая ₮ банкны зээл · сарын төлбөр банкны нөхцөлөөр'],['lease','Лизинг 24 сар',325,13.54,24,650,''],['barter','Бартер',null,null,0,null,'Машин, байр, үл хөдлөхөөр · үнэлгээг борлуулагч хийнэ']]}};
+const ORD15=['resort','zakh','town','house'];
+const sm15=x=>x==null?'—':(Math.round(x*100)/100).toLocaleString('en-US')+' сая ₮';
+function c15res(){const c=C15[ST.c15.i],o=c.o.find(x=>x[0]===ST.c15.m)||c.o[0],k=c.m2?ST.c15.sz:1;
+ let [,nm,up,mon,n,tot,nt]=o;
+ if(c.m2){up=up==null?null:up*k;tot=tot==null?null:tot*k;}
+ const tots=c.o.map(x=>x[5]==null?null:x[5]*k).filter(x=>x!=null),mx=Math.max(...tots),sv=tot!=null&&mx-tot>0.001?mx-tot:0;
+ const pc=up!=null&&tot?Math.round(up/tot*100):null;
+ const unit=c.m2?`<div class="v3715u">${o[5]} сая ₮/м² × ${k} м²</div>`:'';
+ return`<div class="v3715r">
+  <div class="v3715rh"><span>${c.e} ${c.n} · ${nm}${c.m2?` · ${k} м²`:''}</span>${c.sold?'<em class="so">Зарагдсан</em>':tot!=null&&tots.length>1&&Math.abs(tot-Math.min(...tots))<0.001?'<em>Хамгийн хямд</em>':''}</div>${unit}
+  ${up!=null&&mon?`<div class="v3715l"><span>Эхний төлбөр</span><b>${sm15(up)}</b></div><div class="v3715l"><span>Сар бүр</span><b>${sm15(mon)} × ${n} сар</b></div>`
+   :up!=null&&up!==tot?`<div class="v3715l"><span>Урьдчилгаа</span><b>${sm15(up)}</b></div>`:''}
+  <div class="v3715t"><span>Нийт</span><strong>${tot==null?'Үнэлгээгээр':sm15(tot)}</strong></div>
+  ${pc!=null&&pc<100?`<div class="v3715bar"><i style="width:${pc}%"></i></div><small class="v3715bl">эхний төлбөр ${pc}% · үлдэгдэл ${100-pc}%</small>`:''}
+  ${sv?`<p class="v3715sv">✓ Хамгийн өндөр хувилбараас ${sm15(sv)} хямд</p>`:''}
+  ${nt?`<p class="v3715nt">ⓘ ${nt}</p>`:''}
+  ${c.sold?'<p class="v3715nt">⚠ 80 нэгж бүгд зарагдсан · дахин худалдах нэгжийг 8022-6060-аас лавлана</p>':''}
+  <div class="v31b2"><button class="btn" data-act="c15req">📩 Энэ тооцоогоор хүсэлт илгээх</button><a class="btn l" href="tel:${c.tel.replace('-','')}">📞 ${c.tel}</a></div></div>`;}
+function c15html(){const c=C15[ST.c15.i];if(!c.o.find(x=>x[0]===ST.c15.m))ST.c15.m=c.o[0][0];
+ return`<div class="v3715">
+ <div class="v3715q"><span>1</span>Юу авах вэ?</div>${chip37('c15i',ORD15.map(k=>[k,C15[k].e+' '+C15[k].n]),ST.c15.i)}
+ ${c.m2?`<div class="v3715q"><span>·</span>Талбайн хэмжээ</div>${chip37('c15s',[[20,'20 м² · хуурай'],[40,'40 м² · нойтон'],[60,'60 м²'],[80,'80 м²']],ST.c15.sz)}`:''}
+ <div class="v3715q"><span>2</span>Яаж төлөх вэ?</div>${chip37('c15m',c.o.map(x=>[x[0],x[1]]),ST.c15.m)}
+ ${c15res()}
+ <div class="v3715b"><b>🎁 Сингл хаус авбал хамт</b><p>Захад 40 м² талбай бэлэг (бэлэн үнээр 84 сая ₮) · 🎓 2 хүүхэд сургуульд 12-р анги хүртэл үнэгүй · 🧸 цэцэрлэг сургалтын төлбөргүй</p>
+  <button class="lk" data-c37="c15p:${ST.c15.path?0:1}">${ST.c15.path?'Бүтэн замыг хаах ˄':'5/5 хүртэлх бүтэн зам ›'}</button></div>${ST.c15.path?g5path():''}
+ ${sh378('Харьцуулах','Хэмжээ · бэлэн үнэ · төлөв')}<div class="v3715c">${ORD15.map(k=>{const x=C15[k],b=x.o[0];return`<button data-c37="c15i:${k}" class="${k===ST.c15.i?'on':''}"><b>${x.e} ${x.n}</b><span>${x.sz}</span><strong>${b[5]}${x.m2?' сая ₮/м²':' сая ₮'}</strong><small class="${x.sold?'so':''}">${x.st}</small><i>${x.why}</i></button>`;}).join('')}</div>
+ <p class="v3715src">Үнэ: tsonjin.com (12-07/08), ТУЗ-ын 11-19-ний шийдвэр. Эцсийн нөхцөл гэрээгээр.</p></div>`;}
+C37.c15i=v=>{ST.c15.i=v;ST.c15.m=C15[v].o[0][0];};C37.c15m=v=>{ST.c15.m=v;};C37.c15s=v=>{ST.c15.sz=+v;};C37.c15p=v=>{ST.c15.path=v==='1';};
+A37.c15req=()=>{const c=C15[ST.c15.i],o=c.o.find(x=>x[0]===ST.c15.m);CH.sales.m.push({w:'sys',t:`📩 Тооцооны хүсэлт · ${c.n}${c.m2?' '+ST.c15.sz+' м²':''} · ${o[1]}`});toast('📩 Хүсэлт илгээгдлээ · борлуулагч тантай холбогдоно');};
+const _homeV3715=R.home;R.home=()=>{_homeV3715();if(isStaff())return;const w=$('#bd > .v378p');if(!w)return;
+ const sm=w.querySelector('.v376sh small');if(sm)sm.textContent='Ресорт · Зах · Таунхаус · Сингл хаус';
+ [...w.children].forEach(e=>{if(!e.classList.contains('v376sh'))e.remove();});w.insertAdjacentHTML('beforeend',c15html());};
+{const st=document.createElement('style');st.textContent=`
+.v3715{margin:0 10px}
+.v3715q{display:flex;align-items:center;gap:8px;font-size:13px;margin:10px 2px 7px;color:var(--mute)}
+.v3715q span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--acc);color:#fff}
+.v3715 .v37c{flex-wrap:wrap}
+.v3715r{margin:14px 0 4px;padding:14px;border-radius:18px;background:radial-gradient(120% 90% at 100% 0%,rgba(34,179,108,.16),transparent 60%),var(--card);border:1px solid rgba(34,179,108,.35)}
+.v3715rh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin-bottom:8px}
+.v3715rh em{font-style:normal;font-size:10.5px;padding:3px 8px;border-radius:8px;background:var(--acc);color:#fff;white-space:nowrap}.v3715rh em.so{background:rgba(255,255,255,.1);color:inherit}
+.v3715u{font-size:12px;color:var(--mute);margin:-4px 0 8px}
+.v3715l{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.08)}.v3715l span{color:var(--mute)}
+.v3715t{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 6px}.v3715t span{font-size:13px;color:var(--mute)}
+.v3715t strong{font-size:26px;color:var(--acc);font-weight:600!important}
+.v3715bar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}.v3715bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.v3715bl{display:block;font-size:11px;color:var(--mute);margin-top:4px}
+.v3715sv{margin:8px 0 0;font-size:13px;color:var(--acc)}.v3715nt{margin:8px 0 0;font-size:12px;color:var(--mute);line-height:1.45}
+.v3715r .v31b2{margin-top:12px}
+.v3715b{margin:12px 0 0;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.v3715b b{font-size:14px;font-weight:600!important}.v3715b p{margin:4px 0 6px;font-size:12.5px;color:#b8cabf;line-height:1.45}
+.v3715b .lk{border:0;background:none;color:var(--acc);font:inherit;font-size:13px;padding:0;cursor:pointer}
+.v3715>.v37path{margin:10px 0 0}
+.v3715 .v376sh{margin:18px 2px 10px}
+.v3715c{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v3715c button{display:flex;flex-direction:column;gap:3px;padding:11px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.v3715c button.on{border-color:var(--acc);background:rgba(34,179,108,.08)}
+.v3715c b{font-size:13.5px;font-weight:600!important}.v3715c span{font-size:11px;color:var(--mute)}
+.v3715c strong{font-size:16px;color:var(--acc);font-weight:600!important}.v3715c small{font-size:11px;color:#b8cabf}.v3715c small.so{color:#e5a44d}
+.v3715c i{font-style:normal;font-size:10.5px;color:var(--mute)}
+.v3715src{font-size:11px;color:var(--mute);opacity:.8;margin:10px 2px 0}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
