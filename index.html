@@ -4848,6 +4848,11 @@ const _tasksV3725=R.tasks;R.tasks=(...a)=>{_tasksV3725(...a);const bd=$('#bd');
 .v3725a .v37ti:not(:last-child):after{display:none}
 .v3725a .v37ti:not(.on):first-child i.v38n{box-shadow:none!important;border-color:rgba(255,255,255,.14)!important}`;document.head.appendChild(st);}
 
+/* ===== V37.26: Ажилтанд оноо, түвшин байхгүй — ажлыг нь хүн шалгана. Оноо зөвхөн зочин, айлд ===== */
+const _tasksV3726=R.tasks;R.tasks=(...a)=>{_tasksV3726(...a);const bd=$('#bd'),sf=isStaff();bd.classList.toggle('v3726s',sf);
+ if(sf){bd.querySelectorAll('.v38sc,.v38pt,.v38rw').forEach(e=>e.remove());const k=bd.querySelector('.v38h small.v38k');if(k&&k.textContent==='МИНИЙ ЗАМ')k.textContent='МИНИЙ АЖИЛ';}};
+{const _tkV3726=A37.tk_t;A37.tk_t=d=>{_tkV3726(d);if(isStaff())document.querySelectorAll('.v38pop').forEach(e=>e.remove());};}
+
 setTab('chats');
 }
 </script>
