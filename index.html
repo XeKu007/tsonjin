@@ -1415,10 +1415,10 @@ const isStaff=()=>STAFF.includes(ST.role);
 const PROJ=['«Цонжин Зах» ХХК','«Шижир Цонжин Ресорт» ХХК','«Цонжин Кибер Сити Хотхон» ХХК'];
 ST.role='guest';ST.log=[];
 function setRole(r){ST.role=r;ST.mode=r==='resident'?'owner':'guest';closeSheet();toast(ROLES[r].e+' '+ROLES[r].n+' үүргээр харж байна');stack=[];R[tab]();}
-function openRole(){$('#sheet').innerHTML=`<h3>Үүрэг солих</h3><p class="note" style="margin:0 0 6px">Загварт үүрэг бүрээр шалгах. Бодит аппад нэвтэрсэн хүний эрхээр автоматаар тогтоно.</p>`+Object.entries(ROLES).map(([k,v])=>`<button class="row" data-role="${k}" style="padding:9px 4px"><span class="av ${v.c}" style="width:30px;height:30px;font-size:15px">${v.e}</span><span class="tx"><b>${v.n}</b><small>${k==='guest'?'Нийтийн мэдээлэл':k==='resident'?'Зөвхөн өөрийн хөрөнгө':'Бүгдийг харна · '+ACTS.filter(a=>a[3]===k).map(a=>a[2]).join(', ')}</small></span>${ST.role===k?'<span style="color:var(--acc)">✓</span>':''}</button>`).join('');$('#sheet').classList.add('on');$('#scrim').classList.add('on');}
+function openRole(){$('#sheet').innerHTML=`<h3>Үүрэг солих</h3><p class="note" style="margin:0 0 6px">Загварт үүрэг бүрээр шалгах. Бодит аппад нэвтэрсэн хүний эрхээр автоматаар тогтоно.</p>`+Object.entries(ROLES).map(([k,v])=>`<button class="row" data-role="${k}" style="padding:9px 4px"><span class="av ${v.c}" style="width:30px;height:30px;font-size:15px">${v.e}</span><span class="tx"><b>${v.n}</b><small>${k==='guest'?'Нийтийн мэдээлэл':k==='resident'?'Зөвхөн өөрийн хөрөнгө':'Бүгдийг харна · '+(ACTS.filter(a=>a[3]===k).map(a=>a[2]).join(', ')||(k==='chair'?'Мэр':'—'))}</small></span>${ST.role===k?'<span style="color:var(--acc)">✓</span>':''}</button>`).join('');$('#sheet').classList.add('on');$('#scrim').classList.add('on');}
 function openAct(k){const a=ACTS.find(x=>x[0]===k);if(a[3]!==ST.role)return toast('🔒 Энэ эрх зөвхөн '+ROLES[a[3]].n+'-д');if(k==='ck')return go('ck');if(k==='lead')return v30act('leadnew',{});if(k==='goal')return v30act('goalset',{});
  $('#sheet').innerHTML=`<h3>${a[1]} ${a[2]}</h3><label class="f">Компани</label><select class="fi" id="wp">${PROJ.map(p=>`<option>${p}</option>`).join('')}</select><label class="f">Тайлбар</label><input class="fi" id="wt" placeholder="Юу, хэд, хэзээ"><button class="btn" data-act="actok" data-k="${k}">Нэмэх</button><button class="btn l" data-act="closesheet">Болих</button><p class="note">Нэмсэн бичлэгийг бүх ажилтан харна. Устгах боломжгүй — алдааг засварын бичлэгээр залруулна.</p>`;$('#sheet').classList.add('on');$('#scrim').classList.add('on');}
-R.work=()=>{const r=ROLES[ST.role];if(!isStaff())return show('Ажлын самбар',`<div class="sec"><div class="warn" style="margin:0">Ажлын самбар зөвхөн ажилтанд (СЕО, Менежер, Борлуулагч, Даамал, Хуульч). Дээрх «Үүрэг солих»-оор шалгана уу.</div></div>`,{back:true});
+R.work=()=>{const r=ROLES[ST.role];if(!isStaff())return show('Ажлын самбар',`<div class="sec"><div class="warn" style="margin:0">Ажлын самбар зөвхөн ажилтанд (ТУЗ-ын дарга, СЕО, Менежер, Борлуулагч, Даамал, Хуульч). Дээрх «Үүрэг солих»-оор шалгана уу.</div></div>`,{back:true});
  const mine=ACTS.filter(a=>a[3]===ST.role);
  show('Ажлын самбар',`<div class="mp-h ${r.c}"><h2>${r.e} ${r.n}</h2><p>Харах: бүх ажилтан ижил · Нэмэх: ${mine.map(a=>a[2]).join(', ')||'—'} · Устгах: хэн ч үгүй</p></div>`+
  `<div class="sec"><div class="soh-g">${[['crm','🎯','CRM'],['ck','📋','Чеклист'],['kpi','🏅','KPI'],['mgmt','📊','Удирдлага'],['mat','📦','Материал'],['kpi:team','👥','Багийн KPI'],...(ST.role==='chair'?[['mer','👁','Мэр']]:[]),['rights','🛡','Эрх']].map(m=>`<button data-go="${m[0]}"><i>${m[1]}</i>${m[2]}</button>`).join('')}</div></div>`+
@@ -1426,10 +1426,10 @@ R.work=()=>{const r=ROLES[ST.role];if(!isStaff())return show('Ажлын сам�
  `<div class="lbl">Харах · бүх ажилтанд ижил</div>`+Object.entries(OA).filter(([k])=>['zakh','resort','house'].includes(k)).map(([k,o])=>row(o.e,o.c,o.n,o.co,'',`data-go="oa:${k}"`)).join('')+
  `<div class="lbl">Бүртгэл (${ST.log.length})</div>`+(ST.log.length?ST.log.slice().reverse().map(x=>row(x.i,ROLES[x.r].c,x.n+' · '+x.p,esc(x.t||'—')+' · '+ROLES[x.r].n,x.tm,'')).join(''):`<div class="sec"><p class="note" style="margin:0">Бичлэг алга. Бодит даалгавар, захиалга, ирц, гэрээ, төлбөр админ системээс энд орно.</p></div>`)+
  `<div class="gap"></div>`+srow('🛡','Эрхийн хүснэгт','data-go="rights"'),{back:true});};
-R.rights=()=>{const cols=['chair','ceo','pm','seller','daamal','lawyer','resident'];const Y='<td style="text-align:center;color:var(--acc);font-weight:800">✓</td>',N='<td style="text-align:center;color:#56625b">—</td>';
- const rows=[['Бүх төслийн мэдээлэл харах',c=>c!=='resident'],['Өөрийн хөрөнгө харах',c=>c==='resident'],...ACTS.map(a=>[a[1]+' '+a[2],c=>c===a[3]]),...RES_ACTS.map(a=>[a[0]+' '+a[1],c=>c==='resident']),['🗑 Устгах',c=>false]];
+R.rights=()=>{const cols=['chair','ceo','pm','seller','daamal','lawyer','resident','guest'];const Y='<td style="text-align:center;color:var(--acc);font-weight:800">✓</td>',N='<td style="text-align:center;color:#56625b">—</td>';
+ const rows=[['Нийтийн мэдээлэл (үнэ, бүтээгдэхүүн, хотын зураг)',c=>true],['Бүх төслийн мэдээлэл харах (CRM, санхүү, бүрдэл)',c=>c!=='resident'&&c!=='guest'],['👁 Мэр',c=>c==='chair'],['Сургууль, гаражийн дэлгэрэнгүй',c=>c!=='guest'],['Өөрийн хөрөнгө, хаалга, тоолуур',c=>c==='resident'],...ACTS.map(a=>[a[1]+' '+a[2],c=>c===a[3]]),...RES_ACTS.map(a=>[a[0]+' '+a[1],c=>c==='resident']),['🗑 Устгах',c=>false]];
  show('Эрхийн хүснэгт',`<div class="sec"><table class="v37rt"><tr><th>Эрх</th>${cols.map(c=>`<th class="v37rh"><span>${c==='resident'?'Айл':ROLES[c].s}</span></th>`).join('')}</tr>${rows.map(([n,f])=>`<tr><td>${n}</td>${cols.map(c=>f(c)?Y:N).join('')}</tr>`).join('')}</table>
- <ul class="ck" style="margin-top:10px"><li>Бүх ажилтан харах эрх ижил (Шижир 12-09)</li><li>Нэмэх эрх үүрэг бүрээр өөр</li><li>Хэн ч устгахгүй — алдааг засварын бичлэгээр залруулна (Шижир 12-01)</li><li>Айл зөвхөн өөрийн үл хөдлөх хөрөнгийн мэдээллийг харна</li><li>Эрх олгохыг СЕО хийнэ</li></ul></div>`,{back:true});};
+ <ul class="ck" style="margin-top:10px"><li>Бүх ажилтан харах эрх ижил (Шижир 12-09)</li><li>Нэмэх эрх үүрэг бүрээр өөр</li><li>Хэн ч устгахгүй — алдааг засварын бичлэгээр залруулна (Шижир 12-01)</li><li>Айл зөвхөн өөрийн үл хөдлөх хөрөнгийн мэдээллийг харна</li><li>Эрх олгох, сарын зорилт тавихыг СЕО хийнэ</li><li>Зочин зөвхөн нийтийн мэдээлэл харна · айлын мэдээлэл харагдахгүй</li></ul></div>`,{back:true});};
 
 /* ===== V17: ХОТЫН ЗУРАГ (ТҮР бүдүүвч — бодит мастер план ирмэгц солино) ===== */
 /* V28: tsonjin.com/townhouse «Байршлын план» (2026-12-09). Баруун тал Захын талаас: BOORCHI 101–110, ZELME 301–310, SUBUTAI 501–510, BELGUTEI 701–710; зүүн тал: MUKHULAI 201–210, JELME 401–410, KHASAR 601–610, TEMUGE 801–810. 01 = гадна зах, 10 = гаражийн хажууд. Блокийн өнгө вэб, админд алга → тодруулах хүртэл нэг саарал. */
@@ -1673,8 +1673,8 @@ R.mgmt=()=>{const G=k=>ST.goals['m_'+k]||'—';
   ['👥','Хүний нөөц','hr',[['Хэрэглэгч (админ)','361'],['Цалин, урамшуулал','модуль алга'],['Даамал','6'],['Менежер','20']],'Хүний нөөцийн модуль нэмэх'],
   ['🏗','Бүтээгдэхүүн · барилга','prd',[['Таунхаусын явц','63%'],['Чагт (12-01)','43%'],['Материал','45 нэр'],['Захиалгын хүсэлт хүлээгдэж','67']],'Явцыг чеклистээс автоматаар бодох'],
   ['📣','Маркетинг','mkt',[['Зар (11.01–11.24)','$460.49'],['Хүрсэн','54,024'],['Messenger яриа','1,434'],['Шинэ хүн','852']],'Зар бүрийн зардал → лид → гэрээ']];
- show('Удирдлагын самбар',`<div class="sec" style="padding:10px 14px"><p class="note" style="margin:0">5 менежмент · сарын зорилт ба бодит тоо. Эх сурвалж: админ (12-10), PROJECT_GOALS v2, апп-ын бүртгэл. Бүх ажилтан харна, зорилтыг СЕО, Менежер тавина.</p></div>`+
- M.map(m=>`<div class="lbl">${m[0]} ${m[1]} · зорилт: ${G(m[2])}</div><div class="sec"><div class="kp">${m[3].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div><p class="note">${m[4]}</p>${['ceo','pm'].includes(ST.role)?`<button class="btn l" data-act="goalset" data-k="m_${m[2]}">🎯 Зорилт тавих</button>`:''}</div>`).join(''),{back:true});};
+ show('Удирдлагын самбар',`<div class="sec" style="padding:10px 14px"><p class="note" style="margin:0">5 менежмент · сарын зорилт ба бодит тоо. Эх сурвалж: админ (12-10), PROJECT_GOALS v2, апп-ын бүртгэл. Бүх ажилтан харна, зорилтыг СЕО тавина.</p></div>`+
+ M.map(m=>`<div class="lbl">${m[0]} ${m[1]} · зорилт: ${G(m[2])}</div><div class="sec"><div class="kp">${m[3].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div><p class="note">${m[4]}</p>${ST.role==='ceo'?`<button class="btn l" data-act="goalset" data-k="m_${m[2]}">🎯 Зорилт тавих</button>`:''}</div>`).join(''),{back:true});};
 
 /* --- 5. МАТЕРИАЛ --- */
 R.mat=()=>show('Материал',`<div class="sec"><div class="v30st"><span class="on">Захиалга</span><span class="on">Хүлээн авалт</span><span class="on">Зарцуулалт</span><span class="on">Үлдэгдэл</span></div><p class="note">Админд 45 материал, сүүлийн оруулга 2026-06. Нийлүүлэгчийн нэр 3 янз («Цайз зах», «цайз зах», «Цайз») → нэг лавлах хэрэгтэй. Бүх даацын ган Q355D (−40°C), гэрчилгээ хавсаргана.</p></div>`+
@@ -1690,7 +1690,7 @@ R.rroom=()=>show('Ресортын өрөө',`<div class="mp-h r" style="padding
 R.meter=()=>{const T={el:['⚡','Цахилгаан','кВт·ц'],wa:['💧','Ус','м³'],so:['☀️','Нарны панел','кВт·ц']},t=T[mtr],L=ST.meter.filter(m=>m.k===mtr);
  show('Тоолуур',`<div class="sec" style="padding:10px 14px">`+chips('mtr',Object.entries(T).map(([k,v])=>[k,v[0]+' '+v[1]]),mtr)+`</div>`+
  `<div class="sec"><div class="kp"><div><b>${L.length?esc(L.at(-1).v):'—'}</b><span>Сүүлийн заалт, ${t[2]}</span></div><div><b>—</b><span>Энэ сарын ${mtr==='so'?'үйлдвэрлэл':'хэрэглээ'}</span></div><div><b>—</b><span>Төлбөр</span></div><div><b>—</b><span>Хотын дундаж</span></div></div></div>`+
- `<div class="sec"><label class="f" style="margin-top:0">${t[1]} · заалт (${t[2]})</label><input class="fi" id="mv" inputmode="decimal" placeholder="Жишээ: тоолуурын тоо"><button class="btn l" data-act="ckphoto">📷 Тоолуурын зураг</button><button class="btn" data-act="mtradd">Заалт илгээх</button><p class="note">Ухаалаг тоолуур холбогдвол автоматаар уншина. Айл өөрийнхийг, ажилтан бүгдийг харна.</p></div>`+
+ `<div class="sec"><label class="f" style="margin-top:0">${t[1]} · заалт (${t[2]})</label><input class="fi" id="mv" inputmode="decimal" placeholder="Жишээ: тоолуурын тоо"><button class="btn l" data-act="ckphoto">📷 Тоолуурын зураг</button><button class="btn" data-act="mtradd">Заалт илгээх</button><p class="note">Ухаалаг тоолуур холбогдвол автоматаар уншина. Айл зөвхөн өөрийнхийг харна.</p></div>`+
  `<div class="lbl">Илгээсэн (${L.length})</div>`+L.slice().reverse().map(m=>row(t[0],'y',esc(m.v)+' '+t[2],m.d,m.tm,'')).join(''),{back:true});};
 R.gate=()=>show('Хаалга · зочны эрх',`<div class="sec" style="text-align:center"><b>Миний нэвтрэх QR</b>${qr()}<p class="note">Хаалганы уншигчид үзүүлнэ. Төхөөрөмжийн шийдвэр (хаалга, ANPR камер) хүлээгдэж байна.</p></div>`+
  `<div class="lbl">Зочны түр эрх</div><div class="sec"><label class="f" style="margin-top:0">Зочны нэр</label><input class="fi" id="gn" placeholder="Нэр"><label class="f">Хугацаа</label><select class="fi" id="gt"><option>2 цаг</option><option>Өнөөдөр</option><option>3 хоног</option></select><button class="btn" data-act="gadd">🔑 Түр QR үүсгэх</button></div>`+
@@ -3566,7 +3566,7 @@ A37.ail_as=d=>ailAs(d.k);
 A37.role=()=>{const B=(attr,v,sub,on)=>`<button class="row" ${attr} style="padding:9px 4px"><span class="av ${v.c}" style="width:30px;height:30px;font-size:15px">${v.e}</span><span class="tx"><b>${v.n}</b><small>${sub}</small></span>${on?'<span style="color:var(--acc)">✓</span>':''}</button>`;
  sh37(`<h3>Үүрэг солих</h3><p class="note" style="margin:0 0 6px">Загварт үүрэг бүрээр шалгах. Бодит аппад нэвтэрсэн Gmail-ийн эрхээр автоматаар тогтоно.</p>`+B('data-role="guest"',ROLES.guest,'Нийтийн мэдээлэл',ST.role==='guest')+
  `<div class="v37sl">АЙЛ · ОРШИН СУУГЧ</div>`+AILK.map(k=>B(`data-act="ail_as" data-k="${k}"`,{n:AILV[k].n,e:AILV[k].e,c:k==='kid'?'k':'s'},AILV[k].d,isAil()&&AL()===k)).join('')+
- `<div class="v37sl">АЖИЛТАН</div>`+STAFF.map(k=>B(`data-role="${k}"`,ROLES[k],'Бүгдийг харна · '+ACTS.filter(a=>a[3]===k).map(a=>a[2]).join(', '),ST.role===k)).join(''));};
+ `<div class="v37sl">АЖИЛТАН</div>`+STAFF.map(k=>B(`data-role="${k}"`,ROLES[k],'Бүгдийг харна · '+(ACTS.filter(a=>a[3]===k).map(a=>a[2]).join(', ')||(k==='chair'?'Мэр':'—')),ST.role===k)).join(''));};
 
 /* ---------- GMAIL-ЭЭР НЭВТРЭХ (зөвхөн Gmail, баталгаажуулах код Gmail рүү; нууц үг асуухгүй) ---------- */
 A37.login=()=>{const B=(k,ic,c,t,s)=>`<button class="row" data-act="lg_pick" data-k="${k}" style="padding:10px 4px"><span class="av ${c}" style="width:34px;height:34px;font-size:16px">${ic}</span><span class="tx"><b>${t}</b><small>${s}</small></span><span class="ar">›</span></button>`;
@@ -3935,6 +3935,141 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-
 /* доош татахад мини-програм */
 let ty=null;$('#bd').addEventListener('touchstart',e=>{ty=$('#bd').scrollTop===0?e.touches[0].clientY:null;},{passive:true});
 $('#bd').addEventListener('touchmove',e=>{if(ty!==null&&e.touches[0].clientY-ty>70&&tab==='chats'&&!stack.length){$('#rec')?.classList.add('on');ty=null;}},{passive:true});
+/* ===== V37.1: ОРШИН СУУГЧ ХООРОНДЫН ЧАТ (шийдвэр батлагдсан 2026-12-17) — v35.1–35.6-аас шилжүүлсэн · демо өгөгдөл =====
+   Хөршүүдтэй хувь чат, ажилладаг групп чат (гишүүн бүр нэр, зурагтайгаа бичнэ, гишүүн нэмэх, нэр солих, дуугүй, гарах),
+   Хотхоны групп, Блокийн групп, хариуцсан даамал/борлуулагч. Айлын «Хүүхэд» түвшинд харагдахгүй (KID_CH). */
+const NB={
+ nb1:{n:'Болд',u:'Сингл хаус 12',e:'👨',c:'k'},
+ nb2:{n:'Сараа',u:'Сингл хаус 27',e:'👩',c:'p'},
+ nb3:{n:'Энхээ',u:'Таунхаус Б-4',e:'🧑',c:'o'},
+ nb4:{n:'Ганаа',u:'Ресорт 1-р блок',e:'👩‍🦱',c:'y'},
+ nb5:{n:'Мөнхөө',u:'Сингл хаус 41',e:'🧔',c:'t'}};
+const NBQK=['Сайн уу 👋','Баярлалаа','Хэзээ уулзах вэ?'];
+const nbOK=()=>isAil()&&AL()!=='kid';
+const nbInChat=k=>curChat()===k;
+const nbDone=k=>{v34got(k);if(nbInChat(k))R.chat(k);else if(!ST.mute[k]){ST.unread[k]=(ST.unread[k]||0)+1;badges();setTimeout(bgList37,0);}};
+Object.keys(NB).forEach(k=>{CH[k]={n:NB[k].n,c:NB[k].c,e:NB[k].e,nb:true,m:[{w:'sys',t:'Оршин суугч · '+NB[k].u+' · утасны дугаар харагдахгүй'}],qk:NBQK};});
+CH.nb1.m.push({w:'ts',t:'Өчигдөр 19:40'},{w:'in',t:'Сайн уу хөрш ээ 👋 Маргааш хог ачилт хэдэн цагт билээ?'},{w:'me',t:'Өглөө 08:00 гэж СӨХ-өөс мэдэгдсэн шүү',st:'read'},{w:'in',t:'За баярлалаа!'});
+CH.nb2.m.push({w:'ts',t:'Өнөөдөр 08:15'},{w:'in',t:'Хүүхдүүдээ өнөөдөр сургууль руу хамт хүргэх үү? Би 08:30-д гарна.'});
+ST.unread.nb2=1;ST.nbg=0;
+const NBR=[[/хог/i,'08:00-д ирдэг шүү 🚛'],[/баярлал/i,'Зүгээр ээ 🙂'],[/уулз|хэзээ/i,'Орой 19:00-д тоглоомын талбай дээр уулзъя'],[/сайн уу|сн уу/i,'Сайн, сайн байна уу 👋'],[/сургууль|хүүхд/i,'Тэгье, 08:30-д хаалган дээр хүлээж байя']];
+const NBD=['Ойлголоо 👍','Тэгье, оройхон ярья','За, баярлалаа!'];
+/* Групп: гишүүд нь c.nbm (хөршийн түлхүүр). v37-ийн c.grp-ээс тусдаа. */
+CH.grp.nbm=['nb1','nb2','nb3','nb4','nb5'];CH.grp.fixed=true;
+CH.grp.qk=['Мэдэгдэл','Хог ачилт хэзээ?','Хурал хэзээ вэ?','Тусламж хэрэгтэй'];
+CH.grp.m.push({w:'ts',t:'Өнөөдөр 07:50'},
+ {w:'in',fr:'nb3',t:'Өглөөний мэнд хөршүүдээ! Таунхаусын урд зам мөстэй байна, болгоомжтой яваарай ❄️'},
+ {w:'in',fr:'nb5',t:'Баярлалаа. СӨХ-д давс цацуулах хүсэлт өгье.'},
+ {w:'in',fr:'nb4',t:'Ресорт талын зам цэвэрхэн байна 👍'});
+CH.blk={n:'Блокийн групп · Сингл хаус',c:'s',e:'🏡',nbm:['nb1','nb2','nb5'],fixed:true,fixnote:'Сингл хаусын оршин суугчид автоматаар нэгддэг',
+ m:[{w:'sys',t:'Зөвхөн Сингл хаусын оршин суугчид'},{w:'ts',t:'Өчигдөр 21:10'},
+  {w:'in',fr:'nb5',t:'Манай гудамжны гэрэл асахгүй байна, СӨХ-д хэлсэн хүн байна уу?'},{w:'in',fr:'nb2',t:'Би өнөөдөр засварын хүсэлт өгье 👍'}],
+ qk:['Гэрэл засагдсан уу?','Цас цэвэрлэгээ','Сайн уу 👋']};
+const GRR=[[/гэрэл/i,'Засварын хүсэлт өгсөн, маргааш засна гэсэн 💡'],[/цас/i,'Цас цэвэрлэгээ өглөө 07:00-д гудамжаар явна ❄️'],
+ [/мэдэгдэл/i,'СӨХ-ийн мэдэгдлээр маргааш 10:00–12:00 ус түр тасарна гэсэн шүү 💧'],[/хог/i,'Хог ачилт Мягмар, Баасан гарагт 08:00-д ирдэг 🚛'],
+ [/хурал/i,'Оршин суугчдын хурал Бямба гарагт 11:00-д болно гэж сонссон'],[/тусла/i,'Би туслая, юу хэрэгтэй вэ?'],[/сайн уу|сн уу|мэнд/i,'Сайн, сайн байна уу 👋'],
+ [/баярлал/i,'Зүгээр ээ 🙂'],[/уулз|хэзээ/i,'Орой 19:00-д тоглоомын талбай дээр уулзъя'],[/хүүхд|сургууль/i,'Манай хүүхэд ч бас явна, хамт явъя']];
+const GRD=['Ойлголоо 👍','Зөв санал байна','Би ч бас тэгж бодож байсан','За, тэгье!'];
+CH.mydm={n:'Даамал Төмөрөө',c:'o',e:'🦺',my:1,m:[{w:'sys',t:'Таны байшингийн хариуцсан даамал · демо нэр'},{w:'in',t:'Сайн байна уу! Би таны байшингийн барилгын явцыг хариуцдаг даамал. Асуух зүйл байвал энд бичээрэй.'}],qk:['Явц хаана хүрсэн бэ?','Засварын хүсэлт','Хүлээлгэж өгөх хэзээ?']};
+CH.mysl={n:'Борлуулагч Сарнай',c:'g',e:'🤝',my:1,m:[{w:'sys',t:'Таны хариуцсан борлуулагч · демо нэр'},{w:'in',t:'Сайн байна уу! Гэрээ, төлбөрийн хуваарь, бэлгийн талбайн талаар надаас асуугаарай.'}],qk:['Төлбөрийн хуваарь','Бэлгийн талбай','Гэрээний хуулбар']};
+const MYR={mydm:[[/явц|хувь|хаана/i,'Сүүлийн явцын зургийг илгээе 📷 Явцын хувь админ системээс холбогдоно.'],[/засвар|гэмт/i,'Засварын хүсэлтийг хүлээн авлаа. Маргааш 10:00-д очиж үзье.'],[/хүлээлг|хэзээ/i,'Хүлээлгэж өгөх огноог гэрээ ба явцаас тогтооно, батлагдмагц энд мэдэгдье.']],
+ mysl:[[/хуваар|төлбөр/i,'Төлбөрийн хуваарь «Би → Энэ сарын төлбөр» хэсэгт гарна. Төлөлт бүрийн өмнө сануулга илгээнэ.'],[/бэлэг|талбай/i,'Захад 40 м² бэлгийн талбайгаа «Бэлгийн талбайгаа сонгох» товчоор сонгоно. Сонгосны дараа би баталгаажуулна.'],[/гэрээ/i,'Гэрээний хуулбарыг энд PDF-ээр илгээе (демо).']]};
+const MYD={mydm:'Ойлголоо, шалгаад хариу өгье 👍',mysl:'Баярлалаа, ажлын цагаар дэлгэрэнгүй хариулъя 🙂'};
+/* Хариу: группт 1–2 гишүүн, хөрш, хариуцагч */
+const _replyV371=reply;reply=(k,t)=>{const c=CH[k];if(!c||!(c.nbm||c.nb||c.my))return _replyV371(k,t);
+ if(c.nbm){if(!c.nbm.length){c.m.push({w:'sys',t:'Группэд өөр гишүүн алга. Гишүүн нэмнэ үү.'});return R.chat(k);}
+  const pool=c.nbm.slice().sort(()=>Math.random()-.5),n=Math.min(pool.length,t.length>12?2:1);c.typing=true;if(nbInChat(k))R.chat(k);
+  for(let i=0;i<n;i++)setTimeout(()=>{const r=GRR.find(([re])=>re.test(t));c.m.push({w:'in',fr:pool[i],t:i===0&&r?r[1]:GRD[(Math.random()*GRD.length)|0]});if(i===n-1)c.typing=false;nbDone(k);},900+i*900);return;}
+ c.typing=true;if(nbInChat(k))R.chat(k);
+ setTimeout(()=>{c.typing=false;const r=(c.my?MYR[k]||[]:NBR).find(([re])=>re.test(t));c.m.push({w:'in',t:r?r[1]:c.my?MYD[k]:NBD[(Math.random()*NBD.length)|0]});nbDone(k);},900);};
+/* Группийн мессеж: бичсэн хөршийн нэр, зураг */
+const _chatMsgsV371=chatMsgs;chatMsgs=function(k){const h=_chatMsgsV371(k),c=CH[k];chatMsgs.hit=_chatMsgsV371.hit;if(!c||!c.nbm)return h;
+ const tp=document.createElement('template');tp.innerHTML=h;
+ c.m.forEach(m=>{const p=m.fr&&NB[m.fr];if(!p||m.id==null)return;const w=tp.content.getElementById('mm'+m.id);if(!w)return;
+  const av=w.querySelector('.m .av');if(av){av.className='av '+p.c;av.textContent=p.e;}
+  const bb=w.querySelector('.m .bb');if(bb)bb.insertAdjacentHTML('afterbegin',`<small class="v371fr">${esc(p.n)}</small>`);});
+ return tp.innerHTML;};
+const _chatV371=R.chat;R.chat=k=>{_chatV371(k);const c=CH[k];if(!c||!c.nbm||curChat()!==k)return;
+ const bar=document.createElement('div');bar.className='ubar';
+ bar.innerHTML=`<button data-go="nbginfo:${k}">👥 ${c.nbm.length+1} гишүүн ›</button><span>${esc(c.nbm.map(x=>NB[x].n).join(', '))}, Та${ST.mute[k]?' · 🔕':''}</span>`;$('#bd').prepend(bar);
+ if(!c.fixed&&!c.hi&&c.nbm.length){c.hi=1;const fr=c.nbm[0];setTimeout(()=>{if(!CH[k])return;c.m.push({w:'in',fr,t:'Сайн уу! Групп үүсгэсэнд баярлалаа 👋'});nbDone(k);},1200);}};
+/* Чат жагсаалт: Хотхоны групп, Блокийн групп, хариуцагч, хөршүүд */
+const lastV371=k=>{const m=CH[k].m.filter(x=>x.w==='in'||x.w==='me').at(-1);if(!m)return'';return(m.w==='me'?'Та: ':m.fr&&NB[m.fr]?NB[m.fr].n+': ':'')+mtxt(m).split('\n')[0];};
+const rowV371=(k,sub)=>row(CH[k].e,CH[k].c,esc(CH[k].n),esc(sub==null?lastV371(k):sub),'',`data-go="chat:${k}" data-crow="chat:${k}"`,ST.unread[k]);
+const nbChats=()=>Object.keys(NB).filter(k=>CH[k].m.some(x=>x.w==='in'||x.w==='me'));
+const _chatsV371=R.chats;R.chats=()=>{_chatsV371();if(!nbOK())return;const bd=$('#bd');
+ const h=rowV371('grp')+rowV371('blk')+['mydm','mysl'].filter(k=>CH[k].m.some(x=>x.w==='me')||ST.unread[k]).map(k=>rowV371(k)).join('')+
+  `<div class="lbl">Хөршүүд</div>`+nbChats().map(k=>rowV371(k)).join('')+row('✏️','c','Хөрш рүү бичих','Оршин суугчдын жагсаалт','','data-go="nbnew"');
+ const g=bd.querySelector('.row[data-go="chat:grp"]');
+ if(g){g.insertAdjacentHTML('afterend',h);g.remove();}else{const f=bd.querySelector('.row[data-crow]');if(f)f.insertAdjacentHTML('beforebegin',h);else bd.insertAdjacentHTML('beforeend',h);}};
+/* Харилцагч: миний блок, групп, хариуцагч, хөршүүд · «Албан хуудсууд» мөр харагдахгүй */
+const nbList=()=>Object.keys(NB).map(k=>row(NB[k].e,NB[k].c,NB[k].n,NB[k].u,'',`data-go="chat:${k}"`,ST.unread[k])).join('');
+const _contactsV371=R.contacts;R.contacts=()=>{_contactsV371();$$('#bd [data-go="oalist"]').forEach(x=>x.remove());if(!nbOK())return;
+ const h=`<div class="lbl">Миний блок, групп, хариуцагч</div>`+rowV371('blk','Таны блок · '+(CH.blk.nbm.length+1)+' гишүүн')+rowV371('grp','Бүх оршин суугч · '+(CH.grp.nbm.length+1)+' гишүүн')+
+  rowV371('mydm','Хариуцсан даамал · барилгын явц, засвар')+rowV371('mysl','Хариуцсан борлуулагч · гэрээ, төлбөр')+`<div class="lbl">Хөршүүд · оршин суугчид</div>`+nbList();
+ const lb=[...$$('#bd .lbl')].find(x=>x.textContent==='Цонжин');if(lb)lb.insertAdjacentHTML('beforebegin',h);else $('#bd').insertAdjacentHTML('beforeend',h);};
+const _addfV371=R.addf;R.addf=()=>{_addfV371();$$('#bd [data-go="oalist"]').forEach(x=>x.remove());};
+R.nbnew=()=>show('Хөрш рүү бичих',`<div class="sec"><p class="note" style="margin:0">Зөвхөн апп-д бүртгэлтэй, баталгаажсан оршин суугчид харагдана. Утасны дугаар, гэрийн дэлгэрэнгүй хаяг харагдахгүй. (Демо: хөршүүд зохиомол)</p></div>`+nbList(),{back:true});
+/* Групп үүсгэх: айл хөршүүдээ сонгоно; бусад үүрэгт v37-ийн цонх */
+const _newgroupV371=R.newgroup;R.newgroup=()=>{if(!nbOK())return _newgroupV371();
+ show('Групп чат',`<div class="sec"><label class="f" style="margin-top:0">Группийн нэр</label><input class="fi" id="nbgn" maxlength="30" value="Хөршүүд"><label class="f">Хөршүүд</label><div class="v37chk">`+
+  Object.keys(NB).map((k,i)=>`<label><input type="checkbox" data-nb="${k}" ${i<2?'checked':''}> ${NB[k].e} ${NB[k].n} · ${NB[k].u}</label>`).join('')+
+  `</div><button class="btn" data-nbmk="ok">Групп үүсгэх</button><p class="note">✓ Оршин суугч хоорондын чат нээгдсэн (шийдвэр 2026-12-17). Зөвхөн баталгаажсан оршин суугчид хоорондоо бичнэ. Демо: хөршүүд зохиомол.</p></div>`+
+  `<div class="lbl">Миний группүүд</div>`+rowV371('grp','Бүх оршин суугч')+rowV371('blk','Таны блок')+Object.keys(CH).filter(k=>CH[k].nbm&&!CH[k].fixed).map(k=>rowV371(k,CH[k].nbm.map(x=>NB[x].n).join(', '))).join(''),{back:true});};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nbmk]');if(!b)return;e.stopPropagation();e.preventDefault();
+ const ks=[...$$('#bd input[data-nb]:checked')].map(x=>x.dataset.nb),nm=($('#nbgn').value||'').trim()||'Хөршүүд';
+ if(!ks.length)return toast('Дор хаяж нэг хөрш сонгоно уу');
+ const k='nbg'+(++ST.nbg);CH[k]={n:nm,c:'s',e:'👥',own:true,nbm:ks,m:[{w:'sys',t:'Групп үүслээ · '+ks.map(x=>NB[x].n).join(', ')+', Та'}],qk:NBQK};
+ stack.pop();toast('👥 Групп үүслээ');go('chat',k);},true);
+/* Группийн мэдээлэл */
+R.nbginfo=k=>{const c=CH[k];if(!c||!c.nbm)return back();
+ show('Группийн мэдээлэл',`<div class="sec" style="text-align:center;padding:20px 14px"><span class="av ${c.c}" style="width:60px;height:60px;margin:0 auto 8px;font-size:30px">${c.e}</span><b style="font-size:17px">${esc(c.n)}</b><p class="note">${c.nbm.length+1} гишүүн${c.fixed?' · '+(c.fixnote||'бүх баталгаажсан оршин суугч автоматаар нэгддэг'):''}</p></div>`+
+ `<div class="lbl">Гишүүд</div>`+row('🙂','c','Та','Айл','','')+c.nbm.map(x=>row(NB[x].e,NB[x].c,NB[x].n,NB[x].u+' · хувь чат','',`data-go="chat:${x}"`)).join('')+
+ `<div class="sec">${c.fixed?'':`<button class="btn l" data-nbg="add" data-k="${k}">＋ Гишүүн нэмэх</button><button class="btn l" data-nbg="ren" data-k="${k}">✏️ Нэр солих</button>`}<button class="btn l" data-nbg="mute" data-k="${k}">${ST.mute[k]?'🔔 Мэдэгдэл асаах':'🔕 Дуугүй болгох'}</button>${c.fixed?'':`<button class="btn l" style="color:#ff8a8a" data-nbg="leave" data-k="${k}">Группээс гарах</button>`}</div>`+
+ `<p class="note" style="padding:4px 14px 16px">Утасны дугаар, гэрийн дэлгэрэнгүй хаяг гишүүдэд харагдахгүй. Демо: хөршүүд зохиомол.</p>`,{back:true});};
+function nbgSheet(h){$('#sheet').innerHTML=h;$('#sheet').classList.add('on');$('#scrim').classList.add('on');}
+function nbgBack(){closeSheet();const s=stack.at(-1);if(s)R[s[0]](...s[1]);}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nbg]');if(!b)return;e.stopPropagation();e.preventDefault();
+ const a=b.dataset.nbg,k=b.dataset.k,c=CH[k];if(!c)return closeSheet();
+ if(a==='add'){const out=Object.keys(NB).filter(x=>!c.nbm.includes(x));if(!out.length)return toast('Бүх хөрш группэд байна');
+  return nbgSheet(`<h3>Гишүүн нэмэх</h3>`+out.map(x=>`<label>${NB[x].e} ${NB[x].n} · ${NB[x].u}<input type="checkbox" data-nb="${x}"></label>`).join('')+`<button class="btn" data-nbg="addok" data-k="${k}">Нэмэх</button><button class="btn l" data-act="closesheet">Болих</button>`);}
+ if(a==='addok'){const ks=[...$$('#sheet input[data-nb]:checked')].map(x=>x.dataset.nb);if(!ks.length)return toast('Хөрш сонгоно уу');
+  c.nbm.push(...ks);c.m.push({w:'sys',t:'Та '+ks.map(x=>NB[x].n).join(', ')+'-г группэд нэмлээ'},{w:'in',fr:ks[0],t:'Нэмсэнд баярлалаа 🙌'});toast('Гишүүн нэмэгдлээ');return nbgBack();}
+ if(a==='ren')return nbgSheet(`<h3>Группийн нэр</h3><input class="fi" id="nbgr" maxlength="30" value="${esc(c.n)}" style="width:100%;height:auto;margin:6px 0"><button class="btn" data-nbg="renok" data-k="${k}">Хадгалах</button><button class="btn l" data-act="closesheet">Болих</button>`);
+ if(a==='renok'){const n=($('#nbgr').value||'').trim();if(!n)return toast('Нэр оруулна уу');c.n=n;c.m.push({w:'sys',t:'Та группийн нэрийг «'+n+'» болголоо'});toast('Нэр солигдлоо');return nbgBack();}
+ if(a==='mute'){ST.mute[k]=!ST.mute[k];if(ST.mute[k]){ST.unread[k]=0;badges();}toast(ST.mute[k]?'🔕 Дуугүй болголоо':'🔔 Мэдэгдэл асаалаа');return nbgBack();}
+ if(a==='leave')return nbgSheet(`<h3>«${esc(c.n)}» группээс гарах уу?</h3><p class="note">Гарсны дараа энэ группийн мессеж танд ирэхгүй.</p><button class="btn" style="background:#8a2b2b" data-nbg="leaveok" data-k="${k}">Гарах</button><button class="btn l" data-act="closesheet">Болих</button>`);
+ if(a==='leaveok'){delete CH[k];delete ST.unread[k];badges();closeSheet();stack=stack.filter(s=>!(['chat','nbginfo'].includes(s[0])&&s[1][0]===k));toast('Группээс гарлаа');
+  const s=stack.at(-1);return s?R[s[0]](...s[1]):R[tab]();}},true);
+{const st=document.createElement('style');st.textContent='.v371fr{display:block;font-size:11.5px;font-weight:700;color:var(--acc);margin-bottom:2px}';document.head.appendChild(st);}
+
+/* ===== V37.2: ЭРХИЙН ЗАСВАР (v35.7-оос шилжүүлсэн) — ажилтны дэлгэц зөвхөн ажилтанд · хаалга/тоолуур зөвхөн айлд · ресортын өрөө зөвхөн эзэмшигчид · зочноос айлын мэдээлэл нууна · үйлдэл бүрт эрх шалгана =====
+   Айлын түвшний хязгаар (Гэрээлэгч, Эхнэр/нөхөр, Хүүхэд, Хамт амьдрагч) нь v37h-ийн ailBlock-оор хэвээр. Мэдэгдэл эрх бүрт тусдаа нь v37h-д аль хэдийн бий. */
+const isRes=()=>ST.role==='resident';
+const lockScr=(t,msg)=>show(t,`<div class="sec"><div class="warn" style="margin:0">🔒 ${msg}</div></div>`,{back:true});
+[['crm','CRM · Лид'],['lead','Лидийн карт'],['ck','Даамлын чеклист'],['kpi','KPI'],['mgmt','Удирдлагын самбар'],['mat','Материал'],['dq','Мэдээллийн бүрдэл'],['xsell','5 зорилго · айл бүрээр']].forEach(([k,t])=>{const f=R[k];if(!f)return;R[k]=(...a)=>isStaff()?f(...a):lockScr(t,'Энэ хэсэг зөвхөн ажилтанд харагдана.');});
+[['gate','Хаалга · зочны эрх'],['meter','Тоолуур']].forEach(([k,t])=>{const f=R[k];if(!f)return;R[k]=(...a)=>isRes()?f(...a):lockScr(t,'Энэ хэсэг зөвхөн айлд · нэвтэрсний дараа өөрийн хөрөнгөөр нээгдэнэ.');});
+{const f=R.rroom;R.rroom=(...a)=>isRes()&&ST.own.resort?f(...a):lockScr('Ресортын өрөө','Энэ хэсэг зөвхөн ресортын өрөө эзэмшигчид харагдана.');}
+const _mpsV372=R.mps;R.mps=(...a)=>{_mpsV372(...a);if(!isRes())$$('#bd [data-go="mp:gate"],#bd [data-go="mp:power"]').forEach(x=>x.remove());};
+/* Хөршийн чат, групп: зөвхөн айлд (хүүхдийн түвшнээс бусад) */
+[['nbnew','Хөрш рүү бичих'],['nbginfo','Группийн мэдээлэл']].forEach(([k,t])=>{const f=R[k];R[k]=(...a)=>nbOK()?f(...a):lockScr(t,'Хөршийн чат зөвхөн айлд.');});
+{const f=R.chat;R.chat=(k,...a)=>{const c=CH[k];if(c&&(c.nb||c.nbm||c.my)&&!nbOK())return lockScr(c.n,'Хөршийн чат зөвхөн айлд.');return f(k,...a);};}
+/* Сургууль, гараж: нийтэд нээлттэй, айлын задаргааг зочноос нууна */
+const pubNote='<div class="sec"><p class="note" style="margin:0">🔒 Айлын дэлгэрэнгүй мэдээлэл зөвхөн айл, ажилтанд харагдана.</p></div>';
+const _schoolV372=R.school;R.school=(...a)=>{_schoolV372(...a);if(isStaff()||isRes())return;const kp=$('#bd .kp');if(kp&&kp.children[1])kp.children[1].remove();$$('#bd table.utb').forEach(t=>t.closest('.sec')?.remove());$('#bd').insertAdjacentHTML('beforeend',pubNote);};
+const _garageV372=R.garage;R.garage=(...a)=>{_garageV372(...a);if(isStaff()||isRes())return;$$('#bd table.utb tr').forEach(tr=>{if(/Айл ↔ байшин/.test(tr.textContent))tr.remove();});};
+/* Үйлдэл бүрт эрх шалгах */
+const NEED={leadok:'seller',leadnext:'seller',goalset:'ceo',goalok:'ceo',cktick:'daamal',cksave:'daamal',seen:'chair',mtradd:'resident',gadd:'resident',rent:'resident'};
+const _v30aV372=v30act;v30act=(a,d)=>{const n=NEED[a];
+ if(n&&ST.role!==n){toast('🔒 Зөвхөн '+(n==='resident'?'айлд':ROLES[n].n));return true;}
+ if(a==='rent'&&!ST.own.resort){toast('🔒 Зөвхөн ресортын өрөө эзэмшигчид');return true;}
+ if(a==='matok'){const m={order:'pm',in:'daamal',use:'daamal'}[d.k];if(m&&ST.role!==m){toast('🔒 Зөвхөн '+ROLES[m].n);return true;}}
+ return _v30aV372(a,d);};
+const _v31aV372=v31act;v31act=(a,d)=>{if(a==='gift'&&!(isRes()&&ST.own.house)){toast('🔒 Зөвхөн хаус эзэмшигчид');return true;}return _v31aV372(a,d);};
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-v30^="ltp"]');if(c&&ST.role!=='seller'){e.stopImmediatePropagation();e.preventDefault();toast('🔒 Зөвхөн Борлуулагч');return;}
+ const b=e.target.closest('[data-act="actok"]');if(b){const x=ACTS.find(y=>y[0]===b.dataset.k);if(x&&x[3]!==ST.role){e.stopImmediatePropagation();e.preventDefault();closeSheet();toast('🔒 Энэ эрх зөвхөн '+ROLES[x[3]].n+'-д');}}},true);
+
 setTab('chats');
 }
 </script>
