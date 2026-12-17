@@ -4317,8 +4317,9 @@ function init3711(){clearTimeout(tm3711);const w=$('#bd .v3710');if(!w||w.datase
  tr.addEventListener('transitionend',e=>{if(e.target===tr&&pos===N){mv(0,false);all[N].classList.remove('on');all[0].classList.add('on');}});
  ds.forEach((d,i)=>d.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();to(i);}));
  let x0=null,sw=false;w.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;sw=false;},{passive:true});
- w.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){sw=true;to(pos%N+(dx<0?1:-1));}x0=null;});
+ w.addEventListener('touchend',e=>{if(x0===null)return;if(w.dataset.hold){x0=null;return;}const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){sw=true;to(pos%N+(dx<0?1:-1));}x0=null;});
  w.addEventListener('click',e=>{if(sw){e.stopPropagation();e.preventDefault();sw=false;}},true);/* гүйлгэхэд карт нээгдэхгүй */
+ w._to=to;w._pos=()=>pos%N;w._N=N;w._pause=()=>{clearTimeout(tm3711);dw.classList.add('ps');};w._play=()=>{dw.classList.remove('ps');to(pos%N);};
  act(0);ds[0].classList.add('on');sch();}
 const _homeV3711=R.home;R.home=()=>{_homeV3711();init3711();};
 {const st=document.createElement('style');st.textContent=`
@@ -4341,6 +4342,38 @@ const _homeV3711=R.home;R.home=()=>{_homeV3711();init3711();};
 .v3711tr .v3710c.on .v3710ft>:first-child{animation-delay:.95s}.v3711tr .v3710c.on .v3710ft>:last-child{animation-delay:1.05s}
 @keyframes v3711in{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.v3711tr{transition:none}.v3711tr *{animation:none!important;opacity:1!important;transform:none!important}}`;document.head.appendChild(st);}
+
+/* ===== V37.12: Постер дээр УДААН ДАРАХ (hold) → томруулж харна, дарсан чигтээ хуруугаа хажуу тийш чирэхэд солигдоно, суллахад хаагдаж слайд үргэлжилнэ ===== */
+{let hT=null,hx=0,hy=0,on=false,ov=null,swal=false;
+ const W=()=>$('#bd .v3710');
+ const card=(w,i,dir)=>{const c=w.querySelectorAll('.v3711tr > .v3710c')[i].cloneNode(true);c.classList.add('on');c.removeAttribute('data-go');
+  const box=ov.querySelector('.v3712c');box.innerHTML='';box.appendChild(c);box.className='v3712c'+(dir?' '+dir:'');void box.offsetWidth;box.classList.add('in');
+  ov.querySelector('.v3712n').textContent=(i+1)+' / '+w._N;};
+ const open=w=>{on=true;w.dataset.hold=1;w._pause();if(navigator.vibrate)navigator.vibrate(12);
+  ov=document.createElement('div');ov.className='v3712ov';ov.innerHTML='<div class="v3712c"></div><div class="v3712h"><span class="v3712n"></span>‹ чирж солих › · суллахад хаагдана</div>';$('#ph').appendChild(ov);
+  card(w,w._pos(),'');requestAnimationFrame(()=>ov.classList.add('sh'));};
+ const close=()=>{const w=W();on=false;if(w){delete w.dataset.hold;w._play();}if(ov){const o=ov;o.classList.remove('sh');setTimeout(()=>o.remove(),220);ov=null;}};
+ document.addEventListener('pointerdown',e=>{const w=e.target.closest('#bd .v3710');if(!w||!w._to||e.target.closest('.v3711d'))return;hx=e.clientX;hy=e.clientY;swal=false;clearTimeout(hT);hT=setTimeout(()=>{open(w);swal=true;},380);});
+ document.addEventListener('pointermove',e=>{if(!hT&&!on)return;const dx=e.clientX-hx,dy=e.clientY-hy;
+  if(!on){if(Math.abs(dx)>10||Math.abs(dy)>10){clearTimeout(hT);hT=null;}return;}
+  e.preventDefault();if(Math.abs(dx)>55){const w=W();if(!w)return;const N=w._N,i=(w._pos()+(dx<0?1:-1)+N)%N;w._to(i);w._pause();card(w,i,dx<0?'fr':'fl');hx=e.clientX;hy=e.clientY;if(navigator.vibrate)navigator.vibrate(8);}},{passive:false});
+ const up=()=>{clearTimeout(hT);hT=null;if(on)close();};
+ document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+ document.addEventListener('click',e=>{if(swal&&e.target.closest('#bd .v3710')){e.stopPropagation();e.preventDefault();swal=false;}},true);/* hold-ын дараа карт нээгдэхгүй */
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('#bd .v3710'))e.preventDefault();});}
+{const st=document.createElement('style');st.textContent=`
+.v3710{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.v3711d.ps button.on::after{animation-play-state:paused}
+.v3712ov{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(4,8,6,.82);backdrop-filter:blur(8px);opacity:0;transition:opacity .2s;touch-action:none}
+.v3712ov.sh{opacity:1}
+.v3712c{width:94%;transform:scale(.88);opacity:0;transition:transform .32s cubic-bezier(.2,.8,.3,1),opacity .25s}
+.v3712c.fr{transform:translateX(40%) scale(.92)}.v3712c.fl{transform:translateX(-40%) scale(.92)}
+.v3712c.in{transform:none;opacity:1}
+.v3712c .v3710c{width:100%;pointer-events:none;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.v3712c .v3710im{height:min(56vh,430px);background-size:cover!important}
+.v3712c .v379tx h1{font-size:30px}.v3712c .v379tx>b{font-size:15px}.v3712c .v379ch i{font-size:11.5px;padding:6px 10px}
+.v3712h{font-size:12px;color:rgba(255,255,255,.7);display:flex;gap:10px;align-items:center}
+.v3712n{padding:3px 9px;border-radius:9px;background:rgba(255,255,255,.12);color:#fff}`;document.head.appendChild(st);}
 
 setTab('chats');
 }
