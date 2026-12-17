@@ -4070,6 +4070,36 @@ document.addEventListener('click',e=>{
  const c=e.target.closest('[data-v30^="ltp"]');if(c&&ST.role!=='seller'){e.stopImmediatePropagation();e.preventDefault();toast('🔒 Зөвхөн Борлуулагч');return;}
  const b=e.target.closest('[data-act="actok"]');if(b){const x=ACTS.find(y=>y[0]===b.dataset.k);if(x&&x[3]!==ST.role){e.stopImmediatePropagation();e.preventDefault();closeSheet();toast('🔒 Энэ эрх зөвхөн '+ROLES[x[3]].n+'-д');}}},true);
 
+/* ===== V37.3: ЧАТ ЖАГСААЛТ «Чат | Групп» сэлгэгчтэй (2026-12-17) — Чат: хувийн чат, туслах, борлуулагч, хөршүүд, СӨХ, албан хуудсууд · Групп: хотхоны, блокийн, ажлын, үүсгэсэн групп ===== */
+ST.cseg='chat';
+const isGrpChat=k=>{const c=CH[k];return!!c&&(k==='grp'||k==='blk'||k==='team'||!!c.nbm||(!!c.own&&!!c.grp));};
+const grpCnt=k=>{const c=CH[k];return c.nbm?c.nbm.length+1:c.grp?c.grp.length+1:0;};
+const _chatsV373=R.chats;R.chats=()=>{_chatsV373();const bd=$('#bd'),g=ST.cseg==='grp';
+ const rows=[...bd.querySelectorAll('.row')],isG=r=>{const m=(r.dataset.go||'').match(/^chat:(.+)$/);return!!m&&isGrpChat(m[1]);};
+ const un=side=>rows.filter(r=>isG(r)===side).reduce((a,r)=>{const m=(r.dataset.go||'').match(/^(?:chat|oa):(.+)$/);return a+(m&&!ST.mute[m[1]]?(ST.unread[m[1]]||0):0);},0);
+ const uc=un(false),ug=un(true);
+ rows.forEach(r=>{if(isG(r)){const k=r.dataset.go.slice(5),b=r.querySelector('.tx b'),n=grpCnt(k);if(b&&n&&!b.querySelector('.v373n'))b.insertAdjacentHTML('beforeend',`<span class="v373n">👥 ${n}</span>`);}
+  if(isG(r)!==g)r.remove();});
+ if(g){bd.querySelectorAll('.lbl,.v37sb,#rec,.welcome,.sr[data-act="rec"]').forEach(x=>x.remove());
+  const left=bd.querySelectorAll('.row').length,kid=isAil()&&AL()==='kid';
+  const sr=bd.querySelector('.sr');const add=kid?'':row('➕','s','Групп үүсгэх',nbOK()?'Хөршүүд, блок, СӨХ':isStaff()?'Ажлын баг':'Борлуулагч, туслах','','data-go="newgroup"');
+  const empty=left?'':`<div class="v373e"><div>👥</div><b>${kid?'Хүүхдийн түвшинд групп чат алга':'Групп байхгүй байна'}</b><p>${kid?'Сургууль, цэцэрлэгийн мэдээ «Чат» хэсэгт ирнэ.':ST.role==='guest'?'Айл болсны дараа хотхоны болон блокийн группт автоматаар нэгдэнэ.':'Шинэ групп үүсгэж хөршүүд, хамтран ажиллагсдаа урина уу.'}</p>${kid?'':'<button data-go="newgroup">＋ Групп үүсгэх</button>'}</div>`;
+  if(sr)bd.prepend(sr);const fr=bd.querySelector('.row');if(left&&fr)fr.insertAdjacentHTML('beforebegin',add);else if(sr)sr.insertAdjacentHTML('afterend',empty);else bd.insertAdjacentHTML('afterbegin',empty);}
+ const sg=document.createElement('div');sg.className='v373s';
+ sg.innerHTML=`<button data-cseg="chat" class="${g?'':'on'}">Чат${uc?`<i>${uc}</i>`:''}</button><button data-cseg="grp" class="${g?'on':''}">Групп${ug?`<i>${ug}</i>`:''}</button>`;
+ bd.prepend(sg);};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cseg]');if(!b)return;e.stopPropagation();e.preventDefault();ST.cseg=b.dataset.cseg;$('#bd').scrollTop=0;R.chats();},true);
+/* Групп үүсгэсний дараа буцахад «Групп» хэсэг нээлттэй байна */
+const _newgroupV373=R.newgroup;R.newgroup=(...a)=>{ST.cseg='grp';return _newgroupV373(...a);};
+{const st=document.createElement('style');st.textContent=`
+.v373s{display:flex;gap:4px;margin:8px auto 6px;padding:4px;width:max-content;min-width:220px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:3;backdrop-filter:blur(10px)}
+.v373s button{flex:1;border:0;background:transparent;color:inherit;opacity:.6;font:inherit;font-size:15px;font-weight:600;padding:8px 22px;border-radius:999px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.v373s button.on{background:rgba(255,255,255,.14);opacity:1}
+.v373s i{font-style:normal;font-size:11px;min-width:18px;height:18px;line-height:18px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff}
+.v373n{font-weight:400;font-size:12px;opacity:.55;margin-left:6px;white-space:nowrap}
+.v373e{text-align:center;padding:56px 24px 24px;opacity:.9}.v373e>div{font-size:44px;opacity:.5}.v373e b{display:block;font-size:17px;margin:10px 0 4px;opacity:.75}.v373e p{font-size:13.5px;opacity:.6;margin:0 0 16px}
+.v373e button{border:0;border-radius:14px;padding:12px 20px;font:inherit;font-weight:600;background:rgba(255,255,255,.1);color:inherit;cursor:pointer}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
