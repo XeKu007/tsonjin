@@ -4115,6 +4115,16 @@ const _contactsV374=R.contacts;R.contacts=()=>{_contactsV374();const bd=$('#bd')
 /* Чат жагсаалтын хайлтын товч: аль хэсэгт байгаагаар нь хайлт нээгдэнэ (хайлтын дэлгэц дээр сэлгэгч байхгүй) */
 const _chatsV374=R.chats;R.chats=()=>{_chatsV374();const sr=$('#bd .sr[data-go="contacts"]');if(sr)sr.textContent=ST.cseg==='grp'?'🔍 Групп хайх':'🔍 Чат хайх · харилцагч, албан хуудас';};
 
+
+/* ===== V37.5: «Чат | Групп» сэлгэгчийг жагсаалтаас толгой хэсэг (#hd) рүү шилжүүлэв — «Чат» гарчгийн оронд ===== */
+const _chatsV375=R.chats;R.chats=()=>{_chatsV375();const sg=$('#bd > .v373s'),hs=$('#hd > span');if(!sg||!hs)return;
+ sg.classList.add('v375h');hs.replaceWith(sg);};
+{const st=document.createElement('style');st.textContent=`
+.hd .v373s.v375h{position:static;margin:0;padding:3px;min-width:0;gap:2px;background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.14);backdrop-filter:none}
+.hd .v373s.v375h button{font-size:13.5px;padding:4px 16px;line-height:20px}
+.hd .v373s.v375h button.on{background:rgba(255,255,255,.22)}
+.hd .v373s.v375h i{font-size:10px;min-width:16px;height:16px;line-height:16px;padding:0 4px}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
