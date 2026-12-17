@@ -4117,7 +4117,9 @@ const _chatsV374=R.chats;R.chats=()=>{_chatsV374();const sr=$('#bd .sr[data-go="
 
 
 /* ===== V37.5: «Чат | Групп» сэлгэгчийг жагсаалтаас толгой хэсэг (#hd) рүү шилжүүлэв — «Чат» гарчгийн оронд ===== */
-const _chatsV375=R.chats;R.chats=()=>{_chatsV375();const sg=$('#bd > .v373s'),hs=$('#hd > span');if(!sg||!hs)return;
+const _chatsV375=R.chats;R.chats=()=>{_chatsV375();const bd=$('#bd'),sr=bd.querySelector(':scope > .sr'),sb=bd.querySelector(':scope > .v37sb');
+ if(sr&&sb)bd.insertBefore(sr,sb);/* Хайлтын мөр стори (Нэмэх, Хаус, Зах…) мөрийн дээр */
+ const sg=$('#bd > .v373s'),hs=$('#hd > span');if(!sg||!hs)return;
  sg.classList.add('v375h');hs.replaceWith(sg);};
 {const st=document.createElement('style');st.textContent=`
 .hd .v373s.v375h{position:static;margin:0;padding:3px;min-width:0;gap:2px;background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.14);backdrop-filter:none}
