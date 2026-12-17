@@ -4274,6 +4274,36 @@ hero376=function(){const sl=b=>`<div class="v376sl v379" ${tgt37(b.to)}><div cla
 .v379ch i.g{background:#e8c46a;color:#1d1606;border-color:#e8c46a;font-weight:600}
 .v379h .v376dots{left:50%;right:auto;transform:translateX(-50%)}`;document.head.appendChild(st);}
 
+/* ===== V37.10: «Таван зорилго» хэсэгт 6 ПОСТЕР КАРТ (баннер слайдерын оронд) — нэр, үнэ, хуучин үнэ, хөнгөлөлт, «Орох ›» → бүх мэдээлэлтэй хуудас ===== */
+const PC3710=[['resort','rroom'],['town','town'],['house','house'],['zakh','zakh'],['school','school'],['kg','kg']];
+const PR3710={...PR376,town:['100% бэлэн','400 сая ₮','','Зарагдсан']};
+function posters3710(){const T={own:'✓ Эзэмшдэг',gift:'🎁 Бэлэн',wait:'⏳ Хүсэлт'},res=ST.role==='resident';
+ return`<div class="v3710">`+PC3710.map(([k,im])=>{const b=BN376.find(x=>x.im===im),[lb,pr,old,dc]=PR3710[k],go=k==='town'?'mp:town':'g5:'+k,s=k==='town'?'':g5st(k);
+  return`<button class="v3710c" data-go="${go}"><span class="v3710im" style="background-image:url(${IMG376[im]})">
+  <span class="v379tx"><small>ЦОНЖИН КИБЕР СИТИ</small><h1>${b.t}</h1><span>${b.s}</span><b>${b.h}</b><span class="v379ch">${b.ch.map((c,i)=>`<i class="${i?'':'g'}">${c}</i>`).join('')}</span></span>
+  ${dc?`<em class="${dc==='Зарагдсан'?'so':''}">${dc}</em>`:''}${res&&T[s]?`<u class="${s}">${T[s]}</u>`:''}</span>
+  <span class="v3710ft"><span><small>${lb}</small><span class="v3710p"><strong>${pr}</strong>${old?`<s>${old}</s>`:''}</span></span><span class="v3710go">Орох ›</span></span></button>`;}).join('')+`</div>`;}
+const _homeV3710=R.home;R.home=()=>{_homeV3710();if(isStaff())return;const bd=$('#bd');
+ bd.querySelector(':scope > .v376hero')?.remove();clearTimeout(tm376);
+ const gr=bd.querySelector(':scope > .v376gr');if(gr)gr.outerHTML=posters3710();
+ const sh=bd.querySelector(':scope > .v3710')?.previousElementSibling;if(sh&&sh.classList.contains('v376sh')){const sm=sh.querySelector('small');if(sm)sm.textContent='Таны сонгож болох 6 боломж';}};
+{const st=document.createElement('style');st.textContent=`
+.v3710{display:flex;flex-direction:column;gap:12px;margin:0 10px 6px}
+.v3710c{display:flex;flex-direction:column;padding:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.v3710c:active{transform:scale(.985)}
+.v3710im{position:relative;display:block;height:210px;background-size:cover;background-position:center}
+.v3710im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,12,.92) 0%,rgba(8,14,12,.7) 32%,rgba(8,14,12,.15) 62%,rgba(8,14,12,0) 80%)}
+.v3710im .v379tx{display:block;padding-right:56px}.v3710im .v379tx>span{display:block}.v3710im .v379tx>.v379ch{display:flex;padding-right:0;margin-right:-42px}.v376sh button{white-space:nowrap}
+.v3710im em{position:absolute;top:12px;right:12px;z-index:3;font-style:normal;font-size:12px;font-weight:700;padding:4px 9px;border-radius:9px;background:var(--acc);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.v3710im em.so{background:rgba(8,14,12,.75);border:1px solid rgba(255,255,255,.35);font-weight:600}
+.v3710im u{position:absolute;left:12px;bottom:10px;z-index:3;text-decoration:none;font-size:11px;padding:4px 9px;border-radius:9px;background:rgba(8,14,12,.75)}.v3710im u.own{background:var(--acc);color:#fff}
+.v3710ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 11px}
+.v3710ft small{display:block;font-size:10.5px;color:var(--mute)}
+.v3710p{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.v3710p strong{font-size:19px;color:var(--acc);font-weight:600!important;white-space:nowrap}.v3710p strong small{display:inline;font-size:12px;color:inherit}
+.v3710p s{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.v3710go{flex:none;padding:9px 16px;border-radius:12px;background:var(--acc);color:#fff;font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(34,179,108,.3)}`;document.head.appendChild(st);}
+
 setTab('chats');
 }
 </script>
