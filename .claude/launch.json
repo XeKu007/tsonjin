@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8035", "--bind", "127.0.0.1"],
       "port": 8035
+    },
+    {
+      "name": "tsonjin-ps",
+      "runtimeExecutable": "pwsh",
+      "runtimeArgs": ["-NoProfile", "-File", ".claude/serve.ps1", "-Port", "8036"],
+      "port": 8036
     }
   ]
 }
