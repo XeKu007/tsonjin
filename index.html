@@ -4389,7 +4389,7 @@ function meAil(){const lv=AL(),V=AILV[lv],kid=lv==='kid',fin=ailPay(),unr=ST.nt.
  `<div class="lbl">МИНИЙ АЙЛ</div>`+srow('👨‍👩‍👧','Миний айл · тойм, гишүүд, эрх','data-go="ail"')+srow('✍️',kid?'Санал хүсэлт илгээх':'Хүсэлт илгээх','data-act="rq_new"')+srow('📬','Миний хүсэлтүүд · '+op+' нээлттэй','data-go="rqs"')+
  (kid?`<div class="lbl">СУРГУУЛЬ, ЦЭЦЭРЛЭГ</div>`+srow('📅','Миний ирц','data-go="kids"')+srow(L('school'),'Цонжин Кибер Боардинг Сургууль','data-go="mp:school"')+srow(L('zuzu'),'Зузугийн найзууд цэцэрлэг','data-go="mp:zuzu"')+srow('🗺','Хотын зураг','data-tab2="city"')
   :(fin?`<div class="lbl">ТӨЛБӨР, ХӨРӨНГӨ</div>`+srow('🧾','Энэ сарын төлбөр · '+billsDue().n+' нэхэмжлэх','data-go="bills"')+srow('⚡','Ус, цахилгаан, дулаан','data-go="util"')+srow('🏡','Сингл хаус №54 · төлбөрийн хуваарь','data-go="myhouse"')+srow('💼','Айлын хөрөнгө · Зах, Ресорт','data-go="assets"'):'')+
-  `<div class="lbl">ҮЙЛЧИЛГЭЭ</div>`+(fin&&(o.school||o.kg)?srow('🎓','Манай хүүхдүүд · ирц, хоол','data-go="kids"'):'')+(fin?'':srow('🏡','Сингл хаус №54 · ерөнхий мэдээлэл','data-go="myhouse"'))+srow(SOHL,'СӨХ · мэдэгдэл, санал асуулга','data-go="mp:soh"')+srow('🚪','Хаалга · зочны эрх','data-go="gate"')+srow('⚡','Тоолуурын заалт илгээх','data-go="meter"')+
+  `<div class="lbl">ҮЙЛЧИЛГЭЭ</div>`+(fin&&(o.school||o.kg)?srow('🎓','Манай хүүхдүүд · ирц, хоол','data-go="kids"'):'')+(fin?'':srow('🏡','Сингл хаус №54 · ерөнхий мэдээлэл','data-go="myhouse"'))+(AL()==='sp'?srow('📍','Хүүхэд хаана байна · газрын зураг','data-go="kidmap"'):'')+srow(SOHL,'СӨХ · мэдэгдэл, санал асуулга','data-go="mp:soh"')+srow('🚪','Хаалга · зочны эрх','data-go="gate"')+srow('⚡','Тоолуурын заалт илгээх','data-go="meter"')+
   `<div class="lbl">ЦОНЖИН</div>`+srow('🗺','Хотын зураг','data-tab2="city"')+srow('⭐','Хадгалсан мессеж · '+favAll().length,'data-act="c_fav"')+srow('🎬','Рийл','data-go="reels"')+srow('🧩','Мини-програмууд','data-go="mps"'))+
  `<div class="lbl">БУСАД</div>`+srow('⚙️','Тохиргоо','data-go="settings"')+srow('📘','Заавар','data-act="guide"')+srow('↩','Гарах','data-act="lg_out"'),{});}
 const _meH=R.me;R.me=()=>{if(isAil()&&AL()!=='own')return meAil();_meH();};
@@ -5820,6 +5820,20 @@ b.sohl.v3739s{display:grid;place-items:center;width:100%;height:100%;font-size:i
 
 /* V37.40: апп-ын хуудас солигдоход нэгжийн цонхыг хаана */
 const _showV3740=show;show=function(t,b,o){TVB.ppClose&&TVB.ppClose();_showV3740(t,b,o);};
+/* V37.47: Эхнэр/нөхөр эрх — хүүхэд хаана байна (хаалганы ирцээр, хотын зураг дээр) */
+const KLOC_OK=()=>isAil()&&AL()==='sp';
+R.kidmap=()=>{if(!KLOC_OK()){toast('Зөвхөн эхнэр / нөхөр эрхэд');return;}
+ const o=ownX(),K=KID.filter(k=>o[k.own]);
+ if(!K.length)return show('Хүүхэд хаана байна',`<div class="sec v37next"><small>БҮРТГЭЛ АЛГА</small><b>Хүүхэд бүртгэлгүй байна</b><p>Сургууль, цэцэрлэгт бүртгэлтэй хүүхдийн байршил энд харагдана.</p><div class="v31b2"><button class="btn" data-go="kids">🎓 Манай хүүхдүүд</button></div></div>`,{back:true});
+ if(!K.some(k=>k.k===ST.kid))ST.kid=K[0].k;
+ const kd=K.find(k=>k.k===ST.kid),sc=kd.own==='school',td=kAtt(kd.k,YR,MON)[DAY-1]||{st:''},in_=td.st==='p'||td.st==='l',place=sc?'Цонжин Кибер Боардинг Сургууль':'Зузугийн найзууд цэцэрлэг';
+ const st=in_?`<b style="color:#7fe0a8">● ${place} дотор</b><small>Өнөөдөр ${td.st==='l'?'хоцорч':kd.tm+'-д'} хаалгаар орсон</small>`:`<b style="color:#f2c14e">● Байршил тодорхойгүй</b><small>Өнөөдөр: ${KSN[td.st]||'бүртгэл алга'}. Хаалгаар ороогүй.</small>`;
+ show('Хүүхэд хаана байна',dbar('Жишээ өгөгдөл. Байршлыг сургууль, цэцэрлэгийн хаалганы ирцийн бүртгэлээр харуулна (GPS биш). Зөвхөн эхнэр / нөхөр эрхэд харагдана.')+
+  (K.length>1?`<div class="sec" style="padding:8px 12px">${chip37('kid',K.map(k=>[k.k,k.e+' '+k.t]),kd.k)}</div>`:'')+
+  `<div class="sec"><div class="v37tkh" style="margin:0"><div><b>${kd.e} ${kd.t} · ${kd.g}</b>${st}</div></div></div>`+
+  `<div id="tvslot"></div><p class="note" style="margin:8px 14px">Зураг дээр ${sc?'сургууль':'цэцэрлэг'} рүү автоматаар очно.</p>`+
+  `<div class="sec">`+srow('📅','Ирцийн дэлгэрэнгүй','data-go="kids"')+srow(sc?L('school'):L('zuzu'),place,`data-go="mp:${sc?'school':'zuzu'}"`)+`</div>`,{back:true});
+ setTimeout(()=>{try{tvZoom(1);tvJump(sc?'e':'k');}catch(e){}},350);};
 setTab('chats');
 }
 </script>
