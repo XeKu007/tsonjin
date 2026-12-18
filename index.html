@@ -4105,7 +4105,7 @@ const AILTAG='<em class="v37ail">Айл</em>';
 
 /* ---------- ЭРХИЙН ХАМГААЛАЛТ: түвшин бүр зөвхөн өөрийн хэсгийг нээнэ (даалгаврын эрхийн хүснэгт) ---------- */
 const LK_OWN=['docs'],LK_CO=['docs','biz','rroom','assets','pay','payto','paypin','payok','paycode','bills','util','kids'];
-const KID_OK=['kids','rqnew','rqs','rq','ail','prof','settings','notif','myqr','limits','dl','top','art','moments','reels','oainfo'],KID_MP=['school','zuzu','city','map','repair','contact'],KID_CH=['oa:school','oa:zuzu','chat:notice'];
+const KID_OK=['kids','kidshare','rqnew','rqs','rq','ail','prof','settings','notif','myqr','limits','dl','top','art','moments','reels','oainfo'],KID_MP=['school','zuzu','city','map','repair','contact'],KID_CH=['oa:school','oa:zuzu','chat:notice'];
 function ailBlock(n,a){if(!isAil()||AL()==='own')return'';
  if(AL()==='kid')return KID_OK.includes(n)||(n==='mp'&&KID_MP.includes(a[0]))||((n==='oa'||n==='chat')&&KID_CH.includes(n+':'+a[0]))?'':'kid';
  if(AL()==='sp')return LK_OWN.includes(n)?'own':'';return LK_CO.includes(n)?'co':'';}
@@ -4387,7 +4387,7 @@ function meAil(){const lv=AL(),V=AILV[lv],kid=lv==='kid',fin=ailPay(),unr=ST.nt.
  show('Би',`<div class="v37pf"><button class="pa" data-go="prof"><span class="av ${kid?'k':'s'}">${ST.prof.av||V.e}</span></button><div class="pi"><b>${esc(myName())} ${DM37}</b><small>Айл · Сингл хаус №54 · Цонжин ID TS-000054-${ME().id}</small><div class="pb2"><button data-go="prof">✎ Засах</button><button data-go="myqr">▦ Миний QR</button><button data-act="role">⇄ Үүрэг</button></div></div></div>
  <div class="v37ps">${S.map(s=>`<button ${tgt37(s[2])}><b>${s[0]}</b><span>${s[1]}</span></button>`).join('')}</div>`+
  `<div class="lbl">МИНИЙ АЙЛ</div>`+srow('👨‍👩‍👧','Миний айл · тойм, гишүүд, эрх','data-go="ail"')+srow('✍️',kid?'Санал хүсэлт илгээх':'Хүсэлт илгээх','data-act="rq_new"')+srow('📬','Миний хүсэлтүүд · '+op+' нээлттэй','data-go="rqs"')+
- (kid?`<div class="lbl">СУРГУУЛЬ, ЦЭЦЭРЛЭГ</div>`+srow('📅','Миний ирц','data-go="kids"')+srow(L('school'),'Цонжин Кибер Боардинг Сургууль','data-go="mp:school"')+srow(L('zuzu'),'Зузугийн найзууд цэцэрлэг','data-go="mp:zuzu"')+srow('🗺','Хотын зураг','data-tab2="city"')
+ (kid?`<div class="lbl">СУРГУУЛЬ, ЦЭЦЭРЛЭГ</div>`+srow('📅','Миний ирц','data-go="kids"')+srow('📍','Байршлаа хуваалцах'+(klocOn()?' · асаалттай':klReq()?' · 🔔 хүсэлт ирсэн':''),'data-go="kidshare"')+srow(L('school'),'Цонжин Кибер Боардинг Сургууль','data-go="mp:school"')+srow(L('zuzu'),'Зузугийн найзууд цэцэрлэг','data-go="mp:zuzu"')+srow('🗺','Хотын зураг','data-tab2="city"')
   :(fin?`<div class="lbl">ТӨЛБӨР, ХӨРӨНГӨ</div>`+srow('🧾','Энэ сарын төлбөр · '+billsDue().n+' нэхэмжлэх','data-go="bills"')+srow('⚡','Ус, цахилгаан, дулаан','data-go="util"')+srow('🏡','Сингл хаус №54 · төлбөрийн хуваарь','data-go="myhouse"')+srow('💼','Айлын хөрөнгө · Зах, Ресорт','data-go="assets"'):'')+
   `<div class="lbl">ҮЙЛЧИЛГЭЭ</div>`+(fin&&(o.school||o.kg)?srow('🎓','Манай хүүхдүүд · ирц, хоол','data-go="kids"'):'')+(fin?'':srow('🏡','Сингл хаус №54 · ерөнхий мэдээлэл','data-go="myhouse"'))+(AL()==='sp'?srow('📍','Хүүхэд хаана байна · газрын зураг','data-go="kidmap"'):'')+srow(SOHL,'СӨХ · мэдэгдэл, санал асуулга','data-go="mp:soh"')+srow('🚪','Хаалга · зочны эрх','data-go="gate"')+srow('⚡','Тоолуурын заалт илгээх','data-go="meter"')+
   `<div class="lbl">ЦОНЖИН</div>`+srow('🗺','Хотын зураг','data-tab2="city"')+srow('⭐','Хадгалсан мессеж · '+favAll().length,'data-act="c_fav"')+srow('🎬','Рийл','data-go="reels"')+srow('🧩','Мини-програмууд','data-go="mps"'))+
@@ -5827,11 +5827,15 @@ R.kidmap=()=>{if(!KLOC_OK()){toast('Зөвхөн эхнэр / нөхөр эрх�
  if(!K.length)return show('Хүүхэд хаана байна',`<div class="sec v37next"><small>БҮРТГЭЛ АЛГА</small><b>Хүүхэд бүртгэлгүй байна</b><p>Сургууль, цэцэрлэгт бүртгэлтэй хүүхдийн байршил энд харагдана.</p><div class="v31b2"><button class="btn" data-go="kids">🎓 Манай хүүхдүүд</button></div></div>`,{back:true});
  if(!K.some(k=>k.k===ST.kid))ST.kid=K[0].k;
  const kd=K.find(k=>k.k===ST.kid),sc=kd.own==='school',td=kAtt(kd.k,YR,MON)[DAY-1]||{st:''},in_=td.st==='p'||td.st==='l',place=sc?'Цонжин Кибер Боардинг Сургууль':'Зузугийн найзууд цэцэрлэг';
- const st=in_?`<b style="color:#7fe0a8">● ${place} дотор</b><small>Өнөөдөр ${td.st==='l'?'хоцорч':kd.tm+'-д'} хаалгаар орсон</small>`:`<b style="color:#f2c14e">● Байршил тодорхойгүй</b><small>Өнөөдөр: ${KSN[td.st]||'бүртгэл алга'}. Хаалгаар ороогүй.</small>`;
- show('Хүүхэд хаана байна',dbar('Жишээ өгөгдөл. Байршлыг сургууль, цэцэрлэгийн хаалганы ирцийн бүртгэлээр харуулна (GPS биш). Зөвхөн эхнэр / нөхөр эрхэд харагдана.')+
+ const G=klocGet(kd.k),ph=!!G,lat=ph?G.lat:47.805883,lng=ph?G.lng:107.5510199,pin=ph||in_,d=.01,bb=[lng-d,lat-d*.6,lng+d,lat+d*.6].map(x=>x.toFixed(5)).join(',');
+ const st=ph?`<b style="color:#7fe0a8">● Утаснаас · ${klocAgo(G.ts)}</b><small>Нарийвчлал ±${Math.round(G.acc||0)} м · ${G.lat.toFixed(5)}, ${G.lng.toFixed(5)}</small>`
+  :in_?`<b style="color:#7fe0a8">● ${place} дотор</b><small>Өнөөдөр ${td.st==='l'?'хоцорч':kd.tm+'-д'} хаалгаар орсон</small>`:`<b style="color:#f2c14e">● Байршил тодорхойгүй</b><small>Өнөөдөр: ${KSN[td.st]||'бүртгэл алга'}. Хаалгаар ороогүй.</small>`;
+ const lab=ph?`${kd.t} · ${klocAgo(G.ts)}`:`${kd.t} · ${td.st==='l'?'хоцорсон':kd.tm}`;
+ show('Хүүхэд хаана байна',dbar(ph?'Байршлыг хүүхдийн утаснаас авсан. Хүүхэд өөрөө «Байршлаа хуваалцах»-ыг асаасан үед л харагдана. Зөвхөн эхнэр / нөхөр эрхэд.':'Хүүхдийн утас байршил хуваалцаагүй байна. Одоогоор сургууль, цэцэрлэгийн хаалганы ирцээр харуулж байна. Зөвхөн эхнэр / нөхөр эрхэд.')+
   (K.length>1?`<div class="sec" style="padding:8px 12px">${chip37('kid',K.map(k=>[k.k,k.e+' '+k.t]),kd.k)}</div>`:'')+
   `<div class="sec"><div class="v37tkh" style="margin:0"><div><b>${kd.e} ${kd.t} · ${kd.g}</b>${st}</div></div></div>`+
-  `<div class="sec" style="padding:0;overflow:hidden"><div style="position:relative;height:300px"><iframe title="Газрын зураг" loading="lazy" style="border:0;width:100%;height:100%;display:block" src="https://www.openstreetmap.org/export/embed.html?bbox=107.5410,47.7999,107.5610,47.8119&layer=mapnik${in_?'&marker=47.805883,107.5510199':''}"></iframe>${in_?`<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-100%) translateY(-44px);pointer-events:none;background:#f59ac7;color:#2a0f1d;font:700 13px/1.2 Inter,system-ui,sans-serif;padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.45)">📍 ${kd.t} · ${td.st==='l'?'хоцорсон':kd.tm}</div>`:`<div style="position:absolute;left:12px;top:12px;background:rgba(14,21,19,.85);color:#f2c14e;font-size:12.5px;padding:5px 10px;border-radius:999px">Байршил тодорхойгүй</div>`}</div><p class="note" style="margin:8px 12px">${place} · Цонжин хотхон, Эрдэнэ сум. Сургууль, цэцэрлэгийн яг цэг бүртгэлгүй тул хотхоны байршлаар (47.8059, 107.5510) харуулна.</p><a class="btn l" style="margin:0 12px 12px" href="https://maps.google.com/maps?q=47.805883,107.5510199&z=16" target="_blank" rel="noopener">Google Maps-д нээх</a></div>`+
+  `<div class="sec" style="padding:0;overflow:hidden"><div style="position:relative;height:300px"><iframe title="Газрын зураг" loading="lazy" style="border:0;width:100%;height:100%;display:block" src="https://www.openstreetmap.org/export/embed.html?bbox=${bb}&layer=mapnik${pin?`&marker=${lat},${lng}`:''}"></iframe>${pin?`<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-100%) translateY(-44px);pointer-events:none;background:#f59ac7;color:#2a0f1d;font:700 13px/1.2 Inter,system-ui,sans-serif;padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.45)">📍 ${esc(lab)}</div>`:`<div style="position:absolute;left:12px;top:12px;background:rgba(14,21,19,.85);color:#f2c14e;font-size:12.5px;padding:5px 10px;border-radius:999px">Байршил тодорхойгүй</div>`}</div>`+
+  `<p class="note" style="margin:8px 12px">${ph?'Хүүхдийн утасны GPS. Утас асаалттай, интернэттэй үед шинэчлэгдэнэ.':`${place} · Цонжин хотхон. Сургуулийн яг цэг бүртгэлгүй тул хотхоны байршлаар харуулна.`}</p><div class="v31b2" style="margin:0 12px 12px"><button class="btn l" data-act="kloc_rf">↻ Шинэчлэх</button><a class="btn l" href="https://maps.google.com/maps?q=${lat},${lng}&z=16" target="_blank" rel="noopener">Google Maps</a></div></div>`+
   `<div class="sec">`+srow('📅','Ирцийн дэлгэрэнгүй','data-go="kids"')+srow(sc?L('school'):L('zuzu'),place,`data-go="mp:${sc?'school':'zuzu'}"`)+`</div>`,{back:true});
 };
 /* V37.48: Хүүхдийн байршлыг хотын зураг дээр тэмдэг (pin)-ээр харуулна */
@@ -5851,6 +5855,55 @@ function kpinPut(sc,lab){const ms=tvQ('.mscroll');if(!ms)return;const R=ms.getRo
  const td=kAtt(kd.k,YR,MON)[DAY-1]||{st:''},in_=td.st==='p'||td.st==='l',sc=kd.own==='school';
  setTimeout(()=>{if(!$('#tvslot'))return;if(in_)kpinPut(sc,`${kd.t} · ${td.st==='l'?'хоцорсон':kd.tm}`);else kpinClear();},500);};}
 {const _sk=show;show=function(t,b,o){kpinClear();_sk(t,b,o);};}
+/* V37.50: Хүүхдийн утаснаас байршил авах (хүүхэд өөрөө асаана → эхнэр/нөхөр зураг дээр харна) */
+const KLK='tsj_kloc';
+const klocAll=()=>{try{return JSON.parse(localStorage.getItem(KLK)||'{}');}catch(e){return{};}};
+const klocGet=k=>klocAll()[k]||null;
+const klocAgo=ts=>{const m=Math.max(0,Math.round((Date.now()-ts)/60000));return m<1?'дөнгөж сая':m<60?m+' мин өмнө':Math.round(m/60)+' цагийн өмнө';};
+let klocW=null;
+function klocStart(){if(!('geolocation' in navigator)){toast('Энэ утас байршил өгөх боломжгүй');return;}
+ const save=p=>{const A=klocAll();A.s1={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,ts:Date.now()};localStorage.setItem(KLK,JSON.stringify(A));if(stack.length&&stack.at(-1)[0]==='kidshare')rerender();};
+ const err=e=>{toast(e.code===1?'Байршлын зөвшөөрөл өгөөгүй байна. Утасны тохиргооноос зөвшөөрнө үү':'Байршил авч чадсангүй');klocStop();if(stack.length&&stack.at(-1)[0]==='kidshare')rerender();};
+ klocStop(true);localStorage.setItem(KLK+'_on','1');klocW=navigator.geolocation.watchPosition(save,err,{enableHighAccuracy:true,maximumAge:60000,timeout:20000});}
+function klocStop(keep){if(klocW!=null)navigator.geolocation.clearWatch(klocW);klocW=null;if(!keep){localStorage.removeItem(KLK+'_on');const A=klocAll();delete A.s1;localStorage.setItem(KLK,JSON.stringify(A));}}
+const klocOn=()=>localStorage.getItem(KLK+'_on')==='1';
+R.kidshare=()=>{if(!(isAil()&&AL()==='kid')){toast('Зөвхөн хүүхэд эрхэд');return;}
+ const on=klocOn(),G=klocGet('s1');
+ show('Байршлаа хуваалцах',`<div class="sec v37next"><small>${on?'АСААЛТТАЙ':'УНТРААЛТТАЙ'}</small><b>📍 Байршлаа ээж, аавдаа харуулах</b><p>Асаавал энэ утасны байршил (GPS) эхнэр / нөхөр эрхтэй гэр бүлийн гишүүнд газрын зураг дээр харагдана. Өөр хэн ч харахгүй. Хүссэн үедээ унтрааж болно.</p>`+
+  (on?(G?`<p class="note" style="margin:0 0 8px">Сүүлд илгээсэн: ${klocAgo(G.ts)} · ±${Math.round(G.acc||0)} м</p>`:`<p class="note" style="margin:0 0 8px">Байршил авч байна…</p>`)+`<button class="btn l" data-act="kloc_off">Унтраах</button>`
+   :`<button class="btn" data-act="kloc_on">Асаах</button>`)+`</div>`+
+  `<div class="sec"><p class="note" style="margin:0">Утас «Байршил ашиглах уу?» гэж асуухад «Зөвшөөрөх»-ийг дарна. Апп нээлттэй үед байршил шинэчлэгдэнэ.</p></div>`,{back:true});};
+A37.kloc_on=()=>{klocStart();rerender();};
+A37.kloc_off=()=>{klocStop();toast('Байршил хуваалцахыг унтраалаа');rerender();};
+A37.kloc_rf=()=>rerender();
+if(klocOn())setTimeout(()=>{if(isAil()&&AL()==='kid')klocStart();},800);
+/* V37.51: Утаснаас байршлын зөвшөөрөл авах — эхнэр/нөхөр хүсэлт илгээнэ, хүүхэд зөвшөөрнө, утас OS-ийн зөвшөөрөл асууна */
+const KLRQ='tsj_kloc_req';
+const klReq=()=>{const v=+localStorage.getItem(KLRQ)||0;return v;};
+let klPerm='';
+const klPermRead=()=>{try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(s=>{const ch=klPerm!==s.state;klPerm=s.state;s.onchange=()=>{klPerm=s.state;if(stack.length&&['kidshare'].includes(stack.at(-1)[0]))rerender();};if(ch&&stack.length&&stack.at(-1)[0]==='kidshare')rerender();}).catch(()=>{});}catch(e){}};
+klPermRead();
+const KLPS={granted:['#7fe0a8','Утас зөвшөөрсөн'],prompt:['#f2c14e','Утас асуух болно'],denied:['#ff7d7d','Утас татгалзсан']};
+/* хүүхдийн хуудас: эцэг эхийн хүсэлт + утасны зөвшөөрлийн төлөв */
+{const _ks=R.kidshare;R.kidshare=()=>{klPermRead();_ks();if(!(isAil()&&AL()==='kid'))return;const bd=$('#bd'),first=bd&&bd.querySelector('.sec');if(!first)return;
+ const rq=klReq(),on=klocOn(),P=KLPS[klPerm];
+ const top=document.createElement('div');top.className='sec';
+ top.innerHTML=(rq&&!on?`<div class="v37next" style="margin:0 0 10px"><small>ХҮСЭЛТ · ${klocAgo(rq)}</small><b>👪 Ээж / аав байршлаа хуваалцахыг хүсэж байна</b><p style="margin:4px 0 8px">Зөвшөөрвөл утас «Байршил ашиглах уу?» гэж асууна. Тэнд «Зөвшөөрөх»-ийг дарна.</p><div class="v31b2"><button class="btn" data-act="kloc_on">Зөвшөөрөх</button><button class="btn l" data-act="kl_no">Татгалзах</button></div></div>`:'')+
+  `<div class="row" style="cursor:default"><span class="av s">📱</span><span class="tx"><b>Утасны байршлын зөвшөөрөл</b><small style="color:${P?P[0]:'inherit'}">${P?P[1]:'Төлөв тодорхойгүй'}</small></span></div>`+
+  (klPerm==='denied'?`<p class="note" style="margin:6px 0 0">Утасны <b>Тохиргоо → Апп → Цонжин → Байршил</b> хэсгээс «Зөвшөөрөх» болгоод дахин асаана уу.</p>`:'');
+ first.before(top);}};
+A37.kl_no=()=>{localStorage.removeItem(KLRQ);toast('Хүсэлтээс татгалзлаа');rerender();};
+/* хүүхэд зөвшөөрөхөд хүсэлт хаагдана */
+{const _on=A37.kloc_on;A37.kloc_on=()=>{localStorage.removeItem(KLRQ);_on();};}
+/* эхнэр/нөхрийн хуудас: утас хуваалцаагүй бол зөвшөөрөл хүсэх товч */
+{const _km=R.kidmap;R.kidmap=()=>{_km();if(!KLOC_OK())return;const o=ownX(),kd=KID.filter(k=>o[k.own]).find(k=>k.k===ST.kid);if(!kd||klocGet(kd.k))return;
+ const sec=$('#bd .v37tkh')&&$('#bd .v37tkh').closest('.sec');if(!sec)return;const rq=klReq(),d=document.createElement('div');d.className='sec';
+ d.innerHTML=kd.k!=='s1'?`<p class="note" style="margin:0">${kd.t} утасгүй (апп-д бүртгэлгүй). Хаалганы ирцээр харуулж байна.</p>`
+  :rq?`<div class="row" style="cursor:default"><span class="av s">📲</span><span class="tx"><b>Зөвшөөрөл хүлээж байна</b><small>Хүсэлт илгээсэн · ${klocAgo(rq)}. Хүүхэд утсандаа зөвшөөрмөгц энд харагдана.</small></span></div><div class="v31b2" style="margin-top:8px"><button class="btn l" data-act="kl_req">Дахин илгээх</button><button class="btn l" data-act="kl_cancel">Цуцлах</button></div>`
+  :`<b style="display:block;margin-bottom:4px">📲 Хүүхдийн утаснаас байршил авах</b><p class="note" style="margin:0 0 8px">Хүүхдийн утсанд зөвшөөрлийн хүсэлт очно. Хүүхэд зөвшөөрч, утас нь байршлын зөвшөөрөл өгсний дараа энд бодит байршил харагдана.</p><button class="btn" data-act="kl_req">Зөвшөөрөл хүсэх</button>`;
+ sec.after(d);}};
+A37.kl_req=()=>{localStorage.setItem(KLRQ,String(Date.now()));if(typeof ntAdd==='function')ntAdd('📲','Байршлын хүсэлт илгээлээ','1-р хүүхдийн утас руу','kidmap',true);toast('📲 Хүүхдийн утас руу хүсэлт илгээлээ');rerender();};
+A37.kl_cancel=()=>{localStorage.removeItem(KLRQ);toast('Хүсэлтийг цуцаллаа');rerender();};
 setTab('chats');
 }
 </script>
