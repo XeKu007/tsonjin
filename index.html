@@ -5376,10 +5376,12 @@ function hdr3737(){const pf=$('#bd .v37pf');if(!pf)return;const id=id3736(),av=S
  const sub=id?`Цонжин ID: ${id}`:(ST.role==='guest'?'Худалдан авагч · нэвтрээгүй':(ROLES[ST.role]?.n||''));
  const d=document.createElement('div');d.className='v37pf v3737';
  d.innerHTML=`<button class="v3737a" data-go="prof" aria-label="Профайл">${av}</button><div class="v3737m">
- <div class="v3737n"><b data-go="prof">${esc(myName())}</b><button class="v3737q" data-go="myqr" aria-label="Миний QR">${I3732('qr')}</button></div>
+ <div class="v3737n"><b data-go="prof">${esc(myName())}</b><button class="v3737q" data-go="scan" aria-label="Скан">${I3732('scan')}</button><button class="v3737q" data-go="myqr" aria-label="Миний QR">${I3732('qr')}</button></div>
  <button class="v3737i" data-go="prof"><span>${sub}</span><em>›</em></button>
  <div class="v3737c"><button data-act="role">${I3732('swap2')} Үүрэг</button>${id&&ROLES[ST.role]&&ROLES[ST.role].n!==myName()?`<span>${ROLES[ST.role].n}</span>`:''}</div></div>`;
- pf.replaceWith(d);}
+ pf.replaceWith(d);
+ /* V37.41: «Скан» толгой дахь icon болсон тул жагсаалтаас хасна */
+ $$('#bd .row[data-go="scan"]').forEach(r=>{const g=r.parentElement;r.remove();if(g&&g.classList.contains('v3735g')&&!g.children.length)g.remove();});}
 const _showV3737=show;show=function(t,b,o){_showV3737(t,b,o);if(t==='Би')hdr3737();};
 (()=>{const s=document.createElement('style');s.textContent=`
 #bd .v37pf.v3737{display:flex;gap:18px;align-items:flex-start;margin:0 0 6px;padding:26px 18px 22px;background:none;border:0;border-radius:0}
