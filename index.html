@@ -1052,6 +1052,187 @@ table.v37tb{width:100%;table-layout:auto;border-collapse:collapse;font-size:12px
 .v57rg .rg small{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px}
 .v57rg span{margin-top:10px;font-size:12.5px;line-height:1.25;color:rgba(255,255,255,.88)}
 .v57rg em{font-style:normal;font-size:12.5px;margin-top:2px}
+/* v57: Цонжин Зах (V43 хэв маяг) */
+.v57zp .plan{grid-template-columns:repeat(18,1fr);gap:3px;margin:4px 0 2px}
+.v57zp .plan button{border-radius:3px;transition:opacity .2s,transform .15s}
+.v57zp .plan .s0{background:#6b2630}.v57zp .plan .s1{background:#f2b62e}.v57zp .plan .s2{background:#7fe0a8}
+.v57zp .plan button.sel{outline:2px solid #fff;outline-offset:1px;transform:scale(1.15);position:relative;z-index:1}
+.v57zp .zh{display:flex;align-items:baseline;gap:8px;margin:12px 0 6px;font-size:12px;color:var(--mute)}
+.v57zp .zh b{color:#eaf2ed;font-size:13px;font-weight:600}
+.v57zp .zh em{margin-left:auto;font-style:normal;font-size:11px;color:#7fe0a8;background:rgba(127,224,168,.12);padding:2px 8px;border-radius:999px}
+.v57zp .zc{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5d6e65}
+.v57zp .zc:before,.v57zp .zc:after{content:"";flex:1;border-top:1px dashed #33443b}
+.ph .v57zp .v43sg button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 4px!important;font-size:11px!important}
+.v57zp .v43sg i.d{width:7px;height:7px;border-radius:50%;flex:none}
+.v57zp i.d.s0{background:#c0505d}.v57zp i.d.s1{background:#f2b62e}.v57zp i.d.s2{background:#7fe0a8}
+.v57zp .v43sg button.on i.d{box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.v57zp .zhint{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#0d1411;font-size:12px;color:#9aa8a0}
+.v57zp .zhint i{display:flex;color:#7fe0a8}.v57zp .zhint svg{width:18px;height:18px}
+.ph .v57zp .zsel .zn{display:block;font-size:13px;color:#eaf2ed;margin:6px 0 2px}
+.v57zp .zst{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px}
+.v57zp .zst.s0{background:rgba(192,80,93,.2);color:#ff9aa5}.v57zp .zst.s1{background:rgba(242,182,46,.18);color:#f6d27a}.v57zp .zst.s2{background:rgba(127,224,168,.16);color:#7fe0a8}
+.ph .v57zp .zbk{width:100%;margin-top:10px}
+/* v57: мини-програмын капсул толгойн мөрөнд */
+.ph .hd>.cap{top:50%;right:8px;transform:translateY(-50%);height:auto;background:none;border:0;border-radius:50%}
+.ph .hd>.cap button{width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#e3ece6}
+.ph .hd>.cap button:active{background:rgba(255,255,255,.1)}
+.ph .hd>.cap svg{width:20px;height:20px}
+/* v57: Хотын сул байгаа статистик (нягт) */
+.v57st{margin:12px 12px 6px;padding:10px 2px 2px;border-radius:16px;background:#121a16;border:1px solid rgba(255,255,255,.06)}
+.v57st .sh{display:flex;justify-content:space-between;align-items:baseline;padding:0 9px 8px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.v57st .sh span:last-child{letter-spacing:.02em;text-transform:none;font-size:11.5px}
+.v57st .sh b{color:#eaf2ed;font-weight:600;font-variant-numeric:tabular-nums}
+.v57st .sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ph .v57st .sg button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:6px 7px 10px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;position:relative;transition:background .15s}
+.v57st .sg button+button:before{content:"";position:absolute;left:0;top:8px;bottom:12px;width:1px;background:rgba(255,255,255,.07)}
+.v57st .sg button:hover,.v57st .sg button.on{background:rgba(255,255,255,.04)}
+.v57st .sg button.on+button:before,.v57st .sg button.on:before{opacity:0}
+.v57st .sg button:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
+.v57st .sl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;color:rgba(255,255,255,.62)}
+.v57st .sg b{font:500 22px/1.05 Onest,Inter,system-ui,sans-serif;color:var(--c);font-variant-numeric:tabular-nums}
+.v57st .sg i{display:block;width:100%;height:3px;margin-top:3px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden}
+.v57st .sg s{display:block;height:100%;border-radius:2px;background:var(--c);text-decoration:none}
+@media (max-width:360px){.v57st .sg b{font-size:19px}.v57st .sl{font-size:9.5px}.ph .v57st .sg button{padding:6px 5px 9px}}
+/* v57: Хот табын давхарга, 8px систем */
+#bd>.v57hero{height:216px;margin:0}
+#bd>.v57hero:after{background:linear-gradient(180deg,rgba(8,14,12,0) 35%,rgba(8,14,12,.5) 65%,#0e1513 100%)}
+#bd>.v57hero .in{left:16px;right:16px;bottom:16px}
+#bd>.v57hero .loc{font-size:11px;letter-spacing:.2em}
+#bd>.v57hero h2{margin:8px 0 4px;font-size:26px}
+#bd>.v57hero p{font-size:12.5px}
+#bd>.v57st2{margin:16px 16px 0;padding:0;background:none;border:0;border-radius:0}
+#bd>.v57st2 .sh{display:flex;justify-content:space-between;align-items:center;padding:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+#bd>.v57st2 .sh span:last-child{font-size:12px;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.5)}
+#bd>.v57st2 .sh b{font-size:14px;font-weight:600;color:#eaf2ed;margin-right:2px;font-variant-numeric:tabular-nums}
+#bd>.v57st2 .sg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph #bd>.v57st2 .sg button{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px;border-radius:14px;background:#131c18;border:1px solid rgba(255,255,255,.06);text-align:left;transition:border-color .15s,background .15s}
+#bd>.v57st2 .sg button:before{display:none}
+#bd>.v57st2 .sg button:hover{background:#16201b}
+#bd>.v57st2 .sg button.on{background:#16201b;border-color:var(--c)}
+#bd>.v57st2 .v5r{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#bd>.v57st2 .sl{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:rgba(255,255,255,.72)}
+#bd>.v57st2 .dt{width:8px;height:8px;flex:none;border-radius:50%;background:var(--c)}
+#bd>.v57st2 .sg b{flex:none;font:500 21px/1 Onest,Inter,system-ui,sans-serif;color:var(--c);font-variant-numeric:tabular-nums}
+#bd>.v57st2 .br{display:block;height:3px;margin:0;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden}
+#bd>.v57st2 .br s{display:block;height:100%;border-radius:2px;background:var(--c);text-decoration:none}
+.ph #bd>.v57cz{gap:8px;margin:16px 0 0;padding:0 16px;align-items:center}
+.ph #bd>.v57cz .zs{height:32px;box-sizing:border-box;padding:3px;border-radius:10px}
+.ph #bd>.v57cz .zs button{height:26px;padding:0 12px;border-radius:8px;font-size:12px}
+.ph #bd>.v57cz .jc{height:32px;box-sizing:border-box;padding:0 12px;gap:8px;border-radius:10px;font-size:12px;color:#cfdcd4;transition:background .15s,box-shadow .15s,color .15s}
+.ph #bd>.v57cz .jc i{box-shadow:none}
+.ph #bd>.v57cz .jc i{background:rgba(255,255,255,.35)!important;box-shadow:none!important}
+.ph #bd>.v57cz .jc.on{background:#22b36c;box-shadow:none;color:#fff;font-weight:600}
+.ph #bd>.v57cz .jc.on i{background:#fff!important}
+.ph #bd>.v57cz .jc:last-child{margin-right:32px}
+#bd>#tvslot{margin:16px 16px 0;border-radius:12px;overflow:hidden}
+.ph #bd>.note.v37czh{margin:8px 16px 0!important;font-size:11.5px;line-height:1.5}
+#bd>.v37lg.ct{margin:8px 16px 0;gap:8px 16px}
+.ph #bd>.v57lb{padding:24px 16px 8px!important;margin:0!important;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+#bd>.v57gd{gap:8px;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px))}
+#bd>.v57gd .v57tl{height:152px;border-radius:16px;padding:12px}
+#bd>.v57gd .v57tl b{font-size:15px;line-height:1.3}
+#bd>.v57gd .v57tl small{font-size:12px;margin-top:4px}
+/* v57: Сул байгаа — автоматаар солигддог зурган карт */
+#bd>.v57sc{margin:16px 16px 0;padding:0;background:none;border:0;border-radius:0}
+#bd>.v57sc .sh{display:flex;justify-content:space-between;align-items:center;padding:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+#bd>.v57sc .sh span:last-child{font-size:12px;letter-spacing:0;text-transform:none}
+#bd>.v57sc .sh b{font-size:14px;font-weight:600;color:#eaf2ed;margin-right:2px;font-variant-numeric:tabular-nums}
+.v57car{position:relative;height:136px;border-radius:20px;overflow:hidden;background:#131c18;isolation:isolate}
+.v57car .v5cs{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.v57car .v5cs.cur{opacity:1;visibility:visible;transition:opacity .7s ease}
+.v57car .v5bg{position:absolute;inset:0;background:#1a2320 center/cover no-repeat;transform:scale(1.08);transition:transform 4.6s ease-out}
+.v57car .v5cs.cur .v5bg{transform:scale(1)}
+.v57car .v5cs:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,13,11,.78) 0%,rgba(8,13,11,.45) 45%,rgba(8,13,11,0) 75%),linear-gradient(0deg,rgba(8,13,11,.35),rgba(8,13,11,0) 45%)}
+.ph .v57car .v5hit{position:absolute;inset:0;z-index:1;border:0;background:none;padding:0;cursor:pointer;border-radius:0}
+.v57car .v5tx{position:absolute;left:20px;top:50%;z-index:2;display:flex;flex-direction:column;gap:6px;pointer-events:none;transform:translateY(-40%);opacity:0;transition:transform .6s ease .15s,opacity .6s ease .15s}
+.v57car .v5cs.cur .v5tx{transform:translateY(-50%);opacity:1}
+.v57car .v5tx b{font:400 24px/1.1 Onest,Inter,system-ui,sans-serif;color:#fff;letter-spacing:-.01em;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.v57car .v5tx em{font-style:normal;font-size:13px;color:rgba(255,255,255,.82)}
+.v57car .v5tx strong{font:600 18px/1 Onest,Inter,system-ui,sans-serif;color:var(--c);margin-right:4px;font-variant-numeric:tabular-nums}
+.ph .v57car .v5go{position:absolute;right:12px;bottom:12px;z-index:2;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;box-shadow:none;cursor:pointer;transition:background .15s}
+.ph .v57car .v5go:hover{background:rgba(255,255,255,.26)}
+.v57car .v5go svg{width:16px;height:16px}
+.v57car .v5go:active{transform:scale(.94)}
+.v57car .v5dots{position:absolute;left:20px;bottom:12px;z-index:3;display:flex;gap:6px}
+.v57car .v5dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.4);cursor:pointer;transition:width .3s,background .3s}
+.v57car .v5dots i.cur{width:18px;background:#fff}
+@media (prefers-reduced-motion:reduce){.v57car .v5cs,.v57car .v5bg,.v57car .v5tx{transition:none!important}}
+/* v57: Ажилчдын «Бодит тоо» (бүх ажилтанд ижил) */
+#bd>.v5rt{margin:16px 16px 0;padding:16px;border-radius:16px;background:#131c18;border:1px solid rgba(255,255,255,.06)}
+.v5rt .v5rh{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;font-size:12px;color:rgba(255,255,255,.55)}
+.v5rt .v5rh b{font-weight:600;color:#7fe0a8;margin-left:2px}.v5rt .v5rh b.w{color:#f2c14e}
+.v5rt .v5rr{padding:12px 0;border-top:1px solid rgba(255,255,255,.06)}
+.v5rt .v5rr:last-of-type{border-bottom:1px solid rgba(255,255,255,.06)}
+.v5rt .v5rn{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.v5rt .v5rn span{font-size:14px;color:#eaf2ed}
+.v5rt .v5rn b{font:500 20px/1 Onest,Inter,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v5rt .v5rn small{font:400 12px Inter,system-ui,sans-serif;color:rgba(255,255,255,.5)}
+.v5rt .v5rb{display:block;height:4px;margin-top:8px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden}
+.v5rt .v5rb s{display:block;height:100%;border-radius:2px;background:#3fd88a;text-decoration:none}
+.v5rt .v5rs{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:rgba(255,255,255,.55)}
+.v5rt .v5rs em{font-style:normal;font-variant-numeric:tabular-nums;color:#7fe0a8}.v5rt .v5rs em.mid{color:#f2c14e}.v5rt .v5rs em.bad{color:#ff7d7d;font-weight:600}
+.ph .v5rt .v5ra{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:12px;border:0;border-radius:12px;background:rgba(242,193,78,.1);color:#f2c14e;text-align:left;font:inherit;cursor:pointer}
+.v5rt .v5ra i{display:flex;flex:none}.v5rt .v5ra svg{width:20px;height:20px}
+.v5rt .v5ra span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.v5rt .v5ra b{font-size:14px;font-weight:600}.v5rt .v5ra small{font-size:12px;color:rgba(242,193,78,.8)}
+.v5rt .v5ra em{flex:none;font-style:normal;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:8px;background:rgba(242,193,78,.16)}
+.v5rt .v5ra.ok{background:rgba(127,224,168,.1);color:#7fe0a8;cursor:default}.v5rt .v5ra.ok small{color:rgba(127,224,168,.8)}
+.v5rt .v5rf{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:rgba(255,255,255,.55)}
+.v5rt .v5rf i{display:flex}.v5rt .v5rf svg{width:16px;height:16px}
+/* v57: Үүрэг солих цонх */
+.v5rl h3{margin:0 0 4px;font-size:17px;font-weight:600}
+.v5rl .v5rnt{margin:0 0 8px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.5)}
+.v5rl .v5rsl{margin:16px 4px 4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+.ph .v5rl .v5ro{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:10px 8px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.v5rl .v5ro:hover{background:rgba(255,255,255,.04)}
+.v5rl .v5ro.on{background:rgba(63,216,138,.1)}
+.v5rl .v5ri{flex:none;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);color:#cfe3d4}
+.v5rl .v5ri svg{width:18px;height:18px}
+.v5rl .v5ro.on .v5ri{background:#22b36c;color:#fff}
+.v5rl .v5rtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.v5rl .v5rtx b{font-size:14.5px;font-weight:500;color:#eaf2ed}
+.v5rl .v5rtx small{font-size:12px;line-height:1.4;color:rgba(255,255,255,.5);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v5rl .v5rck{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#22b36c;color:#fff}
+.v5rl .v5rck svg{width:13px;height:13px;stroke-width:2.6}
+/* v57: Бодит тоо — бөгж график */
+.v5rt .v5rgw{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px}
+.v5rt .v5rg{position:relative;display:flex;flex-direction:column;align-items:center;padding:14px 8px 12px;border-radius:14px;background:rgba(255,255,255,.03)}
+.v5rt .v5rgs{width:96px;height:96px;transform:rotate(-90deg)}
+.v5rt .v5rgs circle{fill:none;stroke-linecap:round;transition:stroke-dasharray .8s ease}
+.v5rt .v5rgs .tr{stroke:rgba(255,255,255,.07)}.v5rt .v5rgs .fg{stroke:#3fd88a}
+.v5rt .v5rgc{position:absolute;top:14px;left:50%;width:96px;height:96px;margin-left:-48px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.v5rt .v5rgc b{font:500 22px/1 Onest,Inter,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.v5rt .v5rgc small{margin-top:3px;font-size:11px;color:rgba(255,255,255,.45)}
+.v5rt .v5rgn{margin-top:10px;font-size:13.5px;font-weight:500;color:#eaf2ed}
+.v5rt .v5rgl{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:6px;font-size:11px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+.v5rt .v5rgl span{display:flex;align-items:center;gap:5px}.v5rt .v5rgl i{width:6px;height:6px;border-radius:50%}
+/* v57: Бодит тоо — баганан график */
+.v5rt .v5bh{display:flex;align-items:baseline;gap:6px;padding:2px 0 4px}
+.v5rt .v5bh b{font:600 30px/1 Onest,Inter,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.v5rt .v5bh small{font-size:13px;color:rgba(255,255,255,.5)}
+.v5rt .v5bw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:168px;padding-top:30px}
+.ph .v5rt .v5bc{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.v5rt .v5bk{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.v5rt .v5bk s{position:relative;display:block;width:34px;border-radius:10px;background:rgba(63,216,138,.22);text-decoration:none;transition:background .2s,height .6s ease}
+.v5rt .v5bc:hover .v5bk s{background:rgba(63,216,138,.34)}
+.v5rt .v5bc.on .v5bk s{background:#22b36c}
+.v5rt .v5bt{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);padding:4px 8px;border-radius:7px;background:#0c2a1d;border:1px solid rgba(63,216,138,.35);color:#fff;font-size:11.5px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .2s}
+.v5rt .v5bt:after{content:'';position:absolute;left:50%;top:100%;margin-left:-4px;border:4px solid transparent;border-top-color:rgba(63,216,138,.35)}
+.v5rt .v5bc.on .v5bt{opacity:1}
+.v5rt .v5bc small{font-size:11.5px;color:rgba(255,255,255,.5)}.v5rt .v5bc.on small{color:#eaf2ed;font-weight:500}
+.v5rt .v5bd{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03);font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.6)}
+.v5rt .v5bd b{font-weight:500;color:#eaf2ed}.v5rt .v5bd em{font-style:normal;color:#7fe0a8}.v5rt .v5bd em.mid{color:#f2c14e}.v5rt .v5bd em.bad{color:#ff7d7d}
+/* v57: Ажилчдын холбоосын жагсаалт */
+.ph #bd>.sec.v5lk{margin:12px 16px 0;padding:4px 14px;background:#131c18;border:1px solid rgba(255,255,255,.06);border-radius:16px;box-shadow:none}
+.ph .v5lk .row{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;margin:0!important;padding:12px 2px!important;gap:12px}
+.ph .v5lk .row+.row{border-top:1px solid rgba(255,255,255,.06)!important}
+.ph .v5lk .row:before,.ph .v5lk .row:after{display:none!important}
+.ph .v5lk .row .av{width:32px!important;height:32px!important;border-radius:9px!important;flex:none}
+.ph .v5lk .row .av svg{width:17px;height:17px}
+.ph .v5lk .row .tx b{display:block;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-weight:500}.ph .v5lk .row .tx{flex:1;min-width:0;font-size:13.5px!important;color:#eaf2ed;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;display:block!important}
+.ph .v5lk .row .ar{font-size:18px;color:rgba(255,255,255,.3)}
+/* v57: ажилчдад график дээд хэсэгт */
+.ph #bd>.v5rt{margin-top:16px}
 .v37cz{display:flex;gap:6px;overflow-x:auto;padding:6px 10px 10px;scrollbar-width:none}
 .v37cz button{flex:none;border:1px solid rgba(255,255,255,.14);background:none;color:#cfe3d4;border-radius:999px;font-size:11.5px;padding:5px 11px;cursor:pointer;white-space:nowrap}
 .v37cz button.on{border-color:var(--acc);color:#9ff0c4;background:rgba(43,191,120,.14)}
@@ -1479,18 +1660,20 @@ const MP={};
 /* Захын план: 158 нүд, бүс тус бүрийн бодит тоогоор өнгөлсөн; байрлал бүдүүвч */
 let zSel=null,zf='all';
 MP.zakh=()=>{const cells=z=>{const a=[];for(let i=0;i<z.s;i++)a.push(0);for(let i=0;i<z.b;i++)a.push(1);for(let i=0;i<z.f;i++)a.push(2);return a;};
- const dry=cells(ZAKH.dry),wet=cells(ZAKH.wet);
- const grid=(arr,p)=>`<div class="plan">${arr.map((s,i)=>`<button class="s${s} ${zSel===p+i?'sel':''}" data-zc="${p}${i}:${s}" title="${p}${i+1}" style="${zf!=='all'&&+zf!==s?'opacity:.18':''}"></button>`).join('')}</div>`;
- const sel=zSel?(()=>{const [id,s]=zSel.split(':');const wet=id[0]==='N';const m=wet?40:20;return`<div class="out"><b>${wet?'Нойтон':'Хуурай'} бүс · талбай ${id.slice(1)*1+1}</b><div class="ln"><span>Төлөв</span><b>${['Зарагдсан','Захиалсан','Сул'][s]}</b></div><div class="ln"><span>Хэмжээ</span><b>${m} м²</b></div><div class="ln"><span>Бэлэн үнэ</span><b>${f(m*2.1)} сая ₮</b></div>${s==2?`<button class="btn" data-go="book:${id}">48 цаг захиалах</button>`:''}</div>`;})():'<p class="note">Талбай дээр дарж дэлгэрэнгүйг харна.</p>';
- return['Цонжин Зах',head('z','Цонжин Зах','«Цонжин Зах» ХХК · 258 м · бүхэлдээ битүү, дулаан')+
- `<div class="sec"><h3>Талбайн план · 158</h3><div class="seg" id="zf"><button data-v="all" class="${zf==='all'?'on':''}">Бүгд</button><button data-v="2" class="${zf==='2'?'on':''}">Сул 38</button><button data-v="1" class="${zf==='1'?'on':''}">Захиалсан 45</button><button data-v="0" class="${zf==='0'?'on':''}">Зарагдсан 75</button></div>
- <div class="lbl" style="padding:6px 0 0">Хуурай бүс · 108 (2.5 × 8 м)</div>${grid(dry,'D')}<div class="corr">коридор</div><div class="lbl" style="padding:2px 0 0">Нойтон бүс · 50 (3.08 × 13 м)</div>${grid(wet,'N')}
- <div class="lg"><span><i style="background:#5e2129"></i>Зарагдсан</span><span><i style="background:#f5b400"></i>Захиалсан</span><span><i style="background:#7fd39a"></i>Сул</span></div>${sel}
- <p class="note">Тоо: tsonjin.com/zakh, 2026-12-07. Нүдний байрлал бүдүүвч — бодит дугаарлалтыг API-аас авна. Шинэ зургаар 174 талбай.</p></div>`+
- `<div class="sec"><h3>Үнэ · ТУЗ-ын шийдвэр 2026-11-19</h3><table><tr><th>Нөхцөл</th><th class="n">м²</th><th class="n">20 м²</th><th class="n">40 м²</th></tr><tr><td>100% бэлэн</td><td class="n">2.1 сая</td><td class="n">42 сая</td><td class="n">84 сая</td></tr><tr><td>Бартер*</td><td class="n">2.3 сая</td><td class="n">46 сая</td><td class="n">92 сая</td></tr><tr><td>Хуваан*</td><td class="n">2.5 сая</td><td class="n">50 сая</td><td class="n">100 сая</td></tr></table><p class="note">* Зөвхөн хойд эгнээ. Хуваан: урьдчилгаа 50%, үлдэгдэл хүүгүй. 1-р шатны үнээр 63 эрх үлдсэн.</p></div>`+
- `<div class="sec"><h3>🧮 Тооцоолуур</h3><div class="seg" id="zz"><button data-v="20" class="on">20 м²</button><button data-v="40">40</button><button data-v="60">60</button><button data-v="80">80 м²</button></div><div class="seg" id="zp"><button data-v="2.1" class="on">Бэлэн</button><button data-v="2.3">Бартер</button><button data-v="2.5">Хуваан</button></div><div class="out" id="zo"></div></div>`+
- `<div class="sec"><h3>Яагаад өмчлөх вэ</h3><ul class="ck"><li>Түрээсийн зардал барааны үнэд нэмэгдэхгүй</li><li>Өөрөө ажиллуулах, түрээслүүлэх, худалдах</li><li>Газар (20,001 м²) компанийн нэрт шилжсэн</li><li>Өндөр таазтай тул ихэнх талбайд 2-р давхар хийж болно (40 → 80 м²)</li><li>Нээлтийн огноо батлагдмагц аппаар зарлана</li></ul><a class="btn" href="tel:86516060">📞 8651-6060</a><button class="btn l" data-lead="zakh">🙋 Сонирхож байна</button><button class="btn l" data-sub="zakh">🔔 Үнэ, нээлтийн мэдэгдэл авах</button></div>`,
- ()=>{const c=()=>{const m=+$('#zz .on').dataset.v,p=+$('#zp .on').dataset.v,t=m*p;$('#zo').innerHTML=`<div class="note">${m} м² × ${p} сая ₮</div><div class="tot">${f(t)} сая ₮</div>`+(p===2.5?`<div class="ln"><span>Урьдчилгаа 50%</span><b>${f(t/2)} сая</b></div><div class="ln"><span>Үлдэгдэл, хүүгүй</span><b>${f(t/2)} сая</b></div>`:'');};segs(['zz','zp'],c);c();
+ const dry=cells(ZAKH.dry),wet=cells(ZAKH.wet),ic=d=>`<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg></i>`;
+ const nS=ZAKH.dry.s+ZAKH.wet.s,nB=ZAKH.dry.b+ZAKH.wet.b,nF=ZAKH.dry.f+ZAKH.wet.f,nT=ZAKH.dry.t+ZAKH.wet.t;
+ const grid=(arr,p)=>`<div class="plan">${arr.map((s,i)=>`<button class="s${s} ${zSel===p+i+':'+s?'sel':''}" data-zc="${p}${i}:${s}" title="${p}${i+1}" style="${zf!=='all'&&+zf!==s?'opacity:.15':''}"></button>`).join('')}</div>`;
+ const zone=(n,sz,z)=>`<div class="zh"><b>${n}</b><span>${z.t} талбай · ${sz}</span><em>${z.f} сул</em></div>`;
+ const sel=zSel?(()=>{const [id,s]=zSel.split(':');const wet=id[0]==='N';const m=wet?40:20;return`<div class="out v43o zsel"><div class="zst s${s}">${['Зарагдсан','Захиалсан','Сул'][s]}</div><b class="zn">${wet?'Нойтон':'Хуурай'} бүс · №${id.slice(1)*1+1}</b><div class="tot">${f(m*2.1)} сая ₮</div><div class="ln"><span>Хэмжээ</span><b>${m} м²</b></div><div class="ln"><span>Бэлэн үнэ</span><b>2.1 сая / м²</b></div>${s==2?`<button class="v43p zbk" data-go="book:${id}">48 цаг захиалах</button>`:''}</div>`;})():`<p class="zhint">${ic('<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11M12 10V4.5a1.5 1.5 0 0 1 3 0V11M15 10.5V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.8-2.4L3.5 15a1.5 1.5 0 0 1 2.3-1.9L9 16V8.5a1.5 1.5 0 0 0-3 0"/>')}Талбай дээр дарж үнэ, төлвийг харна</p>`;
+ return['Цонжин Зах',`<div class="v43 v57zk"><div class="v43h" style="--hi:url(${(typeof IMG376==='object'&&IMG376.zakh)||''})"><div class="v43ht"><span class="v43lg">${L('zakh')}</span><div><small>«Цонжин Зах» ХХК</small><h2>Цонжин Зах</h2></div></div><div class="v43tg"><span>258 м урт</span><span>Бүхэлдээ битүү</span><span>Дулаан</span></div></div>`+
+ `<div class="v43kp"><div>${ic('<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>')}<b>${nF}<small>/${nT}</small></b><span>сул талбай</span></div><div>${ic('<path d="M4 4h16v16H4z"/><path d="M4 9h5V4M15 20v-6h5"/>')}<b>20<small>·40 м²</small></b><span>талбайн хэмжээ</span></div><div>${ic('<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/>')}<b>2.1<small>сая</small></b><span>м² · бэлэн</span></div><div>${ic('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>')}<b>63</b><span>1-р шатны эрх</span></div></div>`+
+ `<div class="v43c v57zp"><div class="v43ct"><b>Талбайн план</b><small>${nT} · 12-07</small></div><div class="seg v43sg" id="zf"><button data-v="all" class="${zf==='all'?'on':''}">Бүгд</button><button data-v="2" class="${zf==='2'?'on':''}"><i class="d s2"></i>Сул ${nF}</button><button data-v="1" class="${zf==='1'?'on':''}"><i class="d s1"></i>Захиалсан ${nB}</button><button data-v="0" class="${zf==='0'?'on':''}"><i class="d s0"></i>Зарагдсан ${nS}</button></div>`+
+ `${zone('Хуурай бүс','2.5 × 8 м',ZAKH.dry)}${grid(dry,'D')}<div class="zc"><span>коридор</span></div>${zone('Нойтон бүс','3.08 × 13 м',ZAKH.wet)}${grid(wet,'N')}${sel}`+
+ `<p class="v43n">Эх сурвалж: tsonjin.com/zakh · 2026-12-07. Байрлал бүдүүвч, бодит дугаарлалт API-аас. Шинэ зургаар 174 талбай.</p></div>`+
+ `<div class="v43c"><div class="v43ct"><b>Үнэ, тооцоолуур</b><small>ТУЗ · 2026-11-19</small></div><div class="seg v43sg" id="zz"><button data-v="20" class="on">20 м²</button><button data-v="40">40 м²</button><button data-v="60">60 м²</button><button data-v="80">80 м²</button></div><div class="seg v43sg v43sg2" id="zp"><button data-v="2.1" class="on">Бэлэн · 2.1</button><button data-v="2.3">Бартер · 2.3</button><button data-v="2.5">Хуваан · 2.5</button></div><div class="out v43o" id="zo"></div><p class="v43n">Үнэ: сая ₮ / м². Бартер, хуваан зөвхөн хойд эгнээнд. Хуваан: урьдчилгаа 50%, үлдэгдэл хүүгүй.</p></div>`+
+ `<div class="v43l">Яагаад өмчлөх вэ</div><div class="v43c v43rt"><ul><li>${ic('<path d="M3.5 12.5 11 5h8.5v8.5L12 21z"/><circle cx="15.5" cy="8.5" r="1.2"/>')}<span><b>Түрээсийн зардал</b> барааны үнэд нэмэгдэхгүй</span></li><li>${ic('<path d="M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4"/>')}<span>Өөрөө ажиллуулах, <b>түрээслүүлэх</b>, худалдах</span></li><li>${ic('<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/>')}<span>Газар (<b>20,001 м²</b>) компанийн нэрт шилжсэн</span></li><li>${ic('<path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/>')}<span>Өндөр тааз — <b>2-р давхар</b> хийж болно (40 → 80 м²)</span></li><li>${ic('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>')}<span>Нээлтийн огноо батлагдмагц аппаар зарлана</span></li></ul></div>`+
+ `<div class="v43cta"><button class="v43p" data-lead="zakh">Сонирхож байна</button><a class="v43i" href="tel:86516060" aria-label="8651-6060 руу залгах"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4.5-2 1.5a11 11 0 0 0 6 6l1.5-2 4.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5A16 16 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4z"/></svg></a><button class="v43i" data-sub="zakh" aria-label="Үнэ, нээлтийн мэдэгдэл авах"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button></div></div>`,
+ ()=>{const c=()=>{const m=+$('#zz .on').dataset.v,p=+$('#zp .on').dataset.v,t=m*p;$('#zo').innerHTML=`<div class="tot">${f(t)} сая ₮</div><div class="ln"><span>Талбай</span><b>${m} м² × ${p} сая</b></div>`+(p===2.5?`<div class="ln"><span>Урьдчилгаа 50%</span><b>${f(t/2)} сая</b></div><div class="ln"><span>Үлдэгдэл, хүүгүй</span><b>${f(t/2)} сая</b></div>`:'')+(m>40?`<div class="ln"><span>2-р давхартай</span><b>${m/2} + ${m/2} м²</b></div>`:'');};segs(['zz','zp'],c);c();
   $$('#zf button').forEach(b=>b.onclick=()=>{zf=b.dataset.v;rerender();});}];};
 MP.resort=()=>['Цонжин Ресорт',`<div class="v43"><div class="v43h" style="--hi:url(${(typeof IMG376==='object'&&IMG376.resort)||''})"><div class="v43ht"><span class="v43lg">${L('resort')}</span><div><small>Шижир Цонжин Ресорт ХХК</small><h2>Цонжин Ресорт</h2></div></div><div class="v43tg"><span>Кондотель</span><span>1-р блок · 128 өрөө</span><span>2027 III улирал</span></div></div><div class="v43kp"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h5V4M15 20v-6h5"/></svg></i><b>72<small>+36 м²</small></b><span>өрөө + тагт</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></i><b>2–5</b><span>давхар · 32 өрөө</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M3.5 11h17"/><circle cx="8" cy="13.5" r=".6"/><circle cx="16" cy="13.5" r=".6"/></svg></i><b>113<small>/128</small></b><span>сул дулаан зогсоол · 12-07</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></i><b>2027</b><span>III улиралд</span></div></div><div class="v43c"><div class="v43ct"><b>Үнэ</b><small>1-р шат</small></div><div class="seg v43sg" id="rp"><button data-v="252" class="on">Бэлэн</button><button data-v="288">Хуваан</button><button data-v="360">Ашиглалтын дараа</button></div><div class="seg v43sg v43sg2" id="rk"><button data-v="0" class="on">Зогсоолгүй</button><button data-v="30">+ Дулаан зогсоол</button></div><div class="out v43o" id="ro"></div><p class="v43n">Эх сурвалж: tsonjin.com/resort · дараагийн шатны үнэ батлагдаагүй</p></div><div class="v43l">1-р давхар · нийтийн эзэмшил</div><div class="v43am"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg></i>Лобби, ресторан</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M3 20.5c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8"/></svg></i>Усан бассейн</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c-4.5 0-8-3-8-7 3 0 6 1.5 8 4.5C14 14.5 17 13 20 13c0 4-3.5 7-8 7z"/><path d="M12 17.5C10 14 10 9 12 5c2 4 2 9 0 12.5z"/></svg></i>Спа</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></i>Фитнес</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i>Караоке, бильярд</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/></svg></i>Хүүхдийн өрөө</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i>Хурлын танхим</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></i>Шилэн коридор</span></div><div class="v43l">Түрээслүүлж орлого олох</div><div class="v43c v43rt"><div class="v43sp"><div><b>50%</b><small>Эзэмшигч</small></div><div><b>50%</b><small>Компани</small></div></div><ul><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg></i><span>Хэрэглээгүй үедээ ресортын системээр түрээслүүлнэ. Орлого нь зочны эрэлтээс хамаарна.</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8M8 11h8l1 10H7z"/></svg></i><span>Өөрөө амрахдаа зөвхөн цэвэрлэгээний хураамж төлнө.</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg></i><span>Захиалга, орлогоо аппаас 24/7 харна · Booking.com, Trip.com</span></li></ul><p class="v43n">Түрээслүүлэх нь сайн дурын.</p></div><div class="v43cta"><button class="v43p" data-lead="resort">Сонирхож байна</button><a class="v43i" href="tel:86486060" aria-label="8648-6060 руу залгах"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4.5-2 1.5a11 11 0 0 0 6 6l1.5-2 4.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5A16 16 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4z"/></svg></a><button class="v43i" data-sub="resort" aria-label="Үнэ, явцын мэдэгдэл авах"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button></div></div>`,
  ()=>{const c=()=>{const p=+$('#rp .on').dataset.v,k=+$('#rk .on').dataset.v;$('#ro').innerHTML=`<div class="tot">${p+k} сая ₮</div><div class="ln"><span>Өрөө</span><b>${p} сая</b></div>`+(p===288?`<div class="ln"><span>Урьдчилгаа</span><b>144 сая</b></div><div class="ln"><span>36 сар</span><b>4 сая / сар</b></div>`:'')+(k?`<div class="ln"><span>Зогсоол</span><b>30 сая</b></div>`:'');};segs(['rp','rk'],c);c();}];
@@ -1537,7 +1720,7 @@ MP.dev=()=>['Хөгжүүлэгчид',head('a','Хөгжүүлэгч, удир�
  <div class="sec"><h3>Энэ загвар → Flutter</h3><ul class="ck"><li>4 таб: Чат · Харилцагч · Нээх · Би</li><li>Албан хуудас: нийтлэл (broadcast), доод цэс, автомат хариу → AI</li><li>Чат: текст, дуу → AI текст, карт (нэхэмжлэх, гэрээ, мини-програм, байршил)</li><li>Мини-програм: Nuxt H5 WebView, капсул товч, серверийн манифест</li><li>JS Bridge: getUser, pay, scanQR, openChat, camera</li><li>Рийл «Сонирхож байна», борлуулагчийн чат → CRM лид</li><li>Хэтэвч: QPay / банк шийдвэр; компани бүр тусдаа данс</li><li>Үнэ, утас, огноо /api/mobile/v1-аас; soft delete + лог</li></ul><p class="note">Энэ сессийн CRM лид: ${ST.leads.length}</p></div>`];
 R.mp=(k,a)=>{if(!MP[k])return toast('Удахгүй');ST.recent=[k,...ST.recent.filter(x=>x!==k)].slice(0,4);
  const [t,b,init]=MP[k](a);const m=MPL[k]||['','🧩','c',t];
- show(t,`<div class="cap"><button data-act="more">•••</button><span></span><button data-back>◎</button></div>`+b,{back:true});init&&init();
+ show(t,`<div class="cap"><button data-act="more" aria-label="Цэс"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>`+b,{back:true});{const cp=$('#bd>.cap'),hd=$('#hd');if(cp&&hd)hd.appendChild(cp);}init&&init();
  if(!R.mp.seen?.[k]){(R.mp.seen||(R.mp.seen={}))[k]=1;const s=document.createElement('div');s.className='splash';s.innerHTML=`<span class="av ${m[2]}">${m[1]}</span><b>${esc(m[3])}</b><div class="ld"><i></i></div><span class="note">Цонжин мини-програм</span>`;$('#bd').appendChild(s);setTimeout(()=>s.remove(),650);}};
 function rerender(){const y=$('#bd').scrollTop;if(stack.length){const [n,a]=stack.at(-1);R[n](...a);}else R[tab]();$('#bd').scrollTop=y;}
 function segs(ids,cb){ids.forEach(id=>$$('#'+id+' button').forEach(b=>b.onclick=()=>{$$('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb();}));}
@@ -3847,8 +4030,13 @@ function tvZoom(lv,pt){const ms=tvQ('.mscroll'),mp=tvQ('.maps'),slot=$('#tvslot'
  ST.cz=lv;TVHOST.style.setProperty('--z',z1);TVHOST.style.setProperty('--mh',lv?Math.round($('#bd').clientHeight*.64)+'px':'none');
  if(fx){ms.scrollLeft=fx.x*z1-fx.dx;ms.scrollTop=fx.y*z1-fx.dy;}else if(!lv){ms.scrollLeft=0;ms.scrollTop=0;}
  $$('#czb [data-act="cz"]').forEach(b=>b.classList.toggle('on',+b.dataset.k===lv));const h=$('#czh');if(h)h.textContent=lv?'Нэгж дээр дарж дэлгэрэнгүйг нээнэ. Гүйлгэж бусад хэсгийг харна.':'Зураг дээр дарахад тэр хэсэг томорно.';}
-function tvJump(k){const sel={t:'#vt',z:'#zmap',s:'#vs',r:'#rsmap',e:'#rsmap .edu'}[k];if(ST.cz===0)tvZoom(1);const ms=tvQ('.mscroll'),el=tvQ(sel);if(!el||!ms)return;const a=el.getBoundingClientRect(),b=ms.getBoundingClientRect();ms.scrollTop+=a.top-b.top-6;ms.scrollLeft+=a.left-b.left-6;}
-A37.cz=d=>tvZoom(+d.k);A37.cj=d=>tvJump(d.k);
+function tvJump(k){const sel={t:'#vt',z:'#zmap',s:'#vs',r:'#rsmap',e:'#rsmap .edu',k:'#rsmap .eb.kg'}[k];if(ST.cz===0)tvZoom(1);const ms=tvQ('.mscroll'),el=tvQ(sel);if(!el||!ms)return;const a=el.getBoundingClientRect(),b=ms.getBoundingClientRect();ms.scrollTop+=a.top-b.top-6;ms.scrollLeft+=a.left-b.left-6;}
+window.v5bar=b=>{const w=b.parentElement;w.querySelectorAll('.v5bc').forEach(x=>x.classList.toggle('on',x===b));const d=w.parentElement.querySelector('.v5bd');if(d)d.innerHTML=b.dataset.d;};const cjMark=k=>document.querySelectorAll('.v57st [data-k],#czb .jc').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});A37.cz=d=>{tvZoom(+d.k);if(+d.k===0)cjMark('');};A37.cj=d=>{tvJump(d.k);cjMark(d.k);};
+window.v57carGo=(c,n)=>{const S=c.querySelectorAll('.v5cs');if(!S.length)return;n=(n+S.length)%S.length;window.v57ci=n;c.dataset.i=n;S.forEach((e,k)=>e.classList.toggle('cur',k===n));c.querySelectorAll('.v5dots i').forEach((e,k)=>e.classList.toggle('cur',k===n));};
+if(!window.v57carT){window.v57carT=setInterval(()=>{const c=document.querySelector('.v57car');if(!c||document.hidden||c.matches(':hover')||Date.now()-(window.v57carU||0)<6000)return;v57carGo(c,+c.dataset.i+1);},4000);
+document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('.v57car .v5dots i');if(!d)return;window.v57carU=Date.now();v57carGo(d.closest('.v57car'),+d.dataset.n);});
+let v57tx=null;document.addEventListener('touchstart',e=>{const c=e.target.closest&&e.target.closest('.v57car');v57tx=c?[c,e.touches[0].clientX]:null;},{passive:true});
+document.addEventListener('touchend',e=>{if(!v57tx)return;const[c,x]=v57tx,dx=e.changedTouches[0].clientX-x;v57tx=null;if(Math.abs(dx)<40)return;window.v57carU=Date.now();v57carGo(c,+c.dataset.i+(dx<0?1:-1));},{passive:true});}
 TVHOST.addEventListener('click',e=>{const path=e.composedPath(),inMap=path.some(el=>el.classList&&el.classList.contains('maps'));if(!inMap)return;
  if(ST.cz===0){e.stopPropagation();e.preventDefault();return tvZoom(1,{x:e.clientX,y:e.clientY});}
  const mine=path.find(el=>el.classList&&el.classList.contains('mine'));
@@ -3866,13 +4054,20 @@ function cityBody(){const stf=isStaff(),res=ST.role==='resident',kid=res&&AL()==
  const tOwn=Object.keys(U).filter(k=>k[0]==='t'&&U[k].owner).length,sOwn=Object.keys(U).filter(k=>k[0]==='s'&&U[k].owner).length,zN=Object.keys(TV.ZU).length,S=stf?dqStats():null;
  const ring=(n,t,c,lb)=>{const r=31,C=2*Math.PI*r,pc=t?n/t:0;return`<div><div class="rg"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="${r}" fill="none" stroke="${c}" stroke-opacity=".18" stroke-width="6"/><circle cx="37" cy="37" r="${r}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C*pc).toFixed(1)} ${C.toFixed(1)}"/></svg><div><b style="color:${c}">${n}</b></div></div><span>${lb}</span></div>`;},snap=String(TV.SNAP).slice(5).replace('-','/');
  return`<div class="v57hero" style="background-image:url(${IMG376.town})"><div class="in"><div class="loc">Эрдэнэ сум · Төв аймаг</div><h2>Цонжин Кибер Сити</h2><p>${snap}-ны байдлаар</p></div>${stf?`<button class="v37pay l" data-go="dq">📋 Бүрдэл</button>`:''}</div>`+
- `<div class="v57cap">ОДОО АВАХ БОЛОМЖТОЙ · СУЛ</div><div class="v57rg">${ring(free.length,54,'#3fd88a','Сингл хаус')+ring(0,80,'#ff6b78','Таунхаус')+ring(25,108,'#e5484d','Зах · хуурай')+ring(13,50,'#a78bfa','Зах · нойтон')}</div><p class="note" style="margin:-8px 14px 10px">Сингл хаус: админ ${TV.SNAP}. Таунхаус: tsonjin.com-д 80 нэгж бүгд зарагдсан. Зах: tsonjin.com 12-07.</p>`+
- `<div class="v37cz v57cz" id="czb"><span class="zs"><button data-act="cz" data-k="0" class="${ST.cz===0?'on':''}">Бүтэн</button><button data-act="cz" data-k="1" class="${ST.cz===1?'on':''}">2×</button><button data-act="cz" data-k="2" class="${ST.cz===2?'on':''}">3×</button></span>${[['t','Таунхаус','#ff6b78'],['z','Зах','#e5484d'],['s','Сингл','#3fd88a'],['r','Ресорт','#f5c542'],['e','Сургууль','#5aa9ff']].map(([k,n,c])=>`<button class="jc" data-act="cj" data-k="${k}" style="--c:${c}"><i></i>${n}</button>`).join('')}</div>`+
+ `${stf?(()=>{const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`,okA=S.t.ok+S.s.ok,okT=S.t.sold+S.s.sold,pc=okT?Math.round(okA/okT*100):0,kn=TV.KIDS.length,kf=new Set(TV.KIDS.map(k=>k[2])).size;
+ const SL={'Таунхаус':'Таунхаус','Сингл хаус':'Сингл','Захын талбай':'Зах','Ресорт өрөө':'Ресорт'},mx=Math.max(tOwn/80,sOwn/54,zN/158,TV.RES.length/128);let dsel='';
+ const row=(n,v,t,u,ok,ot)=>{const q=v/t,on=!dsel&&q===mx,ic=ot==null?'':ok===0?'bad':ok/ot<.5?'mid':'',d=`<b>${n}</b> · ${v}/${t} ${u}${ot!=null?` · <em class='${ic}'>бүрэн ${ok}/${ot}</em>`:''}`;if(on)dsel=d;
+ return`<button class="v5bc ${on?'on':''}" onclick="v5bar(this)" data-d="${d}" aria-label="${n} ${Math.round(q*100)}%"><span class="v5bk"><s style="height:${Math.max(4,Math.round(q*100))}%"><span class="v5bt">${Math.round(q*100)}%</span></s></span><small>${SL[n]||n}</small></button>`;};
+ const first=(S.s.sold?S.s.ok/S.s.sold:1)<=(S.t.sold?S.t.ok/S.t.sold:1)?'Сингл хаусаас':'Таунхаусаас';
+ return`<section class="v5rt" aria-label="Бодит тоо"><div class="v5rh"><span>Бодит тоо · ${String(TV.SNAP).slice(5).replace('-','/')}</span><span>Мэдээлэл бүрэн <b class="${pc<50?'w':''}">${pc}%</b></span></div>`+
+ `<div class="v5bh"><b>${tOwn+sOwn+zN+TV.RES.length}</b><small>/ 420 эзэмшигчтэй</small></div><div class="v5bw">`+row('Таунхаус',tOwn,80,'эзэмшигчтэй',S.t.ok,S.t.sold)+row('Сингл хаус',sOwn,54,'эзэмшигчтэй',S.s.ok,S.s.sold)+row('Захын талбай',zN,158,'эзэмшигчтэй')+row('Ресорт өрөө',TV.RES.length,128,'гэрээтэй')+`</div><div class="v5bd">${dsel}</div>`+
+ (S.miss?`<button class="v5ra" data-go="dq"><i>${sv('<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.1"/>')}</i><span><b>${S.miss} дутуу талбар</b><small>${first} эхлэх</small></span><em>Нөхөх</em></button>`:`<div class="v5ra ok"><i>${sv('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</i><span><b>Мэдээлэл бүрэн</b><small>Дутуу талбар алга</small></span></div>`)+
+ `<div class="v5rf"><i>${sv('<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3.5 2.5 7.5 2.5 11 0v-5"/>')}</i>Цонжингийн айлын сурагч · ${kn} хүүхэд · ${kf} айл</div></section>`;})():(Q=>{const D=[['s','Сингл хаус',free.length,'#4fd69c','house','single','сул · админ '+snap],['z','Захын талбай',38,'#a991f7','zakh','zakh','сул · хуурай 25, нойтон 13'],['r','Ресорт',113,'#f2c14e','resort','resort','сул дулаан зогсоол / 128'],['t','Таунхаус',0,'#ff8a7a','town','town','сул · 80 бүгд зарагдсан']],ci=(window.v57ci||0)%D.length;return`<section class="v57st v57sc" aria-label="Одоо авах боломжтой"><div class="sh"><span>Одоо авах боломжтой</span><span>tsonjin.com 12-07</span></div><div class="v57car" data-i="${ci}" aria-roledescription="carousel">${D.map(([k,n,v,c,im,mp,u],j)=>`<div class="v5cs ${j===ci?'cur':''}" role="group" aria-roledescription="slide" aria-label="${n}, ${v} ${u}" style="--c:${c}"><span class="v5bg" style="background-image:url(${(typeof IMG376==='object'&&IMG376[im])||''})"></span><button class="v5hit" data-act="cj" data-k="${k}" aria-label="${n}: газрын зураг дээр харах"></button><span class="v5tx"><b>${n}</b><em><strong>${v}</strong> ${u}</em></span><button class="v5go" data-go="mp:${mp}" aria-label="${n} дэлгэрэнгүй"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>`).join('')}<div class="v5dots">${D.map((d,j)=>`<i class="${j===ci?'cur':''}" data-n="${j}" role="button" aria-label="${d[1]}"></i>`).join('')}</div></div></section>`;})(dqStats())}`+
+ `<div class="v37cz v57cz" id="czb"><span class="zs"><button data-act="cz" data-k="0" class="${ST.cz===0?'on':''}">Бүтэн</button><button data-act="cz" data-k="1" class="${ST.cz===1?'on':''}">2×</button><button data-act="cz" data-k="2" class="${ST.cz===2?'on':''}">3×</button></span>${[['t','Таунхаус','#ff6b78'],['z','Зах','#e5484d'],['s','Сингл','#3fd88a'],['r','Ресорт','#f5c542'],['e','Сургууль','#5aa9ff'],['k','Цэцэрлэг','#f59ac7']].map(([k,n,c])=>`<button class="jc" data-act="cj" data-k="${k}" style="--c:${c}"><i></i>${n}</button>`).join('')}</div>`+
  `<div id="tvslot"></div><p class="note v37czh" id="czh">Зураг дээр дарахад тэр хэсэг томорно.</p>`+
  (stf?`<div class="v37lg ct"><span><i class="ok"></i>мэдээлэл бүрэн</span><span><i class="no"></i>дутуу (тоо = дутуу талбар)</span><span><i class="em"></i>сул / мэдээлэлгүй</span></div>
- <div class="lbl">БОДИТ ТОО · админ ${TV.SNAP}</div><div class="sec"><div class="kp"><div><b>${tOwn}/80</b><span>таунхаус эзэмшигчтэй</span></div><div><b>${sOwn}/54</b><span>сингл хаус эзэмшигчтэй</span></div><div><b>${zN}/158</b><span>Захын талбай эзэмшигчтэй</span></div><div><b>${TV.RES.length}</b><span>Ресортын гэрээтэй өрөө</span></div></div>
- ${kv([['Мэдээлэл бүрэн байшин',`таунхаус ${S.t.ok}/${S.t.sold} · сингл ${S.s.ok}/${S.s.sold}`],['Дутуу талбар',S.miss+' мөр'],['Цонжингийн айлын сурагч',TV.KIDS.length+' хүүхэд · '+new Set(TV.KIDS.map(k=>k[2])).size+' айл']])}</div>
- <div class="sec">`+srow('🏠','Айлын хүсэлт · '+rqOpen(ST.rq).length+' нээлттэй','data-go="rqin"')+srow('📋','Мэдээллийн бүрдэл · хариуцагчаар','data-go="dq"')+srow('🚗','Дулаан гаражийн план','data-go="garage"')+srow('🎯','5 зорилго · айл бүрээр','data-go="xsell"')+srow('🎓','Сургуулийн ангиуд','data-go="school"')+`</div>`
+ 
+ <div class="sec v5lk">`+srow('🏠','Айлын хүсэлт · '+rqOpen(ST.rq).length+' нээлттэй','data-go="rqin"')+srow('📋','Мэдээллийн бүрдэл · хариуцагч','data-go="dq"')+srow('🚗','Дулаан гаражийн план','data-go="garage"')+srow('🎯','5 зорилго · айл бүрээр','data-go="xsell"')+srow('🎓','Сургуулийн ангиуд','data-go="school"')+`</div>`
  :`<div class="v37lg ct"><span><i class="em"></i>сул</span><span><i class="hs"></i>эзэмшигчтэй хаус</span><span><i class="sd"></i>эзэмшигчтэй талбай</span><span><i class="rs"></i>гэрээтэй өрөө</span>${res?'<span><i class="mn"></i>таны хөрөнгө</span>':''}</div>`+
  (res&&own5()&&ailPay()?`<div class="lbl">${AL()==='own'?'МИНИЙ ХӨРӨНГӨ':'АЙЛЫН ХӨРӨНГӨ'} ЗУРАГ ДЭЭР ${DM37}</div>`+myCards():'')+(kid?`<div class="sec"><p class="note" style="margin:0">Хүүхдийн түвшин: зураг дээрээс сургууль, цэцэрлэгээ олж нээнэ.</p></div>`:
  `<div class="lbl">ЗАХ · РЕСОРТ</div><div class="sec">${kv([['Захын сул талбай','хуурай 25 · нойтон 13 (tsonjin.com, 12-07)'],['Захын үнэ','бэлэн 2.1 сая ₮/м²'],['Ресортын өрөө','72 м² + 36 м² тагт · бэлэн 252 сая ₮'],['Ресортын дулаан зогсоол','113 / 128 сул (tsonjin.com, 12-07)'],['Ресорт ашиглалтад орох','2027 оны III улирал (зорилт)']])}<div class="v31b2"><button class="btn l" data-go="mp:zakh">Талбай сонгох</button><button class="btn l" data-go="mp:resort">Өрөө үзэх</button></div></div>`))+
@@ -3935,10 +4130,13 @@ const _ntSeedH=ntSeed;ntSeed=function(){if(!(isAil()&&AL()!=='own'))return _ntSe
 const _setRoleH=setRole;setRole=function(r){$('#v34push')?.classList.remove('on');ntSwap(r);_setRoleH(r);if(r==='resident')(ST.ntQ['ail:'+AL()]||[]).splice(0).forEach(x=>ntAdd(...x));};
 function ailAs(lv){const m=ST.ail.mem.find(x=>x.lv===lv);if(m&&m.st==='off'){closeSheet();return toast('Энэ гишүүний эрхийг гэрээлэгч түр хаасан. Сэргээсний дараа нэвтэрнэ.',3200);}const en=lv==='kid'&&!ST.own.school;if(en)ST.own.school=true;ST.ail.lv=lv;setRole('resident');if(en)toast('🎒 Загвар: хүүхдийн түвшинг үзүүлэхээр «Сургууль» зорилгыг идэвхжүүллээ',3400);}
 A37.ail_as=d=>ailAs(d.k);
-A37.role=()=>{const B=(attr,v,sub,on)=>`<button class="row" ${attr} style="padding:9px 4px"><span class="av ${v.c}" style="width:30px;height:30px;font-size:15px">${v.e}</span><span class="tx"><b>${v.n}</b><small>${sub}</small></span>${on?'<span style="color:var(--acc)">✓</span>':''}</button>`;
- sh37(`<h3>Үүрэг солих</h3><p class="note" style="margin:0 0 6px">Загварт үүрэг бүрээр шалгах. Бодит аппад нэвтэрсэн Gmail-ийн эрхээр автоматаар тогтоно.</p>`+B('data-role="guest"',ROLES.guest,'Нийтийн мэдээлэл',ST.role==='guest')+
- `<div class="v37sl">АЙЛ · ОРШИН СУУГЧ</div>`+AILK.map(k=>B(`data-act="ail_as" data-k="${k}"`,{n:AILV[k].n,e:AILV[k].e,c:k==='kid'?'k':'s'},AILV[k].d,isAil()&&AL()===k)).join('')+
- `<div class="v37sl">АЖИЛТАН</div>`+STAFF.map(k=>B(`data-role="${k}"`,ROLES[k],'Бүгдийг харна · '+(ACTS.filter(a=>a[3]===k).map(a=>a[2]).join(', ')||(k==='chair'?'Мэр':'—')),ST.role===k)).join(''));};
+A37.role=()=>{const IC={guest:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20.5a7 7 0 0 1 14 0"/>',own:'<path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/>',sp:'<path d="M12 20s-7.5-4.5-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.5-7.5 10-7.5 10z"/>',kid:'<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3.5 2.5 7.5 2.5 11 0v-5"/>',co:'<circle cx="9" cy="8" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2a4.5 4.5 0 0 1 5 5.3"/>',chair:'<path d="M3.5 9.5 12 4l8.5 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3.5 20.5h17"/>',ceo:'<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/>',pm:'<rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9.5 3.5h5v2.5h-5zM9 11h6M9 14.5h6M9 18h3.5"/>',seller:'<path d="M3.5 12.5 11 5h8.5v8.5L12 21z"/><circle cx="15.5" cy="8.5" r="1.2"/>',daamal:'<path d="M14.5 6.5a4 4 0 0 0 5 5L13 18a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 11 3l-2 2 3.5 3.5M4 20l5-5"/>',lawyer:'<path d="M12 4v16M7 20h10M5 7.5h14M5 7.5l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7.5l-2.5 6a2.5 2.5 0 0 0 5 0z"/>'};
+ const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+ const B=(attr,ik,n,sub,on)=>`<button class="v5ro ${on?'on':''}" ${attr} aria-pressed="${on}"><span class="v5ri">${sv(IC[ik]||IC.guest)}</span><span class="v5rtx"><b>${n}</b><small>${sub}</small></span>${on?`<span class="v5rck">${sv('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</span>`:''}</button>`;
+ const stfSub=k=>{const a=ACTS.filter(x=>x[3]===k).map(x=>x[2]);return 'Бүгдийг харна'+(a.length?' · '+a.join(', '):k==='chair'?' · Мэр':'');};
+ sh37(`<div class="v5rl"><h3>Үүрэг солих</h3><p class="v5rnt">Загварт үүрэг бүрээр шалгана. Бодит аппад нэвтэрсэн Gmail-ийн эрхээр автоматаар тогтоно.</p>`+B('data-role="guest"','guest',ROLES.guest.n,'Нийтийн мэдээлэл',ST.role==='guest')+
+ `<div class="v5rsl">Айл · оршин суугч</div>`+AILK.map(k=>B(`data-act="ail_as" data-k="${k}"`,k,AILV[k].n,AILV[k].d,isAil()&&AL()===k)).join('')+
+ `<div class="v5rsl">Ажилтан</div>`+STAFF.map(k=>B(`data-role="${k}"`,k,ROLES[k].n,stfSub(k),ST.role===k)).join('')+`</div>`);};
 
 /* ---------- GMAIL-ЭЭР НЭВТРЭХ (зөвхөн Gmail, баталгаажуулах код Gmail рүү; нууц үг асуухгүй) ---------- */
 A37.login=()=>{const B=(k,ic,c,t,s)=>`<button class="row" data-act="lg_pick" data-k="${k}" style="padding:10px 4px"><span class="av ${c}" style="width:34px;height:34px;font-size:16px">${ic}</span><span class="tx"><b>${t}</b><small>${s}</small></span><span class="ar">›</span></button>`;
