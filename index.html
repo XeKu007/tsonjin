@@ -5834,6 +5834,23 @@ R.kidmap=()=>{if(!KLOC_OK()){toast('Зөвхөн эхнэр / нөхөр эрх�
   `<div id="tvslot"></div><p class="note" style="margin:8px 14px">Зураг дээр ${sc?'сургууль':'цэцэрлэг'} рүү автоматаар очно.</p>`+
   `<div class="sec">`+srow('📅','Ирцийн дэлгэрэнгүй','data-go="kids"')+srow(sc?L('school'):L('zuzu'),place,`data-go="mp:${sc?'school':'zuzu'}"`)+`</div>`,{back:true});
  setTimeout(()=>{try{tvZoom(1);tvJump(sc?'e':'k');}catch(e){}},350);};
+/* V37.48: Хүүхдийн байршлыг хотын зураг дээр тэмдэг (pin)-ээр харуулна */
+const kpinClear=()=>{const ms=tvQ('.mscroll');if(!ms)return;ms.getRootNode().querySelectorAll('.kpin').forEach(e=>{e.parentElement&&e.parentElement.classList.remove('kpinh');e.remove();});};
+function kpinPut(sc,lab){const ms=tvQ('.mscroll');if(!ms)return;const R=ms.getRootNode();
+ if(!R.getElementById('kpinst')){const st=document.createElement('style');st.id='kpinst';st.textContent=
+  '.kpinh{position:relative!important;box-shadow:0 0 0 3px #f59ac7,0 0 18px rgba(245,154,199,.55)!important;border-radius:8px}'+
+  '.kpin{position:absolute;left:50%;top:0;transform:translate(-50%,-100%);z-index:30;display:flex;flex-direction:column;align-items:center;pointer-events:none}'+
+  '.kpin b{background:#f59ac7;color:#2a0f1d;font:700 13px/1.2 Inter,system-ui,sans-serif;padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.45)}'+
+  '.kpin i{width:0;height:0;border:7px solid transparent;border-top-color:#f59ac7;margin-top:-1px}'+
+  '.kpin s{position:absolute;bottom:-9px;width:14px;height:14px;border-radius:50%;background:#f59ac7;text-decoration:none;animation:kpp 1.6s ease-out infinite}'+
+  '@keyframes kpp{0%{box-shadow:0 0 0 0 rgba(245,154,199,.7)}100%{box-shadow:0 0 0 18px rgba(245,154,199,0)}}';R.appendChild(st);}
+ kpinClear();const el=R.querySelector(sc?'#rsmap .eb.sc':'#rsmap .eb.kg');if(!el)return;el.classList.add('kpinh');
+ const p=document.createElement('div');p.className='kpin';p.innerHTML=`<b>📍 ${esc(lab)}</b><i></i><s></s>`;el.appendChild(p);
+ const a=el.getBoundingClientRect(),b=ms.getBoundingClientRect();ms.scrollTop+=a.top-b.top-60;ms.scrollLeft+=a.left-b.left+a.width/2-b.width/2;}
+{const _km=R.kidmap;R.kidmap=()=>{_km();const o=ownX(),K=KID.filter(k=>o[k.own]);const kd=K.find(k=>k.k===ST.kid);if(!kd||!KLOC_OK())return;
+ const td=kAtt(kd.k,YR,MON)[DAY-1]||{st:''},in_=td.st==='p'||td.st==='l',sc=kd.own==='school';
+ setTimeout(()=>{if(!$('#tvslot'))return;if(in_)kpinPut(sc,`${kd.t} · ${td.st==='l'?'хоцорсон':kd.tm}`);else kpinClear();},500);};}
+{const _sk=show;show=function(t,b,o){kpinClear();_sk(t,b,o);};}
 setTab('chats');
 }
 </script>
