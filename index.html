@@ -7988,6 +7988,79 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nf57]');if
 /* iPhone: 16px-ээс жижиг үсэгтэй талбар дарахад дэлгэц томордог — мэдрэгч дэлгэцэнд 16px */
 @media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}}`;document.head.appendChild(st);
  const s2=document.createElement('style');s2.textContent=`@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}}`;TVHOST.shadowRoot?.appendChild(s2);}
+/* ===== V37.63: «ҮНЭ, ТООЦОО» — энгийн, нэг харцаар: бүтээгдэхүүн → төлбөрийн бүх хувилбар үнэтэйгээ жагсаалтаар (гүйлгэхгүй) → том нийт дүн + нэг товч ===== */
+{const PH63='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+ const SN63='<svg viewBox="0 0 24 24"><path d="M4.4 4.6a1 1 0 0 1 1.38-1.2l14.6 7.7a1 1 0 0 1 0 1.8l-14.6 7.7a1 1 0 0 1-1.38-1.2L7 12z" fill="currentColor"/></svg>';
+ const f63=x=>x==null?'':(Math.round(x*100)/100).toLocaleString('en-US');
+ const SUB63={cash:'Нэг дор төлнө',f10:'Хямдралтай үнэ',green:'Үлдэгдлийг банкны зээлээр',lease:'Сар бүр хувааж төлнө',split:'Хувааж төлнө',barter:'Машин, байр гэх мэтээр'};
+ const opt63=(c,o,k,on,cheap)=>{let[id,nm,up,mon,n,tot,nt]=o;if(c.m2){up=up==null?null:up*k;tot=tot==null?null:tot*k;}
+  let big,small;
+  if(tot==null){big='Үнэлгээгээр';small=nt||SUB63[id]||'';}
+  else if(mon){big=`${f63(mon)} сая<i>/сар</i>`;small=`Эхэнд ${f63(up)} сая · ${n} сар`;}
+  else if(up!=null&&up!==tot){big=`${f63(up)} сая<i> эхэнд</i>`;small=nt||SUB63[id]||'';}
+  else{big=`${f63(tot)} сая ₮`;small=(c.m2&&id==='cash')?`${o[5]} сая × ${k} м²`:(nt&&id!=='cash'?nt:SUB63[id]||'');}
+  return`<button type="button" class="v63o${on?' on':''}" data-c37="c15m:${id}"><i class="v63r"></i><span class="v63n"><b>${nm}${cheap?'<em>Хямд</em>':''}</b><small>${esc(small)}</small></span><span class="v63p">${big}</span></button>`;};
+ c15html=function(){const S=ST.c15;let c=C15[S.i];if(!c){S.i='house';c=C15.house;}if(!c.o.find(x=>x[0]===S.m))S.m=c.o[0][0];
+  const k=c.m2?S.sz:1,o=c.o.find(x=>x[0]===S.m);
+  const tots=c.o.map(x=>x[5]==null?null:x[5]*k).filter(x=>x!=null),mn=Math.min(...tots),mx=Math.max(...tots);
+  let[,nm,up,mon,n,tot]=o;if(c.m2){up=up==null?null:up*k;tot=tot==null?null:tot*k;}
+  const sv=tot!=null&&mx-tot>0.001?mx-tot:0;
+  const det=[];if(mon)det.push(`Эхэнд <b>${f63(up)} сая</b> + сар бүр <b>${f63(mon)} сая</b> × ${n}`);else if(up!=null&&up!==tot)det.push(`Эхэнд <b>${f63(up)} сая</b>, үлдсэнийг банкны зээлээр`);
+  if(sv)det.push(`<span class="ok">${f63(sv)} сая хэмнэнэ</span>`);
+  return`<div class="v3715 v3716 v63">
+  <div class="v3716s v63s">${ORD15.map(kk=>{const x=C15[kk],b=x.o[0];return`<button type="button" data-c37="c15i:${kk}" class="${kk===S.i?'on':''}"><span>${L(x.lg)}</span><b>${x.n}</b><small>${b[5]}${x.m2?' сая/м²':' сая'}</small>${x.sold?'<i class="so">Зарагдсан</i>':''}</button>`;}).join('')}</div>
+  ${c.m2?`<div class="v63h">Талбайн хэмжээ</div><div class="v63z">${[20,40,60,80].map(z=>`<button type="button" data-c37="c15s:${z}" class="${z===k?'on':''}">${z} м²</button>`).join('')}</div>`:''}
+  <div class="v63h">Яаж төлөх вэ?</div>
+  <div class="v63l">${c.o.map(x=>opt63(c,x,k,x[0]===S.m,tots.length>1&&x[5]!=null&&Math.abs(x[5]*k-mn)<0.001&&mn<mx)).join('')}</div>
+  <div class="v63t"><div class="v63th"><span>${c.n}${c.m2?` · ${k} м²`:''} · ${nm}</span><small>${SZ3719[S.i]||''}</small></div>
+   <div class="v63tv"><small>Нийт үнэ</small><strong>${tot==null?'Үнэлгээгээр':f63(tot)+'<i> сая ₮</i>'}</strong></div>
+   ${det.length?`<p>${det.join(' · ')}</p>`:''}
+   ${c.sold?'<p class="so">Бүгд зарагдсан — дахин худалдах нэгжийг лавлана уу</p>':''}
+   <div class="v63a"><button class="btn" data-act="c15req">${SN63}Борлуулагчид илгээх</button><a class="btn l" href="tel:${c.tel.replace('-','')}" aria-label="Залгах ${c.tel}">${PH63}</a></div></div>
+  ${c.gift?`<div class="v63g">${c.gift}</div>`:''}
+  <p class="v63src">Үнэ: tsonjin.com · эцсийн нөхцөл гэрээгээр</p></div>`;};
+ const st=document.createElement('style');st.textContent=`
+.v63 .v3721hint{display:none}
+.v63s{display:grid!important;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 4px}
+.v63s button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px 9px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:inherit;cursor:pointer}
+.v63s button.on{border-color:#22b573;background:rgba(34,181,115,.12)}
+.v63s button span .lg{width:26px;height:26px;object-fit:contain;display:block}
+.v63s b{font-size:12.5px;font-weight:600!important}
+.v63s small{font-size:11px;color:var(--mute)}
+.v63s i.so{position:absolute;top:-7px;left:50%;transform:translateX(-50%);font-size:9px;font-style:normal;padding:1px 6px;border-radius:8px;background:#3a2a1a;color:#e8a35a;white-space:nowrap}
+.v63h{margin:14px 2px 7px;font-size:13px;color:var(--mute);font-weight:600}
+.v63z{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.v63z button{min-height:40px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.v63z button.on{border-color:#22b573;background:rgba(34,181,115,.12);color:#5fe0a2;font-weight:600}
+.v63l{display:flex;flex-direction:column;gap:6px}
+.v63o{display:flex;align-items:center;gap:11px;width:100%;min-height:56px;padding:9px 13px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.v63o.on{border-color:#22b573;background:rgba(34,181,115,.1)}
+.v63r{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.3)}
+.v63o.on .v63r{border-color:#22b573;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 10px #22b573}
+.v63n{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.v63n b{font-size:14.5px;font-weight:600!important;display:flex;align-items:center;gap:6px}
+.v63n b em{font-style:normal;font-size:10px;font-weight:600;padding:1px 6px;border-radius:7px;background:rgba(34,181,115,.18);color:#5fe0a2}
+.v63n small{font-size:11.5px;color:var(--mute);text-transform:none!important;letter-spacing:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v63p{flex:none;font-size:15px;font-weight:600;white-space:nowrap}
+.v63p i{font-style:normal;font-size:11px;font-weight:400;color:var(--mute)}
+.v63o.on .v63p{color:#5fe0a2}
+.v63t{margin-top:12px;padding:14px 14px 12px;border-radius:16px;background:linear-gradient(160deg,rgba(34,181,115,.16),rgba(34,181,115,.04));border:1px solid rgba(34,181,115,.35)}
+.v63th{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#b8cabf}.v63th small{color:var(--mute)}
+.v63tv{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 2px}
+.v63tv small{font-size:13px;color:var(--mute)}
+.v63tv strong{font-size:28px;line-height:1.1;font-weight:700!important;color:#fff}
+.v63tv strong i{font-style:normal;font-size:14px;font-weight:500;color:#b8cabf}
+.v63t p{margin:6px 0 0;font-size:12.5px;color:#b8cabf;line-height:1.45}.v63t p b{color:#fff;font-weight:600}.v63t p .ok{color:#5fe0a2}.v63t p.so{color:#e8a35a}
+.v63a{display:flex;gap:8px;margin-top:12px}
+.v63a .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin:0}
+.v63a .btn:first-child{flex:1;font-size:15px;background:#22b573;color:#fff;border:0}
+.v63a .btn svg{width:19px;height:19px}
+.v63a .btn.l{flex:none;width:46px;padding:0}
+.v63g{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding:10px 12px;border-radius:13px;border:1px dashed rgba(232,196,106,.4);background:rgba(232,196,106,.06)}
+.v63g .v3719gt{flex-basis:100%;font-size:12.5px;color:#e8c46a;font-weight:600!important}
+.v63src{margin:8px 0 0;font-size:10.5px;color:var(--mute);opacity:.7;text-align:center}
+.v59w .v63s{display:none!important}`;document.head.appendChild(st);}
+
 /* ===== V37.61: чатын «Илгээх» — бичгийн оронд дугуй, сум icon-той товч ===== */
 {const SND61='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 4.6a1 1 0 0 1 1.38-1.2l14.6 7.7a1 1 0 0 1 0 1.8l-14.6 7.7a1 1 0 0 1-1.38-1.2L7 12z" fill="currentColor"/></svg>';
  const fx61=()=>{const b=$('#sendb');if(b&&!b.querySelector('svg')){b.innerHTML=SND61;b.setAttribute('aria-label','Илгээх');b.title='Илгээх';}};
