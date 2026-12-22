@@ -2903,7 +2903,7 @@ badges();render();
 
 /* ---- аппын холбоос ---- */
 const API={SNAP,U,CHECK,miss,M,tb,BL,MG,FB,STL,FULL,BT,BS,PV,PC,PNM,pnm,pts,GT,ZT,ZU,ZSP,ZST,zmiss,G,ZLINK,SAMEOWN,RLINK,linksFor,zOwnerKeys,SCH,SCHM,KIDS,RES,RESM,DIRN,PM,FC,FCN,KGN:KG_KIDS.length,KGS:KG_STAFF.length,pub:false,onRender:null,onPub:null,onOpen:null,
- get P(){return P;},get sel(){return sel;},pick(p,s){P=p;sel=s;render();},setRole(r){ROLE=r;render();},redraw(){K3=null;render();}};
+ get P(){return P;},get sel(){return sel;},pick(p,s){P=p;sel=s;render();},setRole(r){ROLE=r;render();},redraw(){K3=null;badges();render();}};
 const _render0=render;render=function(){_render0();
  if(sel&&(P==='t'||P==='s'||P==='z'||P==='r')&&!API.pub){const h=$('#rh');if(h&&!h.querySelector('[data-xapp]'))h.insertAdjacentHTML('beforeend','<button class="xapp" data-xapp>Үйлдэл ›</button>');}
  try{API.onRender&&API.onRender(P,sel);}catch(e){console.error(e);}};
@@ -7364,7 +7364,7 @@ const okUrl86=u=>/^https:\/\/[^\s<>"']+\.[^\s<>"']+$/i.test(u||'');
 function mpdReg(){const D=mpdGet();Object.keys(MPL).filter(k=>k.startsWith('u_')).forEach(k=>{delete MPL[k];delete MP[k];});
  (D.apps||[]).filter(a=>a.st==='ok').forEach(a=>{const k='u_'+a.id;MPL[k]=['',a.ic||'🧩','c',a.nm];
   MP[k]=()=>[a.nm,`<div class="v86run"><div class="v86rh"><span class="ic">${esc(a.ic||'🧩')}</span><div><b>${esc(a.nm)}</b><small>${esc(a.dev||'')} · ${esc(a.cat)} · v${esc(a.ver||'1.0')}</small></div></div>`+
-   `<iframe src="${esc(a.url)}" title="${esc(a.nm)}" sandbox="allow-scripts allow-forms allow-popups allow-same-origin" referrerpolicy="no-referrer" loading="lazy"></iframe>`+
+   `<iframe src="${esc(a.url)}" title="${esc(a.nm)}" sandbox="allow-scripts allow-forms allow-popups${(()=>{try{return new URL(a.url).origin===location.origin?'':' allow-same-origin';}catch(e){return'';}})()}" referrerpolicy="no-referrer" loading="lazy"></iframe>`+
    `<p class="note v86nt">Гуравдагч этгээдийн мини-програм. Цонжин хянаж баталсан, гэхдээ доторх мэдээллийг хөгжүүлэгч хариуцна. Нууц үг, картын мэдээллээ бүү оруул.</p></div>`];});}
 mpdReg();
 {const st=document.createElement('style');st.textContent=`
@@ -7956,7 +7956,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nf57]');if
 #bd .v117e{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 24px;text-align:center;color:rgba(255,255,255,.5)}
 #bd .v117e .v58i{width:30px;height:30px;opacity:.5}
 #bd .v117e b{font-size:14.5px;color:#eef4f0;font-weight:600}
-#bd .v117e small{font-size:12px}`;document.head.appendChild(st);}
+#bd .v117e small{font-size:12px}
+/* V37.59: утсан дээр хуруугаар дарахад хангалттай том товч (≥ 36px) */
+#hd .v373s button{min-height:36px}
+.v37hint button[data-act="c_hintx"]{min-height:36px;padding:0 12px!important;margin:-9px -6px -9px 0}
+/* iPhone: 16px-ээс жижиг үсэгтэй талбар дарахад дэлгэц томордог — мэдрэгч дэлгэцэнд 16px */
+@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}}`;document.head.appendChild(st);
+ const s2=document.createElement('style');s2.textContent=`@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}}`;TVHOST.shadowRoot?.appendChild(s2);}
 setTab('chats');
 }
 </script>
