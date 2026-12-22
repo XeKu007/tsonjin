@@ -1895,7 +1895,13 @@ ST.role='guest';ST.log=[];
 function setRole(r){ST.role=r;ST.mode=r==='resident'?'owner':'guest';closeSheet();toast(ROLES[r].e+' '+ROLES[r].n+' үүргээр харж байна');stack=[];R[tab]();}
 function openRole(){$('#sheet').innerHTML=`<h3>Үүрэг солих</h3><p class="note" style="margin:0 0 6px">Загварт үүрэг бүрээр шалгах. Бодит аппад нэвтэрсэн хүний эрхээр автоматаар тогтоно.</p>`+Object.entries(ROLES).map(([k,v])=>`<button class="row" data-role="${k}" style="padding:9px 4px"><span class="av ${v.c}" style="width:30px;height:30px;font-size:15px">${v.e}</span><span class="tx"><b>${v.n}</b><small>${k==='guest'?'Нийтийн мэдээлэл':k==='resident'?'Зөвхөн өөрийн хөрөнгө':'Бүгдийг харна · '+(ACTS.filter(a=>a[3]===k).map(a=>a[2]).join(', ')||(k==='chair'?'Мэр':'—'))}</small></span>${ST.role===k?'<span style="color:var(--acc)">✓</span>':''}</button>`).join('');$('#sheet').classList.add('on');$('#scrim').classList.add('on');}
 function openAct(k){const a=ACTS.find(x=>x[0]===k);if(a[3]!==ST.role)return toast('🔒 Энэ эрх зөвхөн '+ROLES[a[3]].n+'-д');if(k==='ck')return go('ck');if(k==='lead')return v30act('leadnew',{});if(k==='goal')return v30act('goalset',{});
- $('#sheet').innerHTML=`<h3>${a[1]} ${a[2]}</h3><label class="f">Компани</label><select class="fi" id="wp">${PROJ.map(p=>`<option>${p}</option>`).join('')}</select><label class="f">Тайлбар</label><input class="fi" id="wt" placeholder="Юу, хэд, хэзээ"><button class="btn" data-act="actok" data-k="${k}">Нэмэх</button><button class="btn l" data-act="closesheet">Болих</button><p class="note">Нэмсэн бичлэгийг бүх ажилтан харна. Устгах боломжгүй — алдааг засварын бичлэгээр залруулна.</p>`;$('#sheet').classList.add('on');$('#scrim').classList.add('on');}
+ {const AI={payapprove:['check','#5fd3a0'],goal:['target','#ef7fae'],kpiok:['award','#e6b450'],grant:['key','#e6b450'],task:['pen','#5fb8e8'],order:['box','#e6b450'],lead:['target','#ef7fae'],visit:['cal','#5fb8e8'],ctrdraft:['pen','#b494e8'],photo:['cam','#5fb8e8'],att:['clock','#f0a050'],mat:['truck','#e6b450'],ctradd:['file','#b494e8'],ctrok:['pen','#b494e8']},ai=AI[k]||['plus','#5fd3a0'],ik=I58[ai[0]]?ai[0]:'plus',sn=p=>p.replace(/[«»]|\s*ХХК/g,'').replace(/^Шижир\s+/,'');
+ $('#sheet').innerHTML=`<div class="af3"><div class="af3h"><i style="--c:${ai[1]}">${ic58(ik)}</i><div><b>${a[2]}</b><small>${ROLES[ST.role].n} · ${nowD().slice(5).replace('-','.')}</small></div></div>
+ <p class="af3l">Аль компанид</p><div class="af3c">${PROJ.map((p,i)=>`<button type="button" class="${i?'':'on'}" data-v="${esc(p)}" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on');document.getElementById('wp').value=this.dataset.v">${esc(sn(p))}</button>`).join('')}</div>
+ <select id="wp" hidden>${PROJ.map(p=>`<option>${p}</option>`).join('')}</select>
+ <p class="af3l">Тайлбар</p><input class="af3i" id="wt" placeholder="Юу, хэд, хэзээ — жишээ нь: 3 гэрээ, 12.24" autocomplete="off">
+ <div class="af3n">${ic58('users')}<span>Бүх ажилтан харна. Устгах боломжгүй, алдааг засварын бичлэгээр залруулна.</span></div>
+ <div class="af3b"><button class="af3x" data-act="closesheet">Болих</button><button class="af3ok" data-act="actok" data-k="${k}">${ic58('plus')}<span>Нэмэх</span></button></div></div>`;}$('#sheet').classList.add('on');$('#scrim').classList.add('on');}
 R.work=()=>{const r=ROLES[ST.role];if(!isStaff())return show('Ажлын самбар',`<div class="sec"><div class="warn" style="margin:0">Ажлын самбар зөвхөн ажилтанд (ТУЗ-ын дарга, СЕО, Менежер, Борлуулагч, Даамал, Хуульч). Дээрх «Үүрэг солих»-оор шалгана уу.</div></div>`,{back:true});
  const mine=ACTS.filter(a=>a[3]===ST.role);
  show('Ажлын самбар',`<div class="mp-h ${r.c}"><h2>${r.e} ${r.n}</h2><p>Харах: бүх ажилтан ижил · Нэмэх: ${mine.map(a=>a[2]).join(', ')||'—'} · Устгах: хэн ч үгүй</p></div>`+
@@ -2185,7 +2191,15 @@ R.mer=()=>{if(ST.role!=='chair')return show('Мэр',`<div class="sec"><div clas
 
 /* --- үйлдэл --- */
 function v30act(a,d){
- if(a==='leadnew'){$('#sheet').innerHTML=`<h3>＋ Лид нэмэх</h3><label class="f">Нэр</label><input class="fi" id="ln"><label class="f">Утас</label><input class="fi" id="lp" inputmode="tel"><label class="f">Суваг</label><select class="fi" id="lc">${CHN.map(c=>`<option>${c}</option>`).join('')}</select><label class="f">Бүтээгдэхүүн</label><select class="fi" id="lr">${PRD.map(c=>`<option ${d.k===c?'selected':''}>${c}</option>`).join('')}</select><label class="f">Ангилал</label><select class="fi" id="lt">${Object.entries(TEMP).map(([k,v])=>`<option value="${k}">${v[0]} ${v[1]}</option>`).join('')}</select><button class="btn" data-act="leadok">Бүртгэх</button><button class="btn l" data-act="closesheet">Болих</button><p class="note">Утасны дугаараар давтан харилцагчийг ялгаж, түүхийг нэг картад нэгтгэнэ.</p>`;$('#sheet').classList.add('on');$('#scrim').classList.add('on');return true;}
+ if(a==='leadnew'){const CP=(id,opts,sel)=>`<div class="af3c lf3c" data-for="${id}">${opts.map(([v,t],x)=>`<button type="button" class="${(sel!=null?v===sel:!x)?'on':''}" data-v="${esc(v)}" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on');document.getElementById('${id}').value=this.dataset.v">${t}</button>`).join('')}</div>`;
+ const pr=PRD.includes(d.k)?d.k:PRD[0];
+ $('#sheet').innerHTML=`<div class="af3"><div class="af3h"><i style="--c:#ef7fae">${ic58(I58.target?'target':'plus')}</i><div><b>Лид нэмэх</b><small>Шинэ харилцагч бүртгэх</small></div></div>
+ <div class="lf3g"><div><p class="af3l">Нэр</p><input class="af3i" id="ln" placeholder="Овог нэр" autocomplete="off"></div><div><p class="af3l">Утас</p><input class="af3i" id="lp" inputmode="tel" placeholder="8800-0000" autocomplete="off"></div></div>
+ <p class="af3l">Сонирхож буй</p>${CP('lr',PRD.map(c=>[c,esc(c)]),pr)}<select id="lr" hidden>${PRD.map(c=>`<option ${c===pr?'selected':''}>${c}</option>`).join('')}</select>
+ <p class="af3l">Ангилал</p><div class="lf3t">${CP('lt',Object.entries(TEMP).map(([k,v])=>[k,`<span class="lf3d ${k}"></span>${v[1]}<small>${v[2]} хоногт</small>`]),'hot')}</div><select id="lt" hidden>${Object.keys(TEMP).map(k=>`<option value="${k}">${k}</option>`).join('')}</select>
+ <p class="af3l">Хаанаас ирсэн</p><select class="af3i lf3s" id="lc">${CHN.map(c=>`<option>${c}</option>`).join('')}</select>
+ <div class="af3n">${ic58('phone')}<span>Утасны дугаараар давтан харилцагчийг ялгаж, түүхийг нэг картад нэгтгэнэ.</span></div>
+ <div class="af3b"><button class="af3x" data-act="closesheet">Болих</button><button class="af3ok" data-act="leadok">${ic58('plus')}<span>Бүртгэх</span></button></div></div>`;$('#sheet').classList.add('on');$('#scrim').classList.add('on');return true;}
  if(a==='leadok'){const n=$('#ln').value.trim()||'Нэргүй',ph=$('#lp').value.trim(),tp=$('#lt').value;const old=ph&&ST.crm.find(l=>l.ph===ph);
   if(old){old.h.push([nowD()+' '+stamp(),'Давтан хандсан · '+$('#lc').value]);closeSheet();toast('Давтан харилцагч · түүхэнд нэмлээ');return rerender(),true;}
   ST.crm.push({id:Date.now(),n,ph,ch:$('#lc').value,pr:$('#lr').value,tp,st:0,by:ROLES[ST.role].n,d:nowD(),next:addD(0),h:[[nowD()+' '+stamp(),'Бүртгэсэн · '+$('#lc').value]]});closeSheet();toast('🎯 Лид бүртгэгдлээ');return rerender(),true;}
@@ -2193,7 +2207,12 @@ function v30act(a,d){
  if(a==='cktick'){const key=ckU+'|'+ckP+'|'+nowD();if(ST.role!=='daamal'){toast('🔒 Зөвхөн Даамал бөглөнө');return true;}const s=ST.ck[key]||(ST.ck[key]={});s[d.k]=!s[d.k];return rerender(),true;}
  if(a==='ckphoto'){ST.ph=(ST.ph||0)+1;toast('📷 Зураг хавсарглаа ('+ST.ph+')');return true;}
  if(a==='cksave'){const key=ckU+'|'+ckP+'|'+nowD(),s=ST.ck[key]||{},it=CKI[ckP];ST.ckLog.push({u:uName(ckU),p:{day:'Өдөр',week:'7 хоног',month:'Сар'}[ckP],d:nowD(),n:it.filter((x,i)=>s[i]).length+'/'+it.length,ph:ST.ph||0,tm:stamp(),pk:ckP,ok:it.map((x,i)=>!!s[i])});ST.ph=0;toast('📋 Чеклист илгээгдлээ');return rerender(),true;}
- if(a==='goalset'){const k=d.k||ST.role;$('#sheet').innerHTML=`<h3>🎯 Сарын зорилт</h3><input class="fi" id="gv" placeholder="Жишээ: 5 гэрээ"><button class="btn" data-act="goalok" data-k="${k}">Хадгалах</button><button class="btn l" data-act="closesheet">Болих</button>`;$('#sheet').classList.add('on');$('#scrim').classList.add('on');return true;}
+ if(a==='goalset'){const k=d.k||ST.role;{const cur=ST.goals&&ST.goals[k]&&ST.goals[k]!=='—'?ST.goals[k]:'',who=ROLES[k]?ROLES[k].n:String(k),mo=['Нэгдүгээр','Хоёрдугаар','Гуравдугаар','Дөрөвдүгээр','Тавдугаар','Зургадугаар','Долдугаар','Наймдугаар','Есдүгээр','Аравдугаар','Арван нэгдүгээр','Арван хоёрдугаар'][new Date().getMonth()]+' сар',SG=['3 гэрээ','5 гэрээ','10 гэрээ','20 лид','30 үзлэг'];
+ $('#sheet').innerHTML=`<div class="af3"><div class="af3h"><i style="--c:#ef7fae">${ic58(I58.target?'target':'plus')}</i><div><b>Сарын зорилт</b><small>${esc(who)} · ${mo}</small></div></div>
+ ${cur?`<div class="gf3c"><small>Одоогийн зорилт</small><b>${esc(cur)}</b></div>`:''}
+ <p class="af3l">Зорилт</p><input class="af3i" id="gv" placeholder="Жишээ: 5 гэрээ" value="${esc(cur)}" autocomplete="off">
+ <div class="af3c gf3s">${SG.map(s=>`<button type="button" onclick="const i=document.getElementById('gv');i.value=this.textContent;i.focus();this.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${s}</button>`).join('')}</div>
+ <div class="af3b"><button class="af3x" data-act="closesheet">Болих</button><button class="af3ok" data-act="goalok" data-k="${k}">${ic58('check')}<span>Хадгалах</span></button></div></div>`;}$('#sheet').classList.add('on');$('#scrim').classList.add('on');return true;}
  if(a==='goalok'){ST.goals[d.k]=$('#gv').value.trim()||'—';closeSheet();toast('Зорилт хадгалагдлаа');return rerender(),true;}
  if(a==='matadd'){const need={order:'pm',in:'daamal',use:'daamal'}[d.k];if(ST.role!==need){toast('🔒 Зөвхөн '+ROLES[need].n);return true;}
   $('#sheet').innerHTML=`<h3>${{order:'📦 Захиалах',in:'🚚 Хүлээн авах',use:'🔨 Зарцуулах'}[d.k]}</h3><label class="f">Материал</label><input class="fi" id="mn" placeholder="Жишээ: ган Q355D"><label class="f">Тоо хэмжээ</label><input class="fi" id="mq"><label class="f">Нийлүүлэгч / байшин</label><input class="fi" id="ms"><button class="btn" data-act="matok" data-k="${d.k}">Нэмэх</button><button class="btn l" data-act="closesheet">Болих</button>`;$('#sheet').classList.add('on');$('#scrim').classList.add('on');return true;}
@@ -3507,12 +3526,13 @@ R.chat=k=>{const c=CH[k];if(!c){stack.pop();return stack.length?rerender():R[tab
   (pm?`<div class="v37cp"><button data-act="m_jump" data-id="${pm.id}">📌 <span>${esc(mtxt(pm).slice(0,70))}</span></button><button data-act="m_unpin" aria-label="Бэхэлгээ авах">✕</button></div>`:'')+
   (!ST.hint37?`<div class="v37hint"><span>💡 Мессеж дээр удаан дарвал: хариулах, хуулах, дамжуулах, хадгалах, буцаах</span><button data-act="c_hintx">Ойлголоо</button></div>`:'');
  const inp=voice?`<button type="button" class="hold" id="hold">Барьж ярих</button>`:`<input id="ci" placeholder="${ST.mute[k]?'🔕 Дуугүй чат':'Мессеж…'}" autocomplete="off" enterkeyhint="send" maxlength="${LIM.text}" value="${esc(dr)}">`;
+ const PI3={pic:['#5fd3a0','<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>'],cam:['#5fb8e8','<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'],file:['#b494e8','<path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7"/>'],loc:['#ff7a6a','<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'],vc:['#7ab0ff','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'],inv:['#e8b34c','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],ctr:['#b494e8','<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/>'],mpc:['#5fd3a0','<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'],visit:['#5fb8e8','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'],fav:['#e8b34c','<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>'],poll:['#ef7fae','<path d="M5 20V10M12 20V4M19 20v-7"/>'],task:['#5fd3a0','<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/>']};
  const PL=[['🖼','Зураг, видео','pic'],['📷','Камер','cam'],['📎','Файл','file'],['📍','Байршил','loc'],['👤','Нэрийн хуудас','vc'],['🧾','Нэхэмжлэх','inv'],['📄','Миний гэрээ','ctr'],['🧩','Мини-програм','mpc'],['🗓','Үзлэг товлох','visit'],['⭐','Хадгалсан','fav'],['📊','Санал асуулга','poll'],['✅','Даалгавар','task']];
  const foot=(rq?`<div class="v37rb"><div><b>↩ ${esc(rq.n)}</b><span>${esc(rq.t.slice(0,80))}</span></div><button data-act="m_rqx" aria-label="Болих">✕</button></div>`:'')+
   (c.qk.length?`<div class="qk">${c.qk.map(q=>`<button data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>`:'')+
   `<form class="inp" id="cf"><button type="button" class="ib" data-act="voice" aria-label="Дуу / бичих">${voice?'⌨':'🎙'}</button>${inp}<button type="button" class="ib" data-act="emo" aria-label="Эможи">☺</button><button type="button" class="ib" data-act="plusp" id="pb" aria-label="Нэмэх" style="${dr?'display:none':''}">＋</button><button class="send" id="sendb" style="${dr?'':'display:none'}">Илгээх</button></form>`+
   `<div class="plus" id="emop">${EMO37.map(e=>`<button type="button" class="em" data-act="emoi" data-e="${e}">${e}</button>`).join('')}</div>`+
-  `<div class="plus" id="plus">${PL.map(([i,n,a])=>`<button type="button" data-pl="${a}"><i>${i}</i>${n}</button>`).join('')}</div>`;
+  `<div class="plus p3" id="plus">${PL.map(([i,n,a])=>{const q=PI3[a];return`<button type="button" data-pl="${a}"><i style="--c:${q?q[0]:'#9fb5ab'}">${q?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${q[1]}</svg>`:i}</i>${n}</button>`;}).join('')}</div>`;
  show(c.n,top+`<div class="msgs" id="ms">${chatMsgs(k)}</div>`,{back:true,right:'more',foot,sub:c.grp?c.grp.length+' бүлэг гишүүн':(ST.mute[k]?'🔕 дуугүй':'')});
  netBanner();$('#bd').scrollTop=1e5;
  const ci=$('#ci');if(ci){ci.oninput=()=>{ST.draft[k]=ci.value;$('#sendb').style.display=ci.value?'':'none';$('#pb').style.display=ci.value?'none':'';};}
@@ -3639,9 +3659,16 @@ ST.lang='mn';ST.ntp={pay:true,soh:true,chat:true,prog:true,promo:true,task:true,
 const MB37=(a,ic,t,x='')=>`<button data-act="${a}" ${x}><i>${ic}</i>${t}</button>`;
 A37.more=()=>{const top=stack.at(-1),n=top?.[0],a=top?.[1]||[];
  if(n==='chat')return chatMenu(a[0]);
+ const L3=(t,sub,items)=>{const P={mpinfo:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',mppin:'<path d="M9 4h6l-1 5 3 3H7l3-3z"/><path d="M12 12v8"/>',mpmute:'<path d="M6 8a6 6 0 0 1 10.5-4M18 13v-2M4 17h12M10 21h4M3 3l18 18"/>',mpbell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/>',mpshare:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',mpsub:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/><path d="M18 2v4M16 4h4"/>',mptel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',mpstar:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',mplink:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',mptext:'<path d="M4 7V5h10v2M9 5v14M7 19h4M14 12v-1h6v1M17 11v8M15.5 19h3"/>',mpflag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'};Object.keys(P).forEach(x=>{if(!I57[x])I57[x]=P[x];});
+  return sh37(`<h3 class="cm3h">${t}${sub?`<small class="mp3s">${sub}</small>`:''}</h3><div class="v37mm mm57 mm65 cm3" data-v57="1">${items.map(([ac,ic,col,lb,x,v])=>`<button data-act="${ac}" ${x||''}>${ib57(ic,col)}<span class="t65">${lb}${v?`<small>${v}</small>`:''}</span></button>`).join('')}</div>`);};
+ if(n==='oa'&&typeof ib57==='function'){const k=a[0],o=OA[k],key='oa:'+k,dk=`data-k="${k}"`,dK=`data-k="${key}"`;return L3(o.n,o.co||'Албан хуудас',[['o_info','mpinfo','b','Танилцуулга',dk],['r_pin','mppin','a',ST.pin[key]?'Дээрээс буулгах':'Дээр бэхлэх',dK],['r_mute',ST.mute[key]?'mpbell':'mpmute','p',ST.mute[key]?'Дуутай болгох':'Дуугүй болгох',dK,ST.mute[key]?'Унтраалттай':''],['share','mpshare','b','Хуваалцах'],['o_sub','mpsub','g','Мэдэгдэл захиалах',dk],['o_tel','mptel','g','Холбоо барих',dk]]);}
+ if(n==='art'&&typeof ib57==='function'){const id=a[0];return L3('Нийтлэл','',[['share','mpshare','b','Хуваалцах'],['a_fav','mpstar','a',ST.favA[id]?'Хадгалснаас хасах':'Хадгалах',`data-k="${id}"`],['sh_copy','mplink','b','Холбоос хуулах','data-u="https://tsonjin.com"'],['a_big','mptext','p',ST.big?'Үсэг жижигрүүлэх':'Үсэг томруулах'],['fb_new','mpflag','r','Алдаа мэдэгдэх']]);}
  if(n==='oa'){const k=a[0],o=OA[k],key='oa:'+k;return sh37(`<h3>${o.n}</h3><div class="v37mm">${MB37('o_info','ℹ️','Танилцуулга',`data-k="${k}"`)}${MB37('r_pin','📌',ST.pin[key]?'Дээрээс буулгах':'Дээр бэхлэх',`data-k="${key}"`)}${MB37('r_mute',ST.mute[key]?'🔔':'🔕',ST.mute[key]?'Дуутай болгох':'Дуугүй болгох',`data-k="${key}"`)}${MB37('share','↗','Хуваалцах')}${MB37('o_sub','🔔','Мэдэгдэл захиалах',`data-k="${k}"`)}${MB37('o_tel','📞','Холбоо барих',`data-k="${k}"`)}</div>`);}
  if(n==='art'){const id=a[0];return sh37(`<h3>Нийтлэл</h3><div class="v37mm">${MB37('share','↗','Хуваалцах')}${MB37('a_fav','⭐',ST.favA[id]?'Хадгалснаас хасах':'Хадгалах',`data-k="${id}"`)}${MB37('sh_copy','🔗','Холбоос хуулах','data-u="https://tsonjin.com"')}${MB37('a_big','🔠',ST.big?'Үсэг жижигрүүлэх':'Үсэг томруулах')}${MB37('fb_new','🚩','Алдаа мэдэгдэх')}</div>`);}
- if(n==='mp'){const k=a[0],m=MPL[k]||['','🧩','c','Мини-програм'];return sh37(`<h3>${m[3]}</h3><p class="note" style="margin:0 0 6px">Цонжин мини-програм</p><div class="v37mm">${MB37('share','↗','Хуваалцах')}${MB37('mp_pin','📌','Сүүлд ашигласанд бэхлэх',`data-k="${k}"`)}${MB37('mp_re','🔄','Дахин ачаалах')}${MB37('fb_new','💬','Санал хүсэлт')}${MB37('mp_home','🧩','Бүх мини-програм')}${MB37('mp_x','◎','Хаах')}</div>`);}
+ if(n==='mp'){const k=a[0],m=MPL[k]||['','🧩','c','Мини-програм'];if(typeof ib57==='function'){const P={mpshare:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',mppin:'<path d="M9 4h6l-1 5 3 3H7l3-3z"/><path d="M12 12v8"/>',mpre:'<path d="M20 11a8 8 0 0 0-14.9-3.9M4 4v4h4M4 13a8 8 0 0 0 14.9 3.9M20 20v-4h-4"/>',mpfb:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',mpgrid:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',mpx:'<path d="M6 6l12 12M18 6 6 18"/>'};Object.keys(P).forEach(x=>{if(!I57[x])I57[x]=P[x];});
+ const pin=(ST.mpPin||[]).includes?.(k),B=(a,ic,col,t,s,x='')=>`<button data-act="${a}" ${x}>${ib57(ic,col)}<span class="t65">${t}${s?`<small>${s}</small>`:''}</span></button>`;
+ return sh37(`<h3 class="cm3h">${m[3]}<small class="mp3s">Цонжин мини-програм</small></h3><div class="v37mm mm57 mm65 cm3" data-v57="1">${B('share','mpshare','b','Хуваалцах')}${B('mp_pin','mppin','a','Сүүлд ашигласанд бэхлэх','',`data-k="${k}"`)}${B('mp_re','mpre','g','Дахин ачаалах')}${B('fb_new','mpfb','p','Санал хүсэлт')}${B('mp_home','mpgrid','g','Бүх мини-програм')}</div><button class="mp3x" data-act="mp_x">Хаах</button>`);}
+ return sh37(`<h3>${m[3]}</h3><p class="note" style="margin:0 0 6px">Цонжин мини-програм</p><div class="v37mm">${MB37('share','↗','Хуваалцах')}${MB37('mp_pin','📌','Сүүлд ашигласанд бэхлэх',`data-k="${k}"`)}${MB37('mp_re','🔄','Дахин ачаалах')}${MB37('fb_new','💬','Санал хүсэлт')}${MB37('mp_home','🧩','Бүх мини-програм')}${MB37('mp_x','◎','Хаах')}</div>`);}
  return sh37(`<h3>Цэс</h3><div class="v37mm">${MB37('share','↗','Хуваалцах')}${MB37('go_set','⚙️','Тохиргоо')}${MB37('fb_new','💬','Санал хүсэлт')}${MB37('guide','📘','Заавар')}</div>`);};
 A37.o_info=d=>{closeSheet();go('oainfo',d.k);};A37.o_sub=d=>openSub(SUBS[d.k]?d.k:'house');A37.o_tel=d=>{closeSheet();go('mp','contact',d.k);};
 A37.a_fav=d=>{ST.favA[d.k]=!ST.favA[d.k];closeSheet();toast(ST.favA[d.k]?'⭐ Нийтлэл хадгалагдлаа':'Хадгалснаас хаслаа');};
@@ -3649,7 +3676,10 @@ A37.a_big=()=>{ST.big=!ST.big;closeSheet();$('#ph').classList.toggle('v37big',ST
 A37.mp_pin=d=>{ST.recent=[d.k,...ST.recent.filter(x=>x!==d.k)].slice(0,4);closeSheet();toast('📌 Чат → «Сүүлд ашигласан»-д нэмэгдлээ');};
 A37.mp_re=()=>{closeSheet();rr37();toast('🔄 Шинэчлэгдлээ',900);};A37.mp_home=()=>{closeSheet();go('mps');};A37.mp_x=()=>{closeSheet();back();};A37.go_set=()=>{closeSheet();go('settings');};
 A37.share=()=>{const top=stack.at(-1),n=top?.[0];let t='Цонжин апп · Монголын анхны хувийн хот';if(n==='art'){const a=A[top[1][0]];if(a)t=a[3];}else if(n==='oa')t=OA[top[1][0]].n;else if(n==='mp')t=(MPL[top[1][0]]||[])[3]||t;else if(n==='reels')t='Цонжин рийл';share37(t,'https://tsonjin.com');};
-A37.vr=()=>sh37(`<h3>🥽 Загвар байшингийн 3D аялал</h3><p style="margin:0 0 8px">3D аялал бэлэн болоогүй байна. Загвар байшинг биечлэн үзэж болно: Да–Ба 09:00–18:00.</p><button class="btn" data-go="chat:sales">🗓 Үзлэг товлох</button><button class="btn l" data-act="vr_sub">🔔 3D аялал бэлэн болоход мэдэгдэх</button><a class="btn l" href="tel:80226060">📞 8022-6060</a>`);
+A37.vr=()=>sh37(`<div class="v3d"><div class="v3dh"><i>${ic58('home')}</i><div><b>Загвар байшингийн 3D аялал</b><span class="v3dtag">Удахгүй</span></div></div>
+<p class="v3dp">3D аялал одоогоор бэлэн болоогүй байна. Загвар байшинг биечлэн ирж үзэх боломжтой.</p>
+<div class="v3dt">${ic58('clock')}<div><small>Үзлэгийн цаг</small><b>Даваа–Баасан · 09:00–18:00</b></div></div>
+<div class="v3dg"><button class="v3d2" data-act="vr_sub">${ic58('bell')}<span>Бэлэн болоход мэдэгдэх</span></button><a class="v3d2" href="tel:80226060">${ic58('phone')}<span>8022-6060</span></a></div></div>`);
 A37.vr_sub=()=>{closeSheet();ST.vrSub=true;ntAdd('🥽','3D аяллын мэдэгдэл асаалаа','Бэлэн болмогц энд ирнэ','mp:single',true);toast('🔔 Бэлэн болоход мэдэгдэнэ');};
 A37.pic=()=>{const i=document.createElement('input');i.type='file';i.accept='image/*,video/*';i.multiple=true;i.onchange=()=>{const n=i.files.length;if(!n)return;ST.rpic=(ST.rpic||0)+n;const b=document.querySelector('[data-act="pic"]');if(b)b.textContent='📷 '+ST.rpic+' зураг, видео хавсаргасан · нэмэх';toast('📷 '+n+' файл хавсаргалаа');};i.click();};
 A37.tags=()=>sh37(`<h3>Шошго</h3><p class="note" style="margin:0 0 6px">Харилцагчаа бүлэглэнэ. Сонгосон шошгоор чатын жагсаалтыг шүүнэ.</p><div class="v37chk">${['Гэр бүл','Хөршүүд','Борлуулагч','Захын түншүүд','Сургууль, цэцэрлэг'].map(t=>`<label><input type="checkbox" value="${t}" ${ST.tags.includes(t)?'checked':''}> ${t}</label>`).join('')}</div><button class="btn" data-act="tag_ok">Хадгалах</button>`);
@@ -3765,7 +3795,7 @@ R.tasks=()=>{if(!isStaff())tkV='mine';if(tkV==='team')return tasksTeam();
  (isStaff()?`<div class="sec" style="padding:8px 12px">${chip37('tkv',[['mine','Миний'],['team',ST.role==='ceo'||ST.role==='chair'?'👥 Бусдын чеклист':'👥 Багийн']],tkV)}</div>`:'')+
  (c.per?`<div class="sec" style="padding:8px 12px">`+chips('tkp',[['day','Өдөр'],['week','7 хоног'],['month','Сар']],tkP)+`</div>`:'')+
  (nx?`<div class="sec v37next v38nx"><small><em>Алхам ${nx.i+1}</em>Одоо хийх<u class="v38rw">+${PT38(nx.i)} оноо</u></small><b>${nx.t}</b>${nx.live||nx.due?`<p>${[nx.due?'⏰ '+nx.due:'',nx.live].filter(Boolean).join(' · ')}</p>`:''}<div class="v31b2">${nx.go?`<button class="btn" ${tgt37(nx.go)}>Нээх</button>`:`<button class="btn" data-act="tk_t" data-k="${nx.i}">Дууссан</button>`}<button class="btn l" data-act="tk_rem" data-k="${nx.i}">Сануулах</button></div></div>`:`<div class="sec v37next done v109"><i class="v109c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg></i><small>ДУУСЛАА</small><b>Бүх ажил дууссан</b><p>${c.per?'Маргааш шинэ жагсаалт гарна.':'Сайн байна.'}</p><u class="v109n">${rows.length} / ${rows.length} алхам</u></div>`)+
- `<div class="v38lt">Бүх алхам</div><div class="sec v30ck v38ck">${rows.slice().sort((a,b)=>a.done-b.done).map(x=>tkItem(x)).join('')}</div>`+
+ (nx?`<div class="v38lt">Бүх алхам</div><div class="sec v30ck v38ck">${rows.slice().sort((a,b)=>a.done-b.done).map(x=>tkItem(x)).join('')}</div>`:'')+
  (asg.length?`<div class="lbl">НАДАД ӨГСӨН ДААЛГАВАР (${asg.length})</div><div class="sec v30ck">${asg.map(a=>`<div class="v33i v37ti ${a.done?'on':''}"><button data-act="tk_asg" data-id="${a.id}" class="${a.done?'on':''}"><i>${a.done?'☑':'☐'}</i><span>${esc(a.t)}<small>👔 ${esc(a.by)} · ${a.d} ${a.at}${a.src?' · '+esc(a.src):''}</small></span></button></div>`).join('')}</div>`:'')+
  (DT.length?`<div class="lbl">🧠 ӨГӨГДЛӨӨС АВТОМАТААР · админ ${TV.SNAP}</div><div class="sec v30ck">${DT.map(t=>`<div class="v33i v37ti"><button data-go="${t.go}"><i>◌</i><span>${t.t}<small>${t.n}</small></span></button><button class="v33go" data-go="${t.go}">Нээх ›</button></div>`).join('')}</div>`:'')+
  `<div class="sec v38ft"><p class="note" style="margin:0">${isStaff()?'Хийсэн ажил өгөгдлөөс автоматаар тэмдэглэгдэнэ. Бүх ажилтан бие биеийн чеклистийг харна, дуусгасан хувь KPI-д орно.':'Хийсэн алхам автоматаар тэмдэглэгдэнэ. Алхам бүрт хариуцсан борлуулагч, ажилтан тусална.'}</p></div>`,{});};
@@ -4188,20 +4218,12 @@ function cityBody(){const stf=isStaff(),res=ST.role==='resident',kid=res&&AL()==
  const tOwn=Object.keys(U).filter(k=>k[0]==='t'&&U[k].owner).length,sOwn=Object.keys(U).filter(k=>k[0]==='s'&&U[k].owner).length,zN=Object.keys(TV.ZU).length,S=stf?dqStats():null;
  const ring=(n,t,c,lb)=>{const r=31,C=2*Math.PI*r,pc=t?n/t:0;return`<div><div class="rg"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="${r}" fill="none" stroke="${c}" stroke-opacity=".18" stroke-width="6"/><circle cx="37" cy="37" r="${r}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C*pc).toFixed(1)} ${C.toFixed(1)}"/></svg><div><b style="color:${c}">${n}</b></div></div><span>${lb}</span></div>`;},snap=String(TV.SNAP).slice(5).replace('-','/');
  return`<div class="v57hero v78n"><div class="in"><div class="loc">Эрдэнэ сум · Төв аймаг</div><h2>Цонжин Кибер Сити</h2><p>${snap}-ны байдлаар</p></div>${stf?`<button class="v37pay l" data-go="dq">📋 Бүрдэл</button>`:''}</div>`+
- `${stf?(()=>{const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`,okA=S.t.ok+S.s.ok,okT=S.t.sold+S.s.sold,pc=okT?Math.round(okA/okT*100):0,kn=TV.KIDS.length,kf=new Set(TV.KIDS.map(k=>k[2])).size;
- const SL={'Таунхаус':'Таунхаус','Сингл хаус':'Сингл','Захын талбай':'Зах','Ресорт өрөө':'Ресорт'},mx=Math.max(tOwn/80,sOwn/54,zN/158,TV.RES.length/128);let dsel='';
- const row=(n,v,t,u,ok,ot)=>{const q=v/t,on=!dsel&&q===mx,ic=ot==null?'':ok===0?'bad':ok/ot<.5?'mid':'',d=`<b>${n}</b> · ${v}/${t} ${u}${ot!=null?` · <em class='${ic}'>бүрэн ${ok}/${ot}</em>`:''}`;if(on)dsel=d;
- return`<button class="v5bc ${on?'on':''}" onclick="v5bar(this)" data-d="${d}" aria-label="${n} ${Math.round(q*100)}%"><span class="v5bk"><s style="height:${Math.max(4,Math.round(q*100))}%"><span class="v5bt">${Math.round(q*100)}%</span></s></span><small>${SL[n]||n}</small></button>`;};
- const first=(S.s.sold?S.s.ok/S.s.sold:1)<=(S.t.sold?S.t.ok/S.t.sold:1)?'Сингл хаусаас':'Таунхаусаас';
- return`<section class="v5rt" aria-label="Бодит тоо"><div class="v5rh"><span>Бодит тоо · ${String(TV.SNAP).slice(5).replace('-','/')}</span><span>Мэдээлэл бүрэн <b class="${pc<50?'w':''}">${pc}%</b></span></div>`+
- `<div class="v5bh"><b>${tOwn+sOwn+zN+TV.RES.length}</b><small>/ 420 эзэмшигчтэй</small></div><div class="v5bw">`+row('Таунхаус',tOwn,80,'эзэмшигчтэй',S.t.ok,S.t.sold)+row('Сингл хаус',sOwn,54,'эзэмшигчтэй',S.s.ok,S.s.sold)+row('Захын талбай',zN,158,'эзэмшигчтэй')+row('Ресорт өрөө',TV.RES.length,128,'гэрээтэй')+`</div><div class="v5bd">${dsel}</div>`+
- (S.miss?`<button class="v5ra" data-go="dq"><i>${sv('<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.1"/>')}</i><span><b>${S.miss} дутуу талбар</b><small>${first} эхлэх</small></span><em>Нөхөх</em></button>`:`<div class="v5ra ok"><i>${sv('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</i><span><b>Мэдээлэл бүрэн</b><small>Дутуу талбар алга</small></span></div>`)+
- `<div class="v5rf"><i>${sv('<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3.5 2.5 7.5 2.5 11 0v-5"/>')}</i>Цонжингийн айлын сурагч · ${kn} хүүхэд · ${kf} айл</div></section>`;})():kid?(()=>{const A=kAtt('s1',YR,MON),td=A[DAY-1]||{},st=td.st,stt=st==='p'?'Өнөөдөр ирсэн':st==='l'?'Өнөөдөр хоцорсон':st==='h'?'Амралтын өдөр':st?KSN[st]:'';
+ `${stf?'':kid?(()=>{const A=kAtt('s1',YR,MON),td=A[DAY-1]||{},st=td.st,stt=st==='p'?'Өнөөдөр ирсэн':st==='l'?'Өнөөдөр хоцорсон':st==='h'?'Амралтын өдөр':st?KSN[st]:'';
  const D=[['e','Миний сургууль','5-р анги',stt,'#a991f7','school','mp:school'],['k','Цэцэрлэг','Зузугийн найзууд','','#f59ac7','kg','mp:zuzu'],['s','Миний гэр','Сингл хаус №54','','#4fd69c','house','ail']],ci=(window.v57ci||0)%D.length;
  return`<section class="v57st v57sc" aria-label="Миний газрууд"><div class="sh"><span>Миний газрууд</span><span><b>${D.length}</b> газар</span></div><div class="v57car" data-i="${ci}" aria-roledescription="carousel">${D.map(([k,n,v,x,c,im,g],j)=>`<div class="v5cs ${j===ci?'cur':''}" role="group" aria-roledescription="slide" aria-label="${n}" style="--c:${c}"><span class="v5bg" style="background-image:url(${(typeof IMG376==='object'&&IMG376[im])||''})"></span><button class="v5hit" data-act="cj" data-k="${k}" aria-label="${n}: газрын зураг дээр харах"></button><span class="v5tx"><b>${n}</b><em><strong>${v}</strong>${x?' · '+x:''}</em></span><button class="v5go" data-go="${g}" aria-label="${n} нээх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>`).join('')}<div class="v5dots">${D.map((d,j)=>`<i class="${j===ci?'cur':''}" data-n="${j}" role="button" aria-label="${d[1]}"></i>`).join('')}</div></div></section>`;})():(Q=>{const D=[['s','Сингл хаус',54-Q.s.sold,'#4fd69c','house','single'],['t','Таунхаус',80-Q.t.sold,'#ff8a7a','town','town'],['r','Ресорт өрөө',128-TV.RES.length,'#f2c14e','resort','resort'],['z','Захын талбай',158-zN,'#a991f7','zakh','zakh']],T=D.reduce((a,d)=>a+d[2],0),ci=(window.v57ci||0)%D.length;return`<section class="v57st v57sc" aria-label="Одоо авах боломжтой"><div class="sh"><span>Одоо авах боломжтой</span><span><b>${T}</b> сул</span></div><div class="v57car" data-i="${ci}" aria-roledescription="carousel">${D.map(([k,n,v,c,im,mp],j)=>`<div class="v5cs ${j===ci?'cur':''}" role="group" aria-roledescription="slide" aria-label="${n}, ${v} сул" style="--c:${c}"><span class="v5bg" style="background-image:url(${(typeof IMG376==='object'&&IMG376[im])||''})"></span><button class="v5hit" data-act="cj" data-k="${k}" aria-label="${n}: газрын зураг дээр харах"></button><span class="v5tx"><b>${n}</b><em><strong>${v}</strong> сул</em></span><button class="v5go" data-go="mp:${mp}" aria-label="${n} дэлгэрэнгүй"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>`).join('')}<div class="v5dots">${D.map((d,j)=>`<i class="${j===ci?'cur':''}" data-n="${j}" role="button" aria-label="${d[1]}"></i>`).join('')}</div></div></section>`;})(dqStats())}`+
  `<div class="v37cz v57cz" id="czb">${[['t','Таунхаус','#ff6b78'],['z','Зах','#e5484d'],['s','Сингл','#3fd88a'],['r','Ресорт','#f5c542'],['e','Сургууль','#5aa9ff'],['k','Цэцэрлэг','#f59ac7']].map(([k,n,c])=>`<button class="jc" data-act="cj" data-k="${k}" style="--c:${c}"><i></i>${n}</button>`).join('')}</div>`+
  `<div id="tvslot"></div><p class="note v37czh" id="czh">Зураг дээр дарахад тэр хэсэг томорно.</p>`+
- (stf?`<div class="v37lg ct"><span><i class="ok"></i>мэдээлэл бүрэн</span><span><i class="no"></i>дутуу (тоо = дутуу талбар)</span><span><i class="em"></i>сул / мэдээлэлгүй</span></div>
+ (stf?`<div class="v37lg ct c3lg"><span><i class="ok"></i>Бүрэн</span><span><i class="no"></i>Дутуу</span><span><i class="em"></i>Сул</span></div>
  
  <div class="sec v5lk">`+srow('🏠','Айлын хүсэлт · '+rqOpen(ST.rq).length+' нээлттэй','data-go="rqin"')+srow('📋','Мэдээллийн бүрдэл · хариуцагч','data-go="dq"')+srow('🚗','Дулаан гаражийн план','data-go="garage"')+srow('🎯','5 зорилго · айл бүрээр','data-go="xsell"')+srow('🎓','Сургуулийн ангиуд','data-go="school"')+`</div>`
  :`<div class="v37lg ct"><span><i class="em"></i>сул</span><span><i class="hs"></i>эзэмшигчтэй хаус</span><span><i class="sd"></i>эзэмшигчтэй талбай</span><span><i class="rs"></i>гэрээтэй өрөө</span>${res?'<span><i class="mn"></i>таны хөрөнгө</span>':''}</div>`+
@@ -7226,7 +7248,7 @@ const _unit82=R.unit;R.unit=(id,...a)=>{_unit82(id,...a);if(!isStaff()||!id||!'t
  tb.querySelectorAll('tr').forEach(tr=>{const th=tr.querySelector('th'),td=tr.querySelector('td');const c=TV.CHECK.find(x=>x[1]===th?.textContent.trim());if(!c||!td)return;
   const ok=c[2](u),log=(TV.ED82[k]||[]).filter(x=>x.f===c[0]).at(-1);
   if(ok){if(log)td.insertAdjacentHTML('beforeend',`<small class="v82by">${ROLES[log.by].n} · ${log.at}</small>`);return;}
-  if(mf.includes(c[0]))td.innerHTML=`<button class="v82b" data-v82="${c[0]}" data-u82="${k}">${ic58('plus')}Оруулах</button>`;
+  if(mf.includes(c[0])){td.classList.add('v82c');tr.classList.add('v82r');}if(mf.includes(c[0]))td.innerHTML=`<button class="v82b" data-v82="${c[0]}" data-u82="${k}" aria-label="Оруулах" title="Оруулах">${ic58('plus')}</button>`;
   else td.insertAdjacentHTML('beforeend',`<small class="v82by">${who82(c[0]).map(r=>ROLES[r].n).join(', ')} оруулна</small>`);});
  if(!mf.length)tb.insertAdjacentHTML('afterend',`<p class="note v82n">Дутуу мэдээллийг хариуцсан ажилтан оруулна: борлуулагч, хуульч, менежер, даамал.</p>`);};
 function sh82(f,k){const c=TV.CHECK.find(x=>x[0]===f),D=FI82[f],u=TV.U[k];let inp='';
@@ -8010,7 +8032,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nf57]');if
   const cells=mon?[['Эхэнд',f63(up)+' сая'],['Сар бүр',f63(mon)+' сая'],['Хугацаа',n+' сар']]:(up!=null&&up!==tot)?[['Эхэнд',f63(up)+' сая'],['Банкны зээл',f63(tot-up)+' сая']]:[];
   const det=[];if(sv)det.push(`<span class="ok">✓ ${f63(sv)} сая хэмнэнэ</span>`);
   return`<div class="v3715 v3716 v63">
-  <div class="v3716s v63s">${ORD15.map(kk=>{const x=C15[kk],b=x.o[0];return`<button type="button" data-c37="c15i:${kk}" class="${kk===S.i?'on':''}"><span>${L(x.lg)}</span><b>${x.n}</b><small>${b[5]}${x.m2?' сая/м²':' сая'}</small>${x.sold?'<i class="so">Зарагдсан</i>':''}</button>`;}).join('')}</div>
+  <div class="v3716s v63s">${ORD15.map(kk=>{const x=C15[kk],b=x.o[0];return`<button type="button" data-c37="c15i:${kk}" class="${kk===S.i?'on':''}"><span>${L(x.lg)}</span><b>${x.n}</b>${x.sold?'<small class="so3">Зарагдсан</small>':`<small>${b[5]}${x.m2?' сая/м²':' сая'}</small>`}</button>`;}).join('')}</div>
   ${c.m2?`<div class="v63h">Талбайн хэмжээ</div><div class="v63z">${[20,40,60,80].map(z=>`<button type="button" data-c37="c15s:${z}" class="${z===k?'on':''}">${z} м²</button>`).join('')}</div>`:''}
   <div class="v63h">Яаж төлөх вэ?</div>
   <div class="v63l">${c.o.map(x=>opt63(c,x,k,x[0]===S.m,tots.length>1&&x[5]!=null&&Math.abs(x[5]*k-mn)<0.001&&mn<mx)).join('')}</div>
@@ -8109,7 +8131,7 @@ A37.m_del65=d=>{const k=curChat();if(!k)return;const i=+d.i,m=CH[k].m[i];if(!m)r
 A37.m_hide65=d=>{const k=curChat();if(!k)return;const m=CH[k].m[+d.i];if(!m)return;m.hid=true;if(ST.cpin[k]===m.id)ST.cpin[k]=null;closeSheet();toast('Таны чатаас устгагдлаа');reChat(k);};
 /* 3. «⋯» цэс */
 chatMenu=function(k){const c=CH[k],nk=ST.nick[k],B=(a,ic,col,t,s)=>`<button data-act="${a}">${ib57(ic,col)}<span class="t65">${t}${s?`<small>${s}</small>`:''}</span></button>`;
- sh37(`<h3>${esc(nk||c.n)}</h3><div class="v37mm mm57 mm65" data-v57="1">${B('c_nick65','pen','b','Хоч өгөх',nk?'«'+esc(nk)+'»':'')}${B('c_search','search','b','Чатаас хайх')}
+ sh37(`<h3 class="cm3h">${esc(nk||c.n)}</h3><div class="v37mm mm57 mm65 cm3" data-v57="1">${B('c_nick65','pen','b','Хоч өгөх',nk?'«'+esc(nk)+'»':'')}${B('c_search','search','b','Чатаас хайх')}
  ${B('c_mute',ST.mute[k]?'belloff':'bell','a','Мэдэгдэл',ST.mute[k]?'Унтраалттай':'Асаалттай')}${B('c_snd65','music','m','Мэдэгдлийн дуу',SND65[ST.snd[k]||'def'])}${B('c_media','image','t','Зураг, файл')}</div>`);};
 const SND65={def:'Үндсэн',bell:'Хонх',soft:'Зөөлөн',pop:'Товшилт'};
 A37.c_nick65=()=>{const k=curChat();if(!k)return;sh37(`<h3>Хоч өгөх</h3><p class="note" style="margin:0 0 8px">Зөвхөн танд харагдана. «${esc(CH[k].n)}»</p>
@@ -8270,6 +8292,973 @@ if(!ACTS.find(a=>a[0]==='ctredit'))ACTS.push(['ctredit','✏️','Гэрээ з�
 #bd.v108 .v108lk .v58i{width:15px;height:15px;opacity:.6}
 #bd.v108 .v108lk small{font-size:11px;color:rgba(255,255,255,.35)}
 #bd.v108 .v108e{margin:0!important;padding:12px 4px!important;color:rgba(255,255,255,.5)!important}`;document.head.appendChild(st);}
+/* ===== V60p-dq: «Мэдээллийн бүрдэл» — нягт толгой (бүрэн байдлын цагираг), табаар хуваасан хэсгүүд, дутуу мэдээлэл зурвасаар, цэвэр хүснэгт; «Бүрдэл» товч шинэ. Өгөгдөл, R.dq, data-go хэвээр ===== */
+{
+let tab6='';
+const GR=[['plan','План',/^$/],['todo','Миний ажил',/таны нөхөх/i],['miss','Дутуу',/Хамгийн их дутуу/i],['fin','Төлбөр · хүсэлт',/төлөлт|Санал хүсэлт|Борлуулагч/i],['biz','Зах · Ресорт',/Зах|Ресорт/i],['etc','Бусад',/АЙЛ/i]];
+let pf6='all';
+const RN6={lawyer:'хуульч',seller:'борлуулагч',pm:'менежер',daamal:'даамал'};
+const who6=f=>Object.keys(ROLEF).filter(r=>ROLEF[r].includes(f)).map(r=>RN6[r]).join(', ')||'админ';
+const cell6=(k,lab)=>{const u=TV.U[k],mf=myF();if(!u||u.empty)return`<i class="em" title="${lab} · сул">${''}</i>`;
+ const ms=TV.CHECK.filter(c=>!c[2](u)),mine=mf?ms.filter(c=>mf.includes(c[0])).length:0;
+ return`<i class="${ms.length?'no':'ok'}" data-u6="${k}" data-m="${mine}" title="${lab}"><b>${ms.length||''}</b><s>${mine||''}</s></i>`;};
+const plan6=()=>{const el=document.createElement('div');el.className='d6pl';
+ let tH='',tm=0,sm=0;
+ BLK.forEach((c,b)=>{let cells='';for(let k=1;k<=10;k++){const n=b*10+k,key='t'+thB(n).code;cells+=cell6(key,hName(key));const u=TV.U[key];if(u&&!u.empty&&TV.miss(u))tm++;}
+  tH+=`<div class="d6br"><span title="${c[0]}"><i style="background:${c[1]}"></i>${c[2]}01</span><div class="d6g">${cells}</div></div>`;});
+ let sH='';for(let n=1;n<=54;n++){const k='s'+n;sH+=cell6(k,hName(k));const u=TV.U[k];if(u&&!u.empty&&TV.miss(u))sm++;}
+ const mf=myF();
+ el.innerHTML=`<div class="d6pf" role="group">${[['all','Бүгд'],['t','Таунхаус'],['s','Сингл'],...(mf?[['me','Миний']]:[])].map(([k,n])=>`<button type="button" data-p6="${k}">${n}</button>`).join('')}</div>
+ <div class="d6lg"><span><i class="ok"></i>бүрэн</span><span><i class="no"></i>дутуу · тоо</span><span><i class="em"></i>сул</span></div>
+ <section class="d6blk" data-k="t"><header><b>Таунхаус</b><span data-a="${tm}">${tm} дутуу</span></header>${tH}</section>
+ <section class="d6blk" data-k="s"><header><b>Сингл хаус</b><span data-a="${sm}">${sm} дутуу</span></header><div class="d6g d6gs">${sH}</div></section>
+ <p class="d6hint">Байшин дээр дарж юу дутуу байгааг харна.</p>`;
+ const ap=()=>{el.dataset.f=pf6;el.querySelectorAll('[data-p6]').forEach(b=>b.classList.toggle('on',b.dataset.p6===pf6));
+  el.querySelectorAll('.d6blk').forEach(s=>{const h=s.querySelector('header span'),me=s.querySelectorAll('.d6g>i:not([data-m="0"]):not(.em)').length;h.textContent=pf6==='me'?me+' таны нөхөх':h.dataset.a+' дутуу';});el.querySelectorAll('.d6blk').forEach(s=>s.hidden=(pf6==='t'&&s.dataset.k!=='t')||(pf6==='s'&&s.dataset.k!=='s'));};
+ el.addEventListener('click',e=>{const p=e.target.closest('[data-p6]');if(p){pf6=p.dataset.p6;ap();return;}
+  const c=e.target.closest('[data-u6]');if(c)sheet6(c.dataset.u6);});
+ ap();
+ el.innerHTML=`<div id="tvslot" class="d6tv"></div><p class="d6hint">Хэсэг дээр дарж томруулаад, байшин дээр дарж дутуу мэдээллийг харна.</p>`;
+ setTimeout(()=>{if(el.isConnected&&typeof tvMount==='function')tvMount();},0);
+ return el;};
+const pg6=bd=>{bd.querySelectorAll('.v79list').forEach(l=>{const rs=[...l.querySelectorAll(':scope>.v79r')],N=6;if(rs.length<=N)return;
+ l.querySelector(':scope>.v79more')?.remove();
+ const sr=document.createElement('label');sr.className='p6s';sr.innerHTML=`${ic58('search')}<input type="search" inputmode="search" placeholder="Байшингийн дугаараар хайх" aria-label="Байшингийн дугаараар хайх"><button type="button" hidden aria-label="Цэвэрлэх">${ic58('x')}</button>`;if(l.dataset.g6)sr.dataset.g6=l.dataset.g6;sr.hidden=l.hidden;l.before(sr);
+ const ft=document.createElement('p');ft.className='p6f';l.appendChild(ft);
+ const inp=sr.querySelector('input'),cl=sr.querySelector('button');
+ const ap=()=>{const q=inp.value.trim().toLowerCase().replace(/^№/,'');cl.hidden=!q;let n=0;
+  rs.forEach((r,i)=>{const t=r.querySelector('b')?.textContent.toLowerCase()||'',num=(t.match(/№\s*(\S+)/)||[])[1]||'';const ok=q?(/^\d+$/.test(q)?num.startsWith(q):t.includes(q)):i<N;r.hidden=!ok;if(ok)n++;});
+  ft.textContent=q?(n?'':'«'+inp.value.trim()+'» дугаартай байшин олдсонгүй'):`Нийт ${rs.length} байшин · бусдыг нь дугаараар хайна уу`;ft.hidden=q&&n>0;};
+ inp.addEventListener('input',ap);cl.addEventListener('click',e=>{e.preventDefault();inp.value='';ap();inp.focus();});ap();});};
+const sheet6=k=>{const u=TV.U[k],mf=myF()||[],sh=$('#sheet');if(!u||!sh)return;const ms=TV.CHECK.filter(c=>!c[2](u));
+ sh.innerHTML=`<div class="d6sh"><div class="d6shh"><div><b>${esc(hName(k))}</b><small>${u.owner?'Эзэмшигч: '+esc(u.owner):'Эзэмшигч бүртгэлгүй'}</small></div><em class="${ms.length?'':'ok'}">${ms.length?ms.length+' дутуу':'Бүрэн'}</em></div>
+ ${ms.length?`<p>Дутуу мэдээлэл</p><ul>${ms.map(c=>`<li><span>${esc(c[1])}</span>${mf.includes(c[0])?'<i class="me">таны</i>':`<i>${who6(c[0])}</i>`}</li>`).join('')}</ul>`:'<p class="okp">Бүх мэдээлэл бүрэн байна.</p>'}
+ <button class="d6go" data-go="unit:${appId(k)}">${ms.length?'Нөхөх':'Байшинг харах'}</button></div>`;
+ sh.classList.add('on');$('#scrim')?.classList.add('on');};
+document.addEventListener('click',e=>{if(e.target.closest('#sheet .d6sh [data-go]'))setTimeout(()=>closeSheet(),0);});
+const fin6=bd=>{const secOf=re=>{const l=[...bd.querySelectorAll('.v79l')].find(x=>re.test(x.textContent));const s=l?.nextElementSibling;return s&&s.classList.contains('sec')&&s.querySelector('.utb')?[l,s]:[l,null];};
+ const rows=s=>[...s.querySelectorAll('tr')].map(tr=>[tr.querySelector('th'),tr.querySelector('td')]);
+ const tx=e=>(e?.textContent||'').replace(/✗/g,'').replace(/\s+/g,' ').trim();
+ /* төлөлт */
+ let [pl,ps]=secOf(/төлөлт/i);
+ if(ps){const R=rows(ps);let houses='',sum='',rest='';
+  R.forEach(([h,d])=>{const k=tx(h),v=tx(d),bad=!!d?.querySelector('.v35x');
+   if(/Төлсөн байшин/.test(k))houses=v.split(/,\s*/).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
+   else if(/Нийт дүн/.test(k))sum=v;
+   else rest+=`<div class="f6r${bad?' bad':''}"><span>${esc(k)}</span><b>${bad?ic58('x'):''}${esc(v)}</b></div>`;});
+  const m=sum.match(/^([\d.,]+)\s*(.*)$/);
+  ps.classList.add('f6pay');ps.innerHTML=`<div class="f6top"><small>Энэ сард орсон</small><div class="f6sum"><b>${esc(m?m[1]:sum||'0')}</b><span>${esc(m?m[2]:'')}</span></div></div>
+   ${houses?`<div class="f6hs"><small>${houses.split('<span>').length-1} байшин төлсөн</small><div>${houses}</div></div>`:''}${rest}`;}
+ /* санал хүсэлт */
+ let [fl,fs]=secOf(/Санал хүсэлт/i);
+ if(fs){fs.classList.remove('d6fb');fs.classList.add('f6fb');
+  fs.innerHTML=rows(fs).map(([h,d])=>{const ht=tx(h),u=ht.split('·')[0].trim(),dt=(h?.querySelector('.nw')?.textContent||ht.split('·')[1]||'').trim();
+   const t=tx(d),i=t.indexOf(':'),cat=i>0?t.slice(0,i).trim():'Хүсэлт',body=i>0?t.slice(i+1).trim():t;
+   return`<div class="f6q"><div class="f6u">${esc(u)}</div><div class="f6qb"><p>${esc(body)}</p><div class="f6qm"><em>${esc(cat)}</em><time>${esc(dt.slice(5).replace('-','/'))}</time></div></div></div>`;}).join('');}
+ /* борлуулагч */
+ let [sl,ss]=secOf(/Борлуулагч/i);
+ if(ss){const R=rows(ss).map(([h,d])=>[tx(h),+(tx(d).match(/\d+/)||[0])[0]]),mx=Math.max(1,...R.map(r=>r[1]));
+  ss.classList.add('f6sl');ss.innerHTML=R.sort((a,b)=>b[1]-a[1]).map(([n,v])=>{const ini=n.split(/\s+/).map(w=>w[0]).slice(0,2).join('');
+   return`<div class="f6p"><i>${esc(ini)}</i><div><div class="f6ph"><span>${esc(n)}</span><b>${v}<small> байшин</small></b></div><s><s style="width:${Math.round(v/mx*100)}%"></s></s></div></div>`;}).join('');}
+};
+const op6={};const biz6=bd=>{const tx=e=>(e?.textContent||'').replace(/✗/g,'').replace(/\s+/g,' ').trim(),num=s=>parseFloat(String(s).replace(/[^\d.]/g,''))||0,fm=n=>(Math.round(n*10)/10).toLocaleString('en-US');
+ [[/Цонжин Зах/,'Цонжин Зах','store','Захын талбай','талбайгаас',158,'зарагдсан','Захын талбайн борлуулалт, төлбөр'],[/Цонжин Ресорт/,'Цонжин Ресорт','home','Ресортын өрөө','өрөөнөөс',128,'гэрээ хийсэн','Ресортын өрөөний гэрээ, төлбөр']].forEach(([re,nm,ic,what,u,TOT,soldW,sub])=>{
+  const l=[...bd.querySelectorAll('.v79l')].find(x=>re.test(x.textContent)),s=l?.nextElementSibling;if(!s||!s.classList.contains('sec')||!s.querySelector('.utb'))return;
+  const R=[...s.querySelectorAll('tr')].map(tr=>[tx(tr.querySelector('th')),tx(tr.querySelector('td'))]);
+  let sold=null,tot=TOT,A=0,B=0,rem=null,extra='';
+  R.forEach(([k,v])=>{
+   if(/Эзэмшигчтэй|Гэрээтэй өрөө/.test(k)){const [a,b]=v.split('/');sold=num(a);if(b)tot=num(b);}
+   else if(/Гэрээний дүн/.test(k)){const [a,b]=v.split('/');A=num(a);B=num(b);}
+   else if(/Үлдэгдэл/.test(k))rem=num(v);
+   else if(/дутуу/.test(k))extra+=`<div class="y6w">${ic58('x')}<span><b>${esc((v.match(/\d+/)||[v])[0])} гэрээний</b> мэдээлэл дутуу байна</span></div>`;
+   else if(/Бүс/.test(k))extra+=`<div class="y6s"><h4>Бүсүүд</h4>${v.split('·').map(z=>{const t=z.trim(),m=t.match(/^(\S+)\s+(.*)$/);return`<div class="y6z"><b>${esc(m?m[1]:t)}</b><span>${esc(m?m[2]:'')}</span></div>`;}).join('')}</div>`;
+   else extra+=`<div class="y6kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`;});
+  if(rem==null&&A)rem=A-B;
+  const free=sold!=null?Math.max(0,tot-sold):0,sp=sold!=null&&tot?Math.round(sold/tot*100):0,pp=A?Math.round(B/A*100):0;
+  const dn=(pc,c2,big,lab,sub)=>`<div class="y6d"><div class="y6dr" style="--p:${pc};--c:${c2}"><b>${big}</b></div><div><span>${lab}</span><small>${sub}</small></div></div>`;
+  const occ=(sold==null&&!A)?'':`<div class="y6s y6ds">${sold!=null?dn(sp,'#3fbf8a',sp+'%',soldW[0].toUpperCase()+soldW.slice(1),`${sold} / ${tot} ${u.replace(/(гаас|нөөс|аас|өөс)$/,'')}`):''}${A?dn(pp,'#e0a84a',pp+'%','Төлсөн',`${fm(B)} сая ₮`):''}</div>`;
+  const pay=!A?'':`<div class="y6s"><div class="y6row"><span>Гэрээний нийт дүн</span><b>${fm(A)} сая ₮</b></div>
+   <div class="y6row"><span><i class="g"></i>Төлсөн</span><b>${fm(B)} сая ₮</b></div>
+   <div class="y6row"><span><i class="o"></i>Төлөх үлдэгдэл</span><b class="y6o">${fm(rem)} сая ₮</b></div>${sold!=null?`<div class="y6row"><span><i class="e"></i>Сул ${u.replace(/(гаас|нөөс|аас|өөс)$/,'')}</span><b>${free}</b></div>`:''}</div>`;
+  l.remove();s.classList.add('z6');
+  const sm=sold!=null?`${sold}/${tot} ${soldW}`:'';
+  s.innerHTML=`<button type="button" class="z6h" aria-expanded="${!!op6[nm]}"><i>${ic58(ic)}</i><div><b>${nm}</b><small>${esc(sm)}${A?` · ${pp}% төлсөн`:''}</small></div><u>${ic58('chd')}</u></button><div class="z6b">${occ}${pay}${extra}</div>`;
+  s.classList.toggle('op',!!op6[nm]);
+  s.querySelector('.z6h').addEventListener('click',()=>{op6[nm]=!op6[nm];s.classList.toggle('op',op6[nm]);s.querySelector('.z6h').setAttribute('aria-expanded',op6[nm]);});});
+};
+const etc6=bd=>{
+ const ls=bd.querySelector('.sec [data-go="garage"],.sec [data-go="school"]')?.closest('.sec');
+ if(ls){ls.classList.add('e6ln');ls.querySelectorAll('button.row').forEach(b=>{const t=(b.querySelector('.tx b')?.textContent||'').split('·').map(x=>x.trim()),av=b.querySelector('.av');
+  b.querySelector('.tx').innerHTML=`<b>${esc(t[0])}</b>${t[1]?`<small>${esc(t.slice(1).join(' · '))}</small>`:''}`;const ar=b.querySelector('.ar');if(ar)ar.innerHTML=ic58('chr');});}
+ const l=[...bd.querySelectorAll('.v79l')].find(x=>/АЙЛ/.test(x.textContent)),s=l?.nextElementSibling;
+ if(s&&s.classList.contains('sec')&&s.querySelector('[data-go="rqin"]')){
+  const p=s.querySelector('p')?.textContent||'',i=p.indexOf(':'),items=i>0?p.slice(i+1).replace(/\.\s*$/,'').split(/,\s*/).map(x=>x.trim()).filter(Boolean):[];
+  const kv=[...s.querySelectorAll('.v37kv tr')].map(tr=>[...tr.children].map(td=>td.textContent.trim()));
+  const tile=([k,v])=>{const m=v.match(/^(\d+)\s*\/\s*(\d+)\s*(.*)$/);return`<div class="e6t"><small>${esc(k)}</small><b>${m?`${m[1]}<span>/${m[2]}</span>`:esc(v)}</b>${m?`<s><s style="width:${Math.round(m[1]/m[2]*100)}%"></s></s><em>${esc(m[3])}</em>`:'<em>нээлттэй</em>'}</div>`;};
+  const btn=s.querySelector('[data-go="rqin"]');btn.className='e6btn';btn.innerHTML=`${ic58('home')}<span>Айлын хүсэлт нээх</span>`;
+  l.remove();s.classList.add('e6ail');
+  s.innerHTML=`<div class="e6h"><i>${ic58('users')}</i><div><b>Айлын оруулах мэдээлэл</b><small>Ажилчдаас гадна айл өөрөө ${items.length||6} зүйл оруулна</small></div></div>
+  ${items.length?`<div class="e6it">${items.map((x,j)=>`<span><i>${j+1}</i>${esc(x.charAt(0).toUpperCase()+x.slice(1))}</span>`).join('')}</div>`:''}
+  ${kv.length?`<div class="e6ts">${kv.map(tile).join('')}</div>`:''}`;s.appendChild(btn);}
+};
+const fxDQ=()=>{const bd=$('#bd');if(!bd||!bd.classList.contains('v79')||bd.querySelector('.d6h'))return;bd.classList.add('v6dq');
+ const kp=bd.querySelector('.v79k'),kpSec=kp?.closest('.sec');let ok=0,tot=0,miss='0',req='0';
+ kp?.querySelectorAll(':scope>div').forEach(c=>{const v=(c.querySelector('b')?.textContent||'').trim(),m=v.match(/^(\d+)\/(\d+)$/),l=c.querySelector('span')?.textContent||'';
+  if(m){ok+=+m[1];tot+=+m[2];}else{c.hidden=true;if(/дутуу/.test(l))miss=v;else if(/хүсэлт/.test(l))req=v;}});
+ const pct=tot?Math.round(ok/tot*100):0,h=bd.querySelector('.v79h'),sub=(h?.querySelector('p')?.textContent||'').split('·')[0].trim();
+ const hero=document.createElement('div');hero.className='d6h';
+ hero.classList.add('d6h2');{const R=64,C=2*Math.PI*R,G=14,bad=tot-ok,fa=tot?ok/tot:0;let la=fa?Math.max(C*fa-G,8):0,lb=bad?Math.max(C*(1-fa)-G,8):0;if(!ok)lb=C;
+ const seg=(len,off,cl)=>len?`<circle r="${R}" cx="80" cy="80" class="${cl}" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}"/>`:'';
+ hero.innerHTML=`<div class="d6t2"><small>Хаус хотхон</small><b>Мэдээллийн бүрдэл</b></div>
+ <div class="d6dn"><svg viewBox="0 0 160 160" aria-hidden="true"><g transform="rotate(-90 80 80)">${seg(la,G/2,'w')}${seg(lb,ok?(C*fa+G/2):0,'y')}</g></svg><div><b>${pct}%</b><small>мэдээлэл бүрэн</small></div></div>
+ <div class="d6cr"><div><i class="y"></i><b>${bad}</b><span>Дутуу байшин</span></div><div><i class="w"></i><b>${ok}</b><span>Бүрэн байшин</span></div></div>
+ <p class="d6ft"><b>${esc(miss)}</b> дутуу талбар · <b>${esc(req)}</b> нээлттэй хүсэлт</p>`;}
+ if(h)h.replaceWith(hero);else bd.prepend(hero);
+ if(kpSec)kpSec.classList.add('d6kp');
+ /* бүлэглэх */
+ let g='',found=new Set();const start=kpSec||hero;let n=start.nextElementSibling;const meta={};
+ while(n){if(n.classList.contains('v79l')){const t=n.textContent;const m=GR.find(x=>x[2].test(t));g=m?m[0]:(g||'etc');if(g==='todo'){const c=t.match(/\((\d+)/);if(c)meta.todo=c[1];}}
+  if(n.querySelector?.('[data-go="garage"],[data-go="school"]'))g='etc';
+  if(g){n.dataset.g6=g;found.add(g);}n=n.nextElementSibling;}
+ meta.fin=req!=='0'?req:'';let pl=null;if(kpSec)kpSec.hidden=true;
+ const tabs=GR.filter(x=>found.has(x[0]));if(!tabs.length)return;if(!found.has(tab6))tab6=tabs[0][0];
+ const bar=document.createElement('div');bar.className='d6tabs';bar.setAttribute('role','tablist');
+ bar.innerHTML=tabs.map(([k,nm])=>`<button type="button" role="tab" data-t6="${k}">${nm}${meta[k]?`<i>${meta[k]}</i>`:''}</button>`).join('');
+ (kpSec||hero).after(bar);if(pl)bar.after(pl);
+ const apply=()=>{bar.querySelectorAll('button').forEach(b=>{const on=b.dataset.t6===tab6;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+  bd.querySelectorAll('[data-g6]').forEach(e=>{e.hidden=e.dataset.g6!==tab6;});};
+ bar.addEventListener('click',e=>{const b=e.target.closest('[data-t6]');if(!b)return;tab6=b.dataset.t6;apply();b.scrollIntoView({block:'nearest',inline:'center'});});
+ apply();
+ /* дутуу мэдээлэл → зурвас */
+ const ms=[...bd.querySelectorAll('[data-g6="miss"].sec')].find(s=>s.querySelector('.utb'));
+ if(ms){const rows=[...ms.querySelectorAll('tr')].map(tr=>{const th=tr.querySelector('th'),me=!!th?.querySelector('.v35me');const nm=(th?.childNodes[0]?.textContent||th?.textContent||'').trim();
+   const v=+((tr.querySelector('td')?.textContent||'').match(/(\d+)\s*$/)||[0,0])[1];return[nm,me,v];});const mx=Math.max(1,...rows.map(r=>r[2]));
+  ms.classList.add('d6bars');ms.innerHTML=rows.map(([nm,me,v])=>`<div class="d6b${v?'':' z'}"><div><span>${esc(nm)}${me?'<em>таны</em>':''}</span><b>${v}</b></div><i><i style="width:${Math.max(v?3:0,Math.round(v/mx*100))}%"></i></i></div>`).join('');}
+ /* санал хүсэлт → мөр мөрөөр */
+ bd.querySelectorAll('.v79l').forEach(l=>{if(/Санал хүсэлт/.test(l.textContent)){const s=l.nextElementSibling;if(s&&s.classList.contains('sec'))s.classList.add('d6fb');}});try{fin6(bd);}catch(e){console.warn(e);}try{biz6(bd);}catch(e){console.warn(e);}
+ {const zs=[...bd.querySelectorAll('.z6')];if(zs.length){const w=document.createElement('div');w.className='d6biz';zs.forEach(z=>{delete z.dataset.g6;z.hidden=false;w.appendChild(z);});hero.after(w);
+  bd.querySelectorAll('[data-g6="biz"]').forEach(e=>e.remove());const tb=bar.querySelector('[data-t6="biz"]');if(tb){const wasOn=tb.classList.contains('on');tb.remove();if(wasOn)bar.querySelector('[data-t6]')?.click();}}}try{etc6(bd);}catch(e){console.warn(e);}try{pg6(bd);}catch(e){console.warn(e);}
+};
+{const _sh6=show;show=function(){const r=_sh6.apply(this,arguments);$('#bd')?.classList.remove('v6dq');return r;};}
+const _dqV6=R.dq;R.dq=(...a)=>{_dqV6(...a);fxDQ();};
+/* «Бүрдэл» товч */
+const fxBtn=()=>{document.querySelectorAll('#bd button[data-go="dq"]:not(.v6dqb)').forEach(b=>{if(!/Бүрдэл\s*$/.test(b.textContent.trim()))return;
+  let m='';try{m=dqStats().miss;}catch(e){}b.classList.add('v6dqb');b.innerHTML=`${ic58('file')}<span>Бүрдэл</span>`;b.setAttribute('aria-label','Мэдээллийн бүрдэл');});};
+const _cityV6=R.city;R.city=(...a)=>{_cityV6(...a);fxBtn();};
+const st=document.createElement('style');st.textContent=`
+#bd button.v6dqb{display:inline-flex;align-items:center;gap:7px;width:auto;height:34px;margin:0;padding:0 14px 0 12px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.12)!important;background:transparent!important;color:#e9f2ed!important;font:inherit;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s}
+#bd button.v6dqb:hover{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.2)!important}
+#bd button.v6dqb:active{background:rgba(255,255,255,.08)!important}
+#bd button.v6dqb .v58i{width:15px;height:15px;color:#5fd3a0}
+#bd button.v6dqb span{font-weight:500!important}
+#bd button.v6dqb b{display:inline-grid;place-items:center;height:22px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.07);color:#f2b8a0;font-size:11.5px;font-weight:500!important;font-variant-numeric:tabular-nums}
+#bd button.v6dqb.ok b{color:#5fd3a0}
+.v6dq .d6h{display:flex;gap:14px;align-items:center;margin:14px 16px 10px;padding:16px;border-radius:20px;border:1px solid rgba(230,180,80,.18);background:radial-gradient(120% 90% at 0% 0%,rgba(230,180,80,.1),transparent 55%),#111915}
+.v6dq .d6ring{position:relative;flex:none;width:76px;height:76px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:conic-gradient(#e6b450 calc(var(--p)*1%),rgba(255,255,255,.08) 0)}
+.v6dq .d6ring::before{content:'';position:absolute;inset:7px;border-radius:50%;background:#111915}
+.v6dq .d6ring b,.v6dq .d6ring small{position:relative}
+.v6dq .d6ring b{font-size:19px;font-weight:600!important;color:#fff;line-height:1}
+.v6dq .d6ring small{font-size:10px;color:rgba(255,255,255,.5);margin-top:2px}
+.v6dq .d6ht{flex:1;min-width:0}
+.v6dq .d6ht>small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.v6dq .d6ht>b{display:block;margin-top:2px;font-size:17px;font-weight:600!important;color:#fff}
+.v6dq .d6ht>p{margin:2px 0 0;font-size:11.5px;color:rgba(255,255,255,.45)}
+.v6dq .d6st{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.v6dq .d6st span{display:inline-flex;align-items:baseline;gap:4px;padding:4px 9px;border-radius:999px;font-size:11px;color:rgba(255,255,255,.6);background:rgba(255,255,255,.05)}
+.v6dq .d6st span b{font-size:12.5px;font-weight:600!important;color:#5fd3a0}
+.v6dq .d6st span.r b{color:#ff8a80}.v6dq .d6st span.a b{color:#f0cf77}
+.v6dq .d6kp{margin:0 16px!important}
+.v6dq .d6kp .v79k>div{padding:11px 12px!important}
+.v6dq .d6kp .v79k>div b{font-size:19px!important}
+.v6dq .d6tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;margin:12px 0 4px;padding:8px 16px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(180deg,#0d1311 75%,rgba(13,19,17,0))}
+.v6dq .d6tabs::-webkit-scrollbar{display:none}
+.v6dq .d6tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.6);font:inherit;font-size:12.5px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.v6dq .d6tabs button.on{background:rgba(63,191,138,.16);border-color:rgba(63,191,138,.5);color:#d9fbe9;font-weight:500!important}
+.v6dq .d6tabs button{border:0!important;background:rgba(255,255,255,.06)!important;color:rgba(255,255,255,.75)!important}
+.v6dq .d6tabs button:hover{background:rgba(255,255,255,.1)!important}
+.v6dq .d6tabs button.on{background:linear-gradient(135deg,#34c48a,#22946a)!important;color:#04261a!important;font-weight:600!important;box-shadow:0 6px 16px -8px rgba(52,196,138,.7)}
+.v6dq .d6tabs button.on i{background:rgba(4,38,26,.22)!important;color:#04261a!important}
+.v6dq .d6tabs button i{font-style:normal;min-width:18px;padding:1px 6px;border-radius:999px;background:rgba(255,105,95,.18);color:#ff9d94;font-size:10.5px;text-align:center}
+.v6dq [data-g6][hidden],.v6dq .v79l[hidden],.v6dq .d6blk[hidden],.v6dq .d6kp[hidden],.v6dq .v79k>div[hidden]{display:none!important}
+.v6dq .v79l{margin:14px 18px 8px!important}
+.v6dq .utb tr{box-shadow:none!important}
+.v6dq .utb td .v35x{display:inline-grid;place-items:center;width:16px;height:16px;margin-right:4px;border-radius:50%;background:rgba(255,105,95,.14);color:#ff8a80;font-size:9.5px}
+.v6dq .d6bars{padding:6px 14px!important}
+.v6dq .d6b{padding:9px 0}.v6dq .d6b+.d6b{border-top:1px solid rgba(255,255,255,.05)}
+.v6dq .d6b>div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.v6dq .d6b span{font-size:12.5px;color:#e3ece6;min-width:0}
+.v6dq .d6b em{font-style:normal;margin-left:6px;padding:1px 7px;border-radius:999px;background:rgba(63,191,138,.16);color:#5fd3a0;font-size:10px}
+.v6dq .d6b b{font-size:13px;font-weight:600!important;color:#ff8a80;font-variant-numeric:tabular-nums}
+.v6dq .d6b>i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.06);overflow:hidden}
+.v6dq .d6b>i>i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#ff8a80,#e0605a)}
+.v6dq .d6b.z b{color:#5fd3a0}
+.v6dq .d6fb .utb,.v6dq .d6fb .utb tbody{display:block}
+.v6dq .d6fb .utb tr{display:flex;flex-direction:column;gap:3px;padding:10px 12px}
+.v6dq .d6fb .utb tr+tr{border-top:1px solid rgba(255,255,255,.05)}
+.v6dq .d6fb .utb th,.v6dq .d6fb .utb td{padding:0!important;border:0!important;text-align:left!important}
+.v6dq .d6fb .utb th{font-size:11px!important;color:rgba(255,255,255,.45)!important}
+.v6dq .v79rt>span{display:none!important}
+.v6dq .v79r{align-items:center!important;padding-top:12px!important;padding-bottom:12px!important}
+.v6dq .v79r>u{width:auto!important;min-width:0!important;height:auto!important;padding:4px 10px!important;border-radius:999px!important;background:rgba(255,105,95,.14)!important;color:#ff9d94!important;font-size:12px!important;font-weight:500!important;text-decoration:none!important;white-space:nowrap!important;display:inline-block!important;flex:none!important;line-height:1.3!important}
+.v6dq .v79r>u::after{content:' дутуу';font-weight:400}
+.v6dq .f6pay{padding:16px!important}
+.v6dq .f6top small,.v6dq .f6hs small{display:block;font-size:11px;color:rgba(255,255,255,.5)}
+.v6dq .f6sum{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.v6dq .f6sum b{font-size:28px;font-weight:600!important;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.v6dq .f6sum span{font-size:13px;color:rgba(255,255,255,.6)}
+.v6dq .f6hs{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)}
+.v6dq .f6hs>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.v6dq .f6hs>div span{padding:5px 10px;border-radius:999px;background:rgba(63,191,138,.12);color:#9fe8c4;font-size:12px}
+.v6dq .f6r{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);font-size:12.5px;color:rgba(255,255,255,.7)}
+.v6dq .f6r b{display:inline-flex;align-items:center;gap:5px;font-weight:500!important;color:#e9f2ed}
+.v6dq .f6r.bad{background:rgba(240,180,70,.08)}.v6dq .f6r.bad b{color:#f0c46a}
+.v6dq .f6r .v58i{width:14px;height:14px}
+.v6dq .f6fb{padding:6px!important}
+.v6dq .f6q{display:flex;gap:12px;padding:12px 10px}
+.v6dq .f6q+.f6q{border-top:1px solid rgba(255,255,255,.05)}
+.v6dq .f6u{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.05);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.v6dq .f6u small{font-size:9px;color:rgba(255,255,255,.4)}
+.v6dq .f6u b{font-size:14px;font-weight:600!important;color:#fff}
+.v6dq .f6qb{flex:1;min-width:0}
+.v6dq .f6qh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.v6dq .f6qh em{font-style:normal;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(120,160,255,.12);color:#a9c2ff}
+.v6dq .f6qh time{font-size:11px;color:rgba(255,255,255,.4);font-variant-numeric:tabular-nums}
+.v6dq .f6qb p{margin:6px 0 6px;font-size:13px;line-height:1.45;color:#e9f2ed;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v6dq .f6st{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#f0c46a}
+.v6dq .f6st::before{content:'';width:6px;height:6px;border-radius:50%;background:#f0c46a}
+.v6dq .f6sl{padding:6px 14px!important}
+.v6dq .f6p{display:flex;align-items:center;gap:12px;padding:10px 0}
+.v6dq .f6p+.f6p{border-top:1px solid rgba(255,255,255,.05)}
+.v6dq .f6p>i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(63,191,138,.14);color:#7fe0b0;font-style:normal;font-size:12px;font-weight:600!important}
+.v6dq .f6p>div{flex:1;min-width:0}
+.v6dq .f6ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.v6dq .f6ph span{font-size:13px;color:#e9f2ed;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v6dq .f6ph b{font-size:13px;font-weight:600!important;color:#fff;white-space:nowrap}
+.v6dq .f6ph b small{font-size:11px;font-weight:400;color:rgba(255,255,255,.45)}
+.v6dq .f6p>div>s{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.06);overflow:hidden}
+.v6dq .f6p>div>s>s{display:block;height:100%;border-radius:2px;background:#3fbf8a}
+.v6dq .z6{padding:16px!important;margin-bottom:12px!important}
+.v6dq .z6 .v79l[hidden]{display:none}
+.v6dq .z6h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.v6dq .z6h>i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(230,180,80,.12);color:#f0cf77}
+.v6dq .z6h>i .v58i{width:18px;height:18px}
+.v6dq .z6h b{display:block;font-size:15px;font-weight:600!important;color:#fff}
+.v6dq .z6h small{font-size:11px;color:rgba(255,255,255,.45)}
+.v6dq .z6 small{display:block;font-size:11px;color:rgba(255,255,255,.5)}
+.v6dq .z6 s{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;text-decoration:none}
+.v6dq .z6 s>s{height:100%;border-radius:3px;background:#3fbf8a}
+.v6dq .z6occ{padding-bottom:14px}
+.v6dq .z6big{display:flex;align-items:baseline;gap:6px;margin:2px 0 8px}
+.v6dq .z6big b{font-size:26px;font-weight:600!important;color:#fff;font-variant-numeric:tabular-nums}
+.v6dq .z6big span{font-size:13px;color:rgba(255,255,255,.5)}
+.v6dq .z6occ em{display:block;margin-top:6px;font-style:normal;font-size:11px;color:#5fd3a0}
+.v6dq .z6pay{padding:14px;border-radius:12px;background:rgba(255,255,255,.035);margin-bottom:10px}
+.v6dq .z6ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.v6dq .z6ph b{font-size:15px;font-weight:600!important;color:#fff;font-variant-numeric:tabular-nums}
+.v6dq .z6pay s>s{background:linear-gradient(90deg,#2fa877,#5fd3a0)}
+.v6dq .z6pf{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:rgba(255,255,255,.55)}
+.v6dq .z6pf i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3fbf8a;margin-right:6px}
+.v6dq .z6pf b{font-weight:500!important;color:#e9f2ed}
+.v6dq .z6rem{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.08);font-size:12.5px;color:rgba(255,255,255,.55)}
+.v6dq .z6rem b{font-weight:600!important;color:#f0c46a}
+.v6dq .z6w{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:rgba(240,180,70,.08);font-size:12.5px;color:rgba(255,255,255,.7);margin-bottom:10px}
+.v6dq .z6w .v58i{width:14px;height:14px;color:#f0c46a}
+.v6dq .z6w b{margin-left:auto;font-weight:500!important;color:#f0c46a}
+.v6dq .z6z div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.v6dq .z6z span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.05);font-size:12px;color:#e3ece6}
+.v6dq .z6kv{display:flex;justify-content:space-between;padding:8px 0;font-size:12.5px;color:rgba(255,255,255,.6)}
+.v6dq .z6kv b{font-weight:500!important;color:#e9f2ed}
+.v6dq .e6ln{padding:6px!important;margin-bottom:12px!important}
+.v6dq .e6ln button.row{display:flex!important;align-items:center!important;gap:12px!important;padding:12px 10px!important;border-radius:12px}
+.v6dq .e6ln button.row+button.row{border-top:1px solid rgba(255,255,255,.05)}
+.v6dq .e6ln .av{flex:none;width:40px!important;height:40px!important;border-radius:12px!important}
+.v6dq .e6ln .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.v6dq .e6ln .tx b{font-size:13.5px;font-weight:500!important;color:#fff}
+.v6dq .e6ln .tx small{font-size:11.5px;color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v6dq .e6ln .ar{flex:none;color:rgba(255,255,255,.35)}.v6dq .e6ln .ar .v58i{width:16px;height:16px}
+.v6dq .e6ail{padding:16px!important}
+.v6dq .e6h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.v6dq .e6h>i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(63,191,138,.14);color:#5fd3a0}
+.v6dq .e6h>i .v58i{width:18px;height:18px}
+.v6dq .e6h b{display:block;font-size:15px;font-weight:600!important;color:#fff}
+.v6dq .e6h small{display:block;font-size:11.5px;color:rgba(255,255,255,.5);margin-top:1px}
+.v6dq .e6it{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.v6dq .e6it span{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:12px;color:#e3ece6;line-height:1.3}
+.v6dq .e6it i{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:rgba(63,191,138,.16);color:#5fd3a0;font-style:normal;font-size:10px;font-weight:600!important}
+.v6dq .e6ts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.v6dq .e6t{padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.v6dq .e6t small{display:block;font-size:11px;color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v6dq .e6t b{display:block;margin:4px 0 6px;font-size:22px;font-weight:600!important;color:#fff;font-variant-numeric:tabular-nums}
+.v6dq .e6t b span{font-size:13px;font-weight:400;color:rgba(255,255,255,.45)}
+.v6dq .e6t s{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden;text-decoration:none}
+.v6dq .e6t s>s{height:100%;background:#3fbf8a}
+.v6dq .e6t em{display:block;margin-top:5px;font-style:normal;font-size:11px;color:rgba(255,255,255,.45)}
+.v6dq .e6btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;padding:12px;border-radius:14px;border:0;background:linear-gradient(135deg,#34c48a,#22946a);color:#04261a;font:inherit;font-size:14px;font-weight:600!important;cursor:pointer;box-shadow:0 6px 18px -8px rgba(52,196,138,.6);transition:filter .2s,transform .15s}
+.v6dq .e6btn:hover{filter:brightness(1.07)}.v6dq .e6btn:active{transform:scale(.98)}
+.v6dq .e6btn span{font-weight:600!important}
+.v6dq .e6btn .v58i{width:16px;height:16px}
+.v6dq .y6s{padding:14px 0;border-top:1px solid rgba(255,255,255,.06)}
+.v6dq .y6s h4{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:500!important}
+.v6dq .y6lead{margin:0 0 10px;font-size:13.5px;color:rgba(255,255,255,.75);line-height:1.45}
+.v6dq .y6lead b{font-weight:600!important;color:#fff}.v6dq .y6lead b.y6g{color:#5fd3a0;background:none!important;padding:0!important}
+.v6dq .y6ds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v6dq .y6d{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.035)}
+.v6dq .y6dr{flex:none;position:relative;width:58px;height:58px;display:grid;place-items:center}
+.v6dq .y6dr::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.08) 0);-webkit-mask:radial-gradient(circle,transparent 21px,#000 22px);mask:radial-gradient(circle,transparent 21px,#000 22px)}
+.v6dq .y6dr b{position:relative;font-size:14px;font-weight:600!important;color:#fff}
+.v6dq .y6d>.y6dr+div span{display:block;font-size:12.5px;color:rgba(255,255,255,.85);font-weight:500!important}
+.v6dq .y6d small{display:block;margin-top:2px;font-size:11px;color:rgba(255,255,255,.5);white-space:nowrap}
+.v6dq .y6d{gap:9px!important;padding:11px 10px!important;min-width:0}.v6dq .y6d>div:last-child{min-width:0}
+.v6dq .y6dr{width:50px!important;height:50px!important}
+.v6dq .y6dr::before{-webkit-mask:radial-gradient(circle,transparent 18px,#000 19px)!important;mask:radial-gradient(circle,transparent 18px,#000 19px)!important}
+.v6dq .y6dr b{font-size:12.5px!important}
+.v6dq .y6d small{white-space:normal!important;line-height:1.3}
+.v6dq .y6bar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin-bottom:10px}
+.v6dq .y6bar i{display:block;height:100%}
+.v6dq i.g{background:#3fbf8a}.v6dq i.e{background:rgba(255,255,255,.12)}.v6dq i.o{background:#e0a84a}
+.v6dq .y6lg{display:flex;gap:16px;font-size:12px;color:rgba(255,255,255,.6)}
+.v6dq .y6lg i,.v6dq .y6row i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.v6dq .y6lg b{font-weight:600!important;color:#fff;margin-left:3px}
+.v6dq .y6row{display:grid;grid-template-columns:1fr auto 40px;align-items:center;gap:8px;padding:6px 0;font-size:12.5px;color:rgba(255,255,255,.65)}
+.v6dq .y6row b{font-weight:600!important;color:#fff;font-variant-numeric:tabular-nums}.v6dq .y6row b.y6o{color:#f0c46a;background:none!important;padding:0!important}
+.v6dq .y6row em{font-style:normal;text-align:right;font-size:11.5px;color:rgba(255,255,255,.45)}
+.v6dq .y6w{display:flex;align-items:center;gap:8px;margin:4px 0 10px;padding:10px 12px;border-radius:10px;background:rgba(240,180,70,.09);font-size:12.5px;color:rgba(255,255,255,.75)}
+.v6dq .y6w .v58i{flex:none;width:14px;height:14px;color:#f0c46a}.v6dq .y6w b{font-weight:600!important;color:#f0c46a}
+.v6dq .y6z{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.04);font-size:12.5px}
+.v6dq .y6z+.y6z{margin-top:6px}
+.v6dq .y6z b{font-weight:500!important;color:#fff}.v6dq .y6z span{color:rgba(255,255,255,.6)}
+.v6dq .y6kv{display:flex;justify-content:space-between;padding:8px 0;font-size:12.5px;color:rgba(255,255,255,.6)}.v6dq .y6kv b{color:#fff;font-weight:500!important}
+.v6dq .z6{padding:0!important;overflow:hidden}
+.v6dq .z6 .z6h{width:100%;margin:0;padding:14px 16px;border:0;background:transparent;font:inherit;text-align:left;cursor:pointer;color:inherit}
+.v6dq .z6 .z6h>div{flex:1;min-width:0}
+.v6dq .z6 .z6h small{color:rgba(255,255,255,.55)}
+.v6dq .z6 .z6h>u{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);text-decoration:none;transition:transform .25s,background .2s}
+.v6dq .z6 .z6h>u .v58i{width:16px;height:16px}
+.v6dq .z6.op .z6h>u{transform:rotate(180deg);background:rgba(63,191,138,.18);color:#5fd3a0}
+.v6dq .z6 .z6b{display:none;padding:0 16px 8px}
+.v6dq .z6.op .z6b{display:block}
+.v6dq .f6fb{padding:4px 14px!important}
+.v6dq .f6fb .f6q{gap:12px;padding:12px 0;align-items:flex-start}
+.v6dq .f6fb .f6u{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:12.5px;font-weight:600!important;color:#fff;background:rgba(255,255,255,.06);position:relative}
+.v6dq .f6fb .f6u::after{content:'';position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#f0c46a;box-shadow:0 0 0 2px #121a16}
+.v6dq .f6fb .f6qb p{margin:0 0 4px;font-size:13px;line-height:1.4;-webkit-line-clamp:2}
+.v6dq .f6qm{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.45);white-space:nowrap}
+.v6dq .f6qm em{font-style:normal;color:#a9c2ff}
+.v6dq .f6qm span::before,.v6dq .f6qm time::before{content:'·';margin-right:6px;color:rgba(255,255,255,.3)}
+.v6dq .d6biz{margin:0 16px 4px}.v6dq .d6biz .z6{margin:0 0 8px!important}
+.v6dq .d6h.d6h2{display:block;padding:18px 16px 14px;border:0;border-radius:24px;background:radial-gradient(120% 80% at 50% 0%,#2f7a66,#1d5446 70%);text-align:center}
+.v6dq .d6t2 small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.v6dq .d6t2 b{display:block;margin-top:2px;font-size:16px;font-weight:600!important;color:#fff}
+.v6dq .d6dn{position:relative;width:184px;height:184px;margin:12px auto 6px}
+.v6dq .d6dn svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.v6dq .d6dn circle{fill:none;stroke-width:24;stroke-linecap:round}
+.v6dq .d6dn circle.w{stroke:#f4f1e8}.v6dq .d6dn circle.y{stroke:#f2c230}
+.v6dq .d6dn>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.v6dq .d6dn>div b{font-size:34px;font-weight:600!important;color:#fff;line-height:1}
+.v6dq .d6dn>div small{margin-top:4px;font-size:11.5px;color:rgba(255,255,255,.75)}
+.v6dq .d6cr{display:grid;grid-template-columns:1fr 1fr;margin-top:8px;padding:14px 4px;border-radius:18px;background:#fbf7ec;color:#1b2a24;text-align:left;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+.v6dq .d6cr>div{padding:0 14px}.v6dq .d6cr>div+div{border-left:1px solid rgba(27,42,36,.12)}
+.v6dq .d6cr i{display:block;width:22px;height:9px;border-radius:5px;margin-bottom:8px}
+.v6dq .d6cr i.y{background:#f2c230}.v6dq .d6cr i.w{background:#fff;box-shadow:inset 0 0 0 1.5px #1b2a24}
+.v6dq .d6cr b{display:block;font-size:22px;font-weight:700!important;color:#1b2a24;line-height:1.1}
+.v6dq .d6cr span{font-size:12px;color:#55625c}
+.v6dq .d6ft{margin:12px 0 0;font-size:12px;color:rgba(255,255,255,.75)}.v6dq .d6ft b{font-weight:600!important;color:#fff}.v6dq .d6ft small{display:block;margin-top:3px;font-size:10.5px;color:rgba(255,255,255,.45)}
+.v6dq .d6h.d6h2{display:grid!important;grid-template-columns:112px 1fr;grid-template-areas:"t t" "d c" "f f";column-gap:14px;align-items:center;padding:14px!important;border-radius:20px!important;text-align:left}
+.v6dq .d6h2 .d6t2{grid-area:t;display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.v6dq .d6h2 .d6t2 b{margin:0;font-size:15px}
+.v6dq .d6h2 .d6dn{grid-area:d;width:112px;height:112px;margin:0}
+.v6dq .d6h2 .d6dn circle{stroke-width:22}
+.v6dq .d6h2 .d6dn>div b{font-size:22px}
+.v6dq .d6h2 .d6dn>div small{font-size:9.5px;margin-top:2px}
+.v6dq .d6h2 .d6cr{grid-area:c;grid-template-columns:1fr;margin:0;padding:6px 0;border-radius:14px}
+.v6dq .d6h2 .d6cr>div{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:7px 12px}
+.v6dq .d6h2 .d6cr>div+div{border-left:0;border-top:1px solid rgba(27,42,36,.1)}
+.v6dq .d6h2 .d6cr i{grid-row:1/3;width:8px;height:26px;margin:0;border-radius:4px}
+.v6dq .d6h2 .d6cr b{font-size:18px}
+.v6dq .d6h2 .d6cr span{font-size:11px}
+.v6dq .d6h2 .d6cr>div{display:flex!important;align-items:center;gap:10px;padding:12px 14px!important}
+.v6dq .d6h2 .d6cr i{order:1;flex:none;width:10px!important;height:10px!important;border-radius:50%!important}
+.v6dq .d6h2 .d6cr i.w{background:#e6e1d3!important;box-shadow:none!important}
+.v6dq .d6h2 .d6cr span{order:2;flex:1;font-size:12.5px!important;color:#3d4a44!important}
+.v6dq .d6h2 .d6cr b{order:3;font-size:20px!important;font-variant-numeric:tabular-nums}
+.v6dq .d6h2 .d6cr{background:transparent!important;box-shadow:none!important;padding:0!important}
+.v6dq .d6h2 .d6cr>div{padding:10px 4px!important}
+.v6dq .d6h2 .d6cr>div+div{border-top:1px solid rgba(255,255,255,.14)!important}
+.v6dq .d6h2 .d6cr span{color:rgba(255,255,255,.8)!important}
+.v6dq .d6h2 .d6cr b{color:#fff!important}
+.v6dq .d6h2 .d6cr i.w{background:#f4f1e8!important}
+.v6dq .d6h.d6h2{background:linear-gradient(160deg,rgba(52,196,138,.10),rgba(255,255,255,.03) 60%)!important;border:1px solid rgba(255,255,255,.08)!important}
+.v6dq .d6h2 .d6dn svg{filter:none!important}
+.v6dq .d6h2 .d6dn circle.y{stroke:#d9a845!important}.v6dq .d6h2 .d6dn circle.w{stroke:#34c48a!important}
+.v6dq .d6h2 .d6dn circle{stroke-width:16!important}
+.v6dq .d6h2 .d6cr i.y{background:#d9a845!important}.v6dq .d6h2 .d6cr i.w{background:#34c48a!important}
+.v6dq .d6h2 .d6cr>div+div{border-top-color:rgba(255,255,255,.08)!important}
+.v6dq .d6h2 .d6cr span{color:rgba(255,255,255,.65)!important}
+.v6dq .d6h2 .d6t2 small,.v6dq .d6h2 .d6ft{color:rgba(255,255,255,.5)!important}
+.v6dq .d6h.d6h2{background:linear-gradient(150deg,#21574a 0%,#183f35 100%)!important;border:1px solid rgba(120,220,180,.14)!important}
+.v6dq .d6h2 .d6dn circle.w{stroke:#8fe0bd!important}.v6dq .d6h2 .d6cr i.w{background:#8fe0bd!important}
+.v6dq .d6h2 .d6dn circle.y{stroke:#e2b24c!important}.v6dq .d6h2 .d6cr i.y{background:#e2b24c!important}
+.v6dq .d6h2 .d6cr span{color:rgba(255,255,255,.72)!important}
+.v6dq .d6h2 .d6cr>div+div{border-top-color:rgba(255,255,255,.1)!important}
+.v6dq .d6h2 .d6t2 small,.v6dq .d6h2 .d6ft{color:rgba(255,255,255,.6)!important}
+.v6dq .d6h2 .d6ft{grid-area:f;margin-top:10px;font-size:11.5px;text-align:center}
+
+.v6dq .d6pl{margin:4px 16px 8px}
+.v6dq .d6biz{margin-bottom:0!important}.v6dq .d6biz .z6:last-child{margin-bottom:0!important}
+.v6dq .d6tabs{margin:0!important;padding:12px 16px!important}
+.v6dq .d6tabs~.v79l{margin:0 18px 10px!important;padding:0!important;min-height:0!important;height:auto!important;line-height:1.3!important}
+.v6dq .p6s{display:flex;align-items:center;gap:8px;margin:0 16px 10px;padding:0 6px 0 12px;height:42px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.45)}
+.v6dq .p6s[hidden]{display:none!important}.v6dq .p6s:focus-within{border-color:rgba(95,211,160,.5)}
+.v6dq .p6s .v58i{width:17px;height:17px;flex:none}
+.v6dq .p6s input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;color:#fff;font:inherit;font-size:14px}
+.v6dq .p6s input::-webkit-search-cancel-button{display:none}
+.v6dq .p6s button{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);cursor:pointer}
+.v6dq .p6s button[hidden]{display:none}
+.v6dq .p6f{margin:0;padding:11px 12px;text-align:center;font-size:12px;color:rgba(255,255,255,.45);border-top:1px solid rgba(255,255,255,.06)}
+.v6dq .p6f[hidden]{display:none}
+.v6dq #tvslot.d6tv{margin:0!important;border-radius:14px;overflow:hidden;min-height:140px}
+.v6dq .d6pf{display:flex;gap:4px;padding:3px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.v6dq .d6pf button{flex:1;margin:0;padding:7px 4px;border:0;border-radius:9px;background:transparent;color:rgba(255,255,255,.55);font:inherit;font-size:12px;cursor:pointer}
+.v6dq .d6pf button.on{background:rgba(63,191,138,.18);color:#d9fbe9;font-weight:500!important}
+.v6dq .d6lg{display:flex;gap:12px;margin:10px 2px;font-size:11px;color:rgba(255,255,255,.5)}
+.v6dq .d6lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.v6dq .d6blk{margin-bottom:10px;padding:12px;border-radius:16px;background:#121a16;border:1px solid rgba(255,255,255,.06)}
+.v6dq .d6blk header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.v6dq .d6blk header b{font-size:13.5px;font-weight:600!important;color:#fff}
+.v6dq .d6blk header span{font-size:11.5px;color:#ff8a80}
+.v6dq .d6br{display:flex;align-items:center;gap:8px}.v6dq .d6br+.d6br{margin-top:4px}
+.v6dq .d6br>span{flex:none;width:34px;font-size:10px;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums;white-space:nowrap}
+.v6dq .d6br>span i{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.v6dq .d6g{flex:1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.v6dq .d6g.d6gs{grid-template-columns:repeat(9,minmax(0,1fr))}
+.v6dq .d6g>i{position:relative;aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font-style:normal;cursor:pointer;transition:transform .12s,opacity .2s}
+.v6dq .d6g>i:active{transform:scale(.88)}
+.v6dq .d6g>i b,.v6dq .d6g>i s{font-size:10px;font-weight:600!important;text-decoration:none;line-height:1}
+.v6dq .d6g>i s{display:none}
+.v6dq .d6g>i.ok,.v6dq .d6lg i.ok{background:#1d6447}
+.v6dq .d6g>i.no{background:rgba(229,83,75,.22);box-shadow:inset 0 0 0 1px rgba(229,83,75,.7);color:#ffb3ac}
+.v6dq .d6lg i.no{background:rgba(229,83,75,.5)}
+.v6dq .d6g>i.em{background:rgba(255,255,255,.05);cursor:default}.v6dq .d6lg i.em{background:rgba(255,255,255,.12)}
+.v6dq .d6pl[data-f=me] .d6g>i b{display:none}.v6dq .d6pl[data-f=me] .d6g>i s{display:block}
+.v6dq .d6pl[data-f=me] .d6g>i[data-m="0"],.v6dq .d6pl[data-f=me] .d6g>i.em{opacity:.22}
+.v6dq .d6hint{text-align:center;margin:4px 2px 8px;font-size:11px;color:rgba(255,255,255,.4)}
+#sheet .d6sh{padding:2px 2px 4px}
+#sheet .d6shh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#sheet .d6shh b{display:block;font-size:17px;font-weight:600!important;color:#fff}
+#sheet .d6shh small{display:block;margin-top:2px;font-size:12px;color:rgba(255,255,255,.5)}
+#sheet .d6shh em{flex:none;font-style:normal;padding:4px 10px;border-radius:999px;background:rgba(255,105,95,.15);color:#ff9d94;font-size:12px;font-weight:500!important}
+#sheet .d6shh em.ok{background:rgba(63,191,138,.16);color:#5fd3a0}
+#sheet .d6sh>p{margin:16px 0 6px;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.45)}
+#sheet .d6sh>p.okp{font-size:13px;letter-spacing:0;color:#5fd3a0}
+#sheet .d6sh ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#sheet .d6sh li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;background:rgba(255,255,255,.04);font-size:13px;color:#e9f2ed}
+#sheet .d6sh li i{flex:none;font-style:normal;font-size:11px;color:rgba(255,255,255,.45)}
+#sheet .d6sh li i.me{padding:2px 8px;border-radius:999px;background:rgba(63,191,138,.16);color:#5fd3a0}
+#sheet .d6sh .d6go{display:block;width:100%;margin:16px 0 0;padding:13px;border:0;border-radius:14px;background:#2fa877;color:#062b1c;font:inherit;font-size:14px;font-weight:600!important;cursor:pointer}
+.v6dq .d6fb .utb td{font-size:12.5px!important;font-style:normal!important;line-height:1.45}`;
+document.head.appendChild(st);
+}
+/* V3D: 3D аяллын цонх */
+{const st=document.createElement('style');st.textContent=`
+#sheet .v3d{padding:4px 2px 2px}
+#sheet .v3dh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#sheet .v3dh>i{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(95,211,160,.14);color:#5fd3a0}
+#sheet .v3dh>i .v58i{width:22px;height:22px}
+#sheet .v3dh b{display:block;font-size:17px;font-weight:600!important;color:#fff;line-height:1.25}
+#sheet .v3dtag{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:999px;background:rgba(240,180,70,.14);color:#f0c46a;font-size:11px;font-weight:600!important}
+#sheet .v3dp{margin:0 0 12px;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.7)}
+#sheet .v3dt{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+#sheet .v3dt>.v58i{width:20px;height:20px;flex:none;color:#5fd3a0}
+#sheet .v3dt small{display:block;font-size:11px;color:rgba(255,255,255,.5)}
+#sheet .v3dt b{display:block;margin-top:1px;font-size:14px;font-weight:600!important;color:#fff}
+#sheet .v3db{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;margin:0 0 8px;border:0;border-radius:14px;background:linear-gradient(135deg,#34c48a,#22946a);color:#04261a;font:inherit;font-size:15px;cursor:pointer}
+#sheet .v3db span{font-weight:600!important}#sheet .v3db .v58i{width:18px;height:18px}
+#sheet .v3dg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sheet .v3d2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px;padding:10px 8px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#fff;font:inherit;font-size:12.5px;text-align:center;text-decoration:none;cursor:pointer;line-height:1.3}
+#sheet .v3d2 .v58i{width:20px;height:20px;color:#5fd3a0}
+#sheet .v3d2:active,#sheet .v3db:active{transform:scale(.98)}`;document.head.appendChild(st);}
+/* V3S: Хот таб — ажилтан байшинг дугаараар хайна */
+{const HS=(()=>{const a=[];for(let n=1;n<=80;n++){const t=thB(n),k='t'+t.code;a.push({k,num:String(t.code),nm:'Таунхаус '+t.code,sub:t.c[0]+' блок',id:appId(k),q:(t.c[0]+' '+t.code).toLowerCase()});}
+  for(let n=1;n<=54;n++){const k='s'+n;a.push({k,num:String(n),nm:'Сингл хаус №'+n,sub:'Сингл хаус',id:k,q:('сингл '+n)});}return a;})();
+ const fxS=()=>{if(!isStaff())return;const bd=$('#bd'),cz=bd?.querySelector('#czb');if(!cz||bd.querySelector('.c3s'))return;
+  const w=document.createElement('div');w.className='c3s';
+  w.innerHTML=`<label class="c3si">${ic58('search')}<input type="search" placeholder="Байшингийн дугаараар хайх" aria-label="Байшингийн дугаараар хайх" autocomplete="off"><button type="button" hidden aria-label="Цэвэрлэх">${ic58('x')}</button></label><div class="c3sr" hidden></div>`;
+  cz.before(w);const inp=w.querySelector('input'),cl=w.querySelector('button'),rs=w.querySelector('.c3sr');
+  const ap=()=>{const q=inp.value.trim().toLowerCase().replace(/^№\s*/,'');cl.hidden=!q;if(!q){rs.hidden=true;rs.innerHTML='';return;}
+   const num=/^\d+$/.test(q);const hit=HS.filter(h=>num?h.num.startsWith(q):h.q.includes(q)).sort((a,b)=>(a.num===q?0:1)-(b.num===q?0:1)).slice(0,8);
+   rs.hidden=false;rs.innerHTML=hit.length?hit.map(h=>{const u=TV.U[h.k];const m=u&&!u.empty?TV.miss(u):-1;
+    return`<button type="button" class="c3so" data-go="unit:${h.id}"><i>${ic58('home')}</i><span><b>${esc(h.nm)}</b><small>${esc(h.sub)}${u&&u.owner?' · '+esc(u.owner):m<0?' · сул':''}</small></span>${m>0?`<em>${m} дутуу</em>`:m===0?'<em class="ok">бүрэн</em>':''}</button>`;}).join(''):`<p>«${esc(inp.value.trim())}» дугаартай байшин олдсонгүй</p>`;};
+  inp.addEventListener('input',ap);cl.addEventListener('click',e=>{e.preventDefault();inp.value='';ap();inp.focus();});};
+ const _cityS=R.city;R.city=(...a)=>{_cityS(...a);fxS();};
+ const st=document.createElement('style');st.textContent=`
+#bd .c3s{margin:12px 16px 4px;position:relative}
+#bd .c3si{display:flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.45)}
+#bd .c3si:focus-within{border-color:rgba(95,211,160,.55)}
+#bd .c3si .v58i{width:18px;height:18px;flex:none}
+#bd .c3si input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;color:#fff;font:inherit;font-size:14px}
+#bd .c3si input::-webkit-search-cancel-button{display:none}
+#bd .c3si button{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);cursor:pointer}
+#bd .c3si button[hidden],#bd .c3sr[hidden]{display:none}
+#bd .c3sr{margin-top:6px;border-radius:14px;background:#17201c;border:1px solid rgba(255,255,255,.08);overflow:hidden}
+#bd .c3so{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-top:1px solid rgba(255,255,255,.05);background:none;color:#fff;font:inherit;text-align:left;cursor:pointer}
+#bd .c3so:first-child{border-top:0}#bd .c3so:active{background:rgba(255,255,255,.05)}
+#bd .c3so>i{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(95,211,160,.12);color:#5fd3a0}
+#bd .c3so>i .v58i{width:18px;height:18px}
+#bd .c3so>span{flex:1;min-width:0}#bd .c3so b{display:block;font-size:14px;font-weight:600!important}
+#bd .c3so small{display:block;margin-top:1px;font-size:11.5px;color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bd .c3so em{flex:none;padding:3px 9px;border-radius:999px;background:rgba(232,90,90,.14);color:#ff8c8c;font-style:normal;font-size:11.5px;font-weight:600!important}
+#bd .c3so em.ok{background:rgba(95,211,160,.14);color:#5fd3a0}
+#bd .c3sr>p{margin:0;padding:14px;text-align:center;font-size:12.5px;color:rgba(255,255,255,.5)}`;document.head.appendChild(st);}
+/* V3L: Хотын тайлбар */
+{const st=document.createElement('style');st.textContent=`
+#bd .v37lg.c3lg{display:flex!important;flex-wrap:nowrap!important;justify-content:center;gap:6px!important;margin:10px 16px 4px!important;padding:0!important}
+#bd .v37lg.c3lg span{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:5px 11px!important;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);font-size:12px!important;color:rgba(255,255,255,.72)!important;white-space:nowrap}
+#bd .v37lg.c3lg i{width:9px!important;height:9px!important;border-radius:3px!important;border:0!important;margin:0!important;flex:none}
+#bd .v37lg.c3lg i.ok{background:#3fbf8a!important}#bd .v37lg.c3lg i.no{background:#e5606a!important}#bd .v37lg.c3lg i.em{background:rgba(255,255,255,.28)!important}`;document.head.appendChild(st);}
+/* V3M: чатын «⋯» цэс — жагсаалт */
+{const st=document.createElement('style');st.textContent=`
+#sheet h3.cm3h{margin:2px 0 12px!important;font-size:18px!important;font-weight:600!important}
+#sheet .v37mm.cm3{display:flex!important;flex-direction:column!important;gap:0!important;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+#sheet .v37mm.cm3>button{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;width:100%;min-height:58px;padding:9px 14px!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;text-align:left;font-size:14.5px!important}
+#sheet .v37mm.cm3>button+button{border-top:1px solid rgba(255,255,255,.06)!important}
+#sheet .v37mm.cm3>button:active{background:rgba(255,255,255,.05)!important}
+#sheet .v37mm.cm3>button::after{content:'';flex:none;width:7px;height:7px;margin-left:auto;border-right:1.8px solid rgba(255,255,255,.3);border-top:1.8px solid rgba(255,255,255,.3);transform:rotate(45deg)}
+#sheet .v37mm.cm3 .ib57{width:36px!important;height:36px!important;flex:none;border-radius:11px!important;margin:0!important}
+#sheet .v37mm.cm3 .ib57 svg{width:18px!important;height:18px!important}
+#sheet .v37mm.cm3 .t65{flex:1;min-width:0;flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:10px;color:#fff;font-weight:500!important}
+#sheet .v37mm.cm3 .t65 small{margin:0!important;font-size:12.5px!important;color:rgba(255,255,255,.5)!important;white-space:nowrap;font-weight:400!important}`;document.head.appendChild(st);}
+/* ===== V60p-h: ажилтны «Өнөөдөр» нүүр — эрх бүрт хэрэгтэйг л: хүлээж буй ажил жагсаалтаар, хоосныг нэг мөрөнд, «Миний нөхөх мэдээлэл», 5 зорилго зөвхөн ТУЗ/СЕО/Борлуулагчид. Өгөгдөл, товч хэвээр ===== */
+{
+const GOAL7=['chair','ceo','seller'];
+const TI7=[[/Хариуцагчгүй/,'user','#ef7fae','Хариуцагч оноох'],[/3\+ хоног/,'clock','#f0a050','Хоцорч буй хүсэлт'],[/чеклист/i,'clip','#5fd3a0',''],[/чат/i,'chat','#5fb8e8','Хариу хүлээж байна'],
+ [/оноосон хүсэлт/,'home','#5fd3a0','Танд оноогдсон'],[/Материалын захиалга/,'box','#e6b450','Нээлттэй захиалга'],[/залгах/,'phone','#5fd3a0','Өнөөдрийн жагсаалт'],[/Халуун/,'fire','#ff8a6a','Анхаарах лид'],
+ [/Үзлэг/,'cal','#5fb8e8','Үзлэг товлосон'],[/Хүлээн авах/,'truck','#e6b450','Ирэх материал'],[/даалгавар/i,'pen','#8f9cff','Гүйцэтгэх ажил'],[/Батлах гэрээ/,'pen','#b494e8','Таны баталгаа хүлээж буй'],
+ [/Нэмсэн гэрээ/,'file','#b494e8','Нэмсэн гэрээ'],[/шинэ лид/i,'target','#ef7fae','Өнөөдөр бүртгэгдсэн']];
+if(!I58.chat)I58.chat='<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>';
+if(!I58.fire)I58.fire='<path d="M12 22c-4 0-7-2.7-7-6.5 0-3 2-5 3.5-6.5.3 1.6 1.2 2.6 2.5 3 0-3.5 1.5-6.5 4-9 .5 3 2 4.5 3.5 6.5A8 8 0 0 1 19 15.5c0 3.8-3 6.5-7 6.5Z"/>';
+const ik7=k=>I58[k]?k:'check';
+const fxH7=()=>{if(!isStaff())return;const bd=$('#bd');if(!bd||!bd.classList.contains('v84')||bd.querySelector('.h7td'))return;bd.classList.add('h7');const r=ST.role;
+ /* ажил */
+ const k=bd.querySelector('.v84k'),kSec=k?.closest('.sec');let todo=[],idle=[];
+ k?.querySelectorAll(':scope>button').forEach(b=>{const v=(b.querySelector('b')?.textContent||'').trim(),n=parseInt(v),lab=(b.querySelector('span')?.textContent||'').trim();
+  if(/^\d/.test(v)&&!n)idle.push(lab);else todo.push([b,v,lab]);});
+ const td=document.createElement('div');td.className='h7td';
+ td.innerHTML=`<div class="h7lt"><span>Өнөөдөр хийх</span>${todo.length?`<em>${todo.length}</em>`:''}</div>`+(todo.length?'':`<div class="h7ok">${ic58('check')}<div><b>Хүлээгдэж буй ажил алга</b><small>Шинэ ажил ирэхэд энд гарна.</small></div></div>`);
+ const ls=document.createElement('div');ls.className='h7ls';
+ todo.forEach(([b,v,lab])=>{const num=/^\d/.test(v),m=TI7.find(x=>x[0].test(lab))||[0,'check','#5fd3a0','Шалгах'];b.className='h7it';
+  b.innerHTML=`<span class="h7ic" style="--c:${m[2]}">${ic58(ik7(m[1]))}</span><span class="h7tx"><b>${esc(lab)}</b><small>${num?m[3]:'Өнөөдөр '+esc(v.toLowerCase())}</small></span>${num?`<em>${esc(v)}</em>`:''}${ic58('chr')}`;ls.appendChild(b);});
+ if(todo.length)td.appendChild(ls);
+ if(idle.length)td.insertAdjacentHTML('beforeend',`<p class="h7idle">${ic58('check')}<span>Хоосон: ${idle.map(esc).join(', ')}</span></p>`);
+ const hdr=bd.querySelector('.v84h');
+ if(kSec)kSec.replaceWith(td);else hdr?.after(td);
+ /* толгой */
+ if(hdr){const b=hdr.querySelector('b'),p=hdr.querySelector('p'),sm=hdr.querySelector('small');if(sm)sm.textContent=`${ROLES[r].n} · ${nowD().slice(5).replace('-','.')}`;
+  if(b)b.textContent='Сайн байна уу';if(p)p.textContent=todo.length?`Өнөөдөр ${todo.length} ажил таныг хүлээж байна`:'Өнөөдөр хүлээгдэж буй ажил алга';}
+ /* 5 зорилго */
+ const goal=[...bd.querySelectorAll('.v84l')].find(x=>/5 зорилг/i.test(x.textContent));const gBox=goal?.parentElement!==bd?goal?.parentElement:null;
+ if(goal&&!GOAL7.includes(r)){if(gBox)gBox.remove();else{goal.nextElementSibling?.remove();goal.remove();}}
+ /* миний нөхөх мэдээлэл */
+ const mf=myF();let card=null;
+ if(mf){const U=Object.values(TV.U).filter(u=>!u.empty),bad=U.filter(u=>TV.CHECK.some(c=>mf.includes(c[0])&&!c[2](u))),fl=U.reduce((a,u)=>a+TV.CHECK.filter(c=>mf.includes(c[0])&&!c[2](u)).length,0),ok=U.length-bad.length,pc=U.length?Math.round(ok/U.length*100):0;
+  card=document.createElement('button');card.type='button';card.className='h7dq';card.dataset.go='dq';
+  card.innerHTML=`<div class="h7dqh"><span class="h7ic" style="--c:#e6b450">${ic58('file')}</span><span class="h7tx"><b>Миний нөхөх мэдээлэл</b><small>${bad.length?`${bad.length} байшинд ${fl} талбар дутуу`:'Таны хариуцах мэдээлэл бүрэн'}</small></span>${ic58('chr')}</div>
+   <div class="h7bar"><i style="width:${pc}%"></i></div><div class="h7bf"><span>${ok}/${U.length} байшин бүрэн</span><b>${pc}%</b></div>`;}
+ /* дараалал: ажил → хурдан нэмэх → мэдээлэл → 5 зорилго → компанийн тоо → самбар */
+ const qa=[...bd.querySelectorAll(':scope>.v84l')].find(x=>/Хурдан нэмэх/i.test(x.textContent));let anchor=td;
+ if(qa){const qs=qa.nextElementSibling;qa.querySelector('span').textContent='Хурдан үйлдэл';anchor.after(qa);qa.after(qs);anchor=qs;}
+ if(card){const w=document.createElement('div');w.className='h7w';w.appendChild(card);anchor.after(w);anchor=w;}
+ const g2=[...bd.querySelectorAll('.v84l')].find(x=>/5 зорилг/i.test(x.textContent));if(g2){const gb=g2.parentElement!==bd?g2.parentElement:null;if(gb){anchor.after(gb);anchor=gb;}}
+ const rr=bd.querySelector(':scope>.v84r');if(rr){const pr=bd.querySelector(':scope>.v378p');if(pr)pr.after(rr);else bd.appendChild(rr);}
+};
+const _homeH7=R.home;R.home=(...a)=>{_homeH7(...a);fxH7();};
+const st=document.createElement('style');st.textContent=`
+.h7 .v84h{padding:14px 16px!important;margin-bottom:6px!important}
+.h7 .v84h .v84hi{width:40px!important;height:40px!important;border-radius:12px!important}
+.h7 .v84h b{font-size:17px!important}
+.h7 .v84h p{color:rgba(255,255,255,.6)!important}
+.h7td{margin:14px 16px 4px}
+.h7lt{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
+.h7lt span{font-size:10.5px;font-weight:600!important;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.h7lt em{font-style:normal;min-width:18px;padding:1px 7px;border-radius:999px;background:rgba(240,180,70,.16);color:#f0c46a;font-size:10.5px;font-weight:600!important;text-align:center}
+.h7ls{border-radius:16px;background:#111915;border:1px solid rgba(255,255,255,.06);overflow:hidden}
+.h7ls .h7it{display:flex!important;align-items:center;gap:12px;width:100%;margin:0;padding:12px 13px!important;border:0!important;border-top:1px solid rgba(255,255,255,.05)!important;border-radius:0!important;background:none!important;color:#fff;font:inherit;text-align:left;cursor:pointer;min-height:0!important}
+.h7ls .h7it:first-child{border-top:0!important}
+.h7ls .h7it:active{background:rgba(255,255,255,.04)!important}
+.h7ic{--c:#5fd3a0;flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.h7ic svg{width:17px;height:17px}
+.h7tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.h7tx b{font-size:13.5px;font-weight:600!important;color:#fff}
+.h7tx small{font-size:11.5px;color:rgba(255,255,255,.5)}
+.h7it>em{flex:none;min-width:26px;padding:3px 9px;border-radius:999px;background:rgba(240,180,70,.16);color:#f0c46a;font-style:normal;font-size:12.5px;font-weight:600!important;text-align:center}
+.h7it>.v58i,.h7dqh>.v58i{flex:none;width:15px;height:15px;color:rgba(255,255,255,.3)}
+.h7ok{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:rgba(63,191,138,.08);border:1px solid rgba(63,191,138,.2)}
+.h7ok>.v58i{flex:none;width:22px;height:22px;color:#5fd3a0}
+.h7ok b{display:block;font-size:13.5px;font-weight:600!important;color:#d9fbe9}.h7ok small{font-size:11.5px;color:rgba(255,255,255,.5)}
+.h7idle{display:flex;align-items:center;gap:6px;margin:8px 4px 0;font-size:11.5px;color:rgba(255,255,255,.4)}
+.h7idle .v58i{flex:none;width:13px;height:13px;color:#3fbf8a}
+.h7w{margin:12px 16px 0}
+.h7dq{display:block;width:100%;margin:0;padding:13px;border-radius:16px;border:1px solid rgba(230,180,80,.18);background:#111915;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.h7dqh{display:flex;align-items:center;gap:12px}
+.h7bar{height:6px;margin:12px 0 6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}
+.h7bar i{display:block;height:100%;border-radius:3px;background:#e6b450}
+.h7bf{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.5)}.h7bf b{color:#f0cf77;font-weight:600!important}
+.h7 .v84q>button{min-height:50px!important}
+`;document.head.appendChild(st);
+}
+/* V3H: хурдан үйлдлийн нэр нэг мөрөнд */
+{const st=document.createElement('style');st.textContent=`#bd.h7 .v84q button,#bd.h7 .v84q a{white-space:nowrap;font-size:13px!important;letter-spacing:-.1px}#bd.h7 .v84q button *,#bd.h7 .v84q a *{white-space:nowrap}`;document.head.appendChild(st);}
+/* V3HOME: ажилтны нүүр — шинэ загвар (ногоон толгой + цагираг, дүрстэй хурдан үйлдэл, цагирагтай мэдээллийн карт) */
+{const fxH8=()=>{const bd=$('#bd');if(!bd||!bd.classList.contains('h7')||!bd.querySelector('.h7td')||bd.querySelector('.h8h'))return;bd.classList.add('h8');const r=ST.role;
+ const todo=bd.querySelectorAll('.h7ls .h7it').length,idleTxt=bd.querySelector('.h7idle span')?.textContent.replace(/^Хоосон:\s*/,'')||'',idle=idleTxt?idleTxt.split(/,\s*/).length:0,tot=todo+idle,pc=tot?Math.round(idle/tot*100):100;
+ const hdr=bd.querySelector('.v84h');
+ if(hdr){const d=nowD().slice(5).replace('-','.'),ri=hdr.querySelector('.v84hi')?.innerHTML||ic58('user');
+  hdr.classList.add('h8h');hdr.innerHTML=`<div class="h8t"><span class="h8r"><i>${ri}</i>${esc(ROLES[r].n)}</span><span class="h8d">${ic58('cal')}${d}</span></div>
+  <div class="h8m"><div><b>Сайн байна уу</b><p>${todo?`Өнөөдөр <em>${todo} ажил</em> таныг хүлээж байна`:'Өнөөдрийн ажил бүгд цэгцтэй байна'}</p></div>
+  <div class="h8ring" style="--p:${pc}"><b>${todo}</b><small>${todo?'хийх':'алга'}</small></div></div>
+  ${tot?`<div class="h8s"><span><i class="a"></i>${todo} хүлээгдэж буй</span><span><i class="g"></i>${idle} цэвэр</span></div>`:''}`;}
+ bd.querySelectorAll('.h7idle').forEach(e=>e.remove());
+ const lt=bd.querySelector('.h7lt span');if(lt)lt.textContent='Өнөөдөр хийх';
+ /* хурдан үйлдэл */
+ bd.querySelectorAll('.v84q').forEach(q=>{q.classList.add('h8q');if(q.children.length===3)q.classList.add('h8q3');q.parentElement.classList.add('h8qs');});
+ /* мэдээллийн карт */
+ const dq=bd.querySelector('.h7dq');if(dq){const pc2=parseInt(dq.querySelector('.h7bf b')?.textContent)||0,st=dq.querySelector('.h7bf span')?.textContent||'',sub=dq.querySelector('.h7tx small')?.textContent||'';
+  dq.classList.add('h8dq');dq.innerHTML=`<div class="h8dr" style="--p:${pc2}"><b>${pc2}%</b></div><div class="h8dt"><b>Миний нөхөх мэдээлэл</b><small>${esc(sub)}</small><span>${esc(st)}</span></div>${ic58('chr')}`;}
+};
+ const _homeH8=R.home;R.home=(...a)=>{_homeH8(...a);fxH8();};
+ const st=document.createElement('style');st.textContent=`
+#bd.h8 .v84h.h8h{display:block!important;margin:14px 16px 4px!important;padding:16px!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:22px!important;background:linear-gradient(90deg,#0a3d2a,#14935a)!important;box-shadow:0 14px 30px -18px rgba(0,0,0,.7)}
+#bd.h8 .h8t{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#bd.h8 .h8r{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 4px;border-radius:999px;background:rgba(0,0,0,.2);font-size:12px;font-weight:600!important;color:#fff}
+#bd.h8 .h8r i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#bff3da;font-style:normal}
+#bd.h8 .h8r i svg,#bd.h8 .h8r i .v58i{width:14px!important;height:14px!important}
+#bd.h8 .h8d{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:rgba(255,255,255,.65)}#bd.h8 .h8d .v58i{width:14px;height:14px}
+#bd.h8 .h8m{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+#bd.h8 .h8m b{display:block;font-size:22px!important;font-weight:700!important;color:#fff;line-height:1.2}
+#bd.h8 .h8m p{margin:6px 0 0!important;font-size:13px!important;line-height:1.45;color:rgba(255,255,255,.72)!important}
+#bd.h8 .h8m p em{font-style:normal;font-weight:600!important;color:#ffd37a}
+#bd.h8 .h8ring{position:relative;flex:none;width:76px;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#bd.h8 .h8ring::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(#8fe0bd calc(var(--p)*1%),#e2b24c 0);-webkit-mask:radial-gradient(circle,transparent 30px,#000 31px);mask:radial-gradient(circle,transparent 30px,#000 31px)}
+#bd.h8 .h8ring b{position:relative;font-size:24px!important;line-height:1;margin:0}
+#bd.h8 .h8ring small{position:relative;margin-top:2px;font-size:10.5px;color:rgba(255,255,255,.65)}
+#bd.h8 .h8s{display:flex;gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.72)}
+#bd.h8 .h8s span{display:inline-flex;align-items:center;gap:6px}#bd.h8 .h8s i{width:8px;height:8px;border-radius:50%}
+#bd.h8 .h8s i.a{background:#e2b24c}#bd.h8 .h8s i.g{background:#8fe0bd}
+#bd.h8 .h7td{margin-top:18px}
+#bd.h8 .h7ls .h7it{position:relative;padding:13px 14px!important}
+#bd.h8 .h8qs{margin:0 16px!important;padding:0!important;background:none!important;border:0!important}#bd.h8 .h8q{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:0!important}#bd.h8 .h8q.h8q3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#bd.h8 .h8q .v84ic{width:40px!important;height:40px!important;border-radius:12px!important}
+#bd.h8 .h8q>button,#bd.h8 .h8q>a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center;gap:8px!important;min-height:86px!important;padding:12px 6px!important;border-radius:16px!important;text-align:center;font-size:12.5px!important;white-space:normal!important;line-height:1.25}
+#bd.h8 .h8q>button>*:first-child,#bd.h8 .h8q>a>*:first-child{margin:0!important}
+#bd.h8 .h8dq{display:flex!important;align-items:center;gap:14px;padding:14px!important;border-radius:18px!important;background:#111915!important;border:1px solid rgba(230,180,80,.2)!important}
+#bd.h8 .h8dr{position:relative;flex:none;width:58px;height:58px;display:grid;place-items:center}
+#bd.h8 .h8dr::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(#e2b24c calc(var(--p)*1%),rgba(255,255,255,.08) 0);-webkit-mask:radial-gradient(circle,transparent 22px,#000 23px);mask:radial-gradient(circle,transparent 22px,#000 23px)}
+#bd.h8 .h8dr b{position:relative;font-size:13.5px!important;font-weight:700!important;color:#ffd37a}
+#bd.h8 .h8dt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+#bd.h8 .h8dt b{font-size:14.5px!important;font-weight:600!important;color:#fff}
+#bd.h8 .h8dt small{font-size:12px;color:rgba(255,255,255,.6)}
+#bd.h8 .h8dt span{font-size:11.5px;color:rgba(255,255,255,.4)}
+#bd.h8 .h8dq>.v58i{flex:none;width:16px;height:16px;color:rgba(255,255,255,.3)}`;document.head.appendChild(st);}
+/* V3SOFT: ажилтны нүүрний картууд — хүрээгүй, зөөлөн */
+{const st=document.createElement('style');st.textContent=`
+#bd.h8 .v84h.h8h{border:0!important;box-shadow:0 12px 28px -16px rgba(10,61,42,.9)!important}
+#bd.h8 .h7ls,#bd.h8 .h8dq,#bd.h8 .h7ok,#bd.h8 .h8q>button,#bd.h8 .h8q>a,#bd.h8 .sec:not(.h8qs),#bd.h8 .kp>*,#bd.h8 .v84r>*,#bd.h8 .v84f>*,#bd.h8 .v378p{border:0!important;box-shadow:none!important}
+#bd.h8 .h7ls,#bd.h8 .h8dq,#bd.h8 .h8q>button,#bd.h8 .h8q>a{background:rgba(255,255,255,.045)!important;border-radius:20px!important}
+#bd.h8 .h7ls .h7it{border-top:0!important}
+#bd.h8 .h7ls .h7it+.h7it{box-shadow:inset 0 1px 0 rgba(255,255,255,.04)!important}
+#bd.h8 .h8q>button:active,#bd.h8 .h8q>a:active,#bd.h8 .h8dq:active{background:rgba(255,255,255,.07)!important}`;document.head.appendChild(st);}
+/* V3AF: «Гэрээ нэмэх» гэх мэт үйлдлийн цонх */
+{const st=document.createElement('style');st.textContent=`
+#sheet .af3{padding:2px 0}
+#sheet .af3h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+#sheet .af3h>i{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+#sheet .af3h>i .v58i{width:22px;height:22px}
+#sheet .af3h b{display:block;font-size:18px;font-weight:600!important;color:#fff}
+#sheet .af3h small{display:block;margin-top:2px;font-size:12px;color:rgba(255,255,255,.5)}
+#sheet .af3l{margin:0 2px 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:500!important}
+#sheet .af3c{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+#sheet .af3c button{flex:1 1 auto;padding:10px 12px;border-radius:12px;border:0;background:rgba(255,255,255,.05);color:rgba(255,255,255,.75);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+#sheet .af3c button.on{background:rgba(52,196,138,.16);color:#8fe0bd;box-shadow:inset 0 0 0 1.5px rgba(52,196,138,.6);font-weight:600!important}
+#sheet .af3i{display:block;width:100%;height:50px;margin:0 0 12px;padding:0 14px;border-radius:14px;border:0;background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:14.5px;outline:none;box-sizing:border-box}
+#sheet .af3i:focus{box-shadow:inset 0 0 0 1.5px rgba(52,196,138,.6)}
+#sheet .af3n{display:flex;align-items:flex-start;gap:8px;margin:0 2px 16px;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.45)}
+#sheet .af3n .v58i{flex:none;width:15px;height:15px;margin-top:1px}
+#sheet .af3b{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+#sheet .af3b button{height:50px;border-radius:14px;border:0;font:inherit;font-size:15px;cursor:pointer}
+#sheet .af3x{background:rgba(255,255,255,.06);color:rgba(255,255,255,.8)}
+#sheet .af3ok{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#34c48a,#22946a);color:#04261a}
+#sheet .af3ok span{font-weight:600!important}#sheet .af3ok .v58i{width:18px;height:18px}
+#sheet .af3b button:active{transform:scale(.98)}`;document.head.appendChild(st);}
+/* V3LF: «Лид нэмэх» цонх */
+{const st=document.createElement('style');st.textContent=`
+#sheet .lf3g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sheet .lf3c{margin-bottom:16px}
+#sheet .lf3t .lf3c button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;flex:1 1 0}
+#sheet .lf3t .lf3c button small{font-size:10.5px;font-weight:400!important;color:rgba(255,255,255,.45)}
+#sheet .lf3d{width:10px;height:10px;border-radius:50%;margin-bottom:2px}
+#sheet .lf3d.hot{background:#ff7a5c}#sheet .lf3d.warm{background:#f0c46a}#sheet .lf3d.cold{background:#6cb8ff}
+#sheet .af3i.lf3s{appearance:none;-webkit-appearance:none;cursor:pointer;background:rgba(255,255,255,.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff88' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/16px}
+#sheet .af3i.lf3s option{background:#1b2520;color:#fff}`;document.head.appendChild(st);}
+/* V3Q: хурдан үйлдлийн хавтангийн нэр багтана */
+{const st=document.createElement('style');st.textContent=`
+#bd.h8 .h8q>button,#bd.h8 .h8q>a{min-width:0;overflow:hidden;padding:14px 8px 12px!important;gap:10px!important}
+#bd.h8 .h8q>button *,#bd.h8 .h8q>a *{white-space:normal!important}
+#bd.h8 .h8q>button>span:not(.v84ic),#bd.h8 .h8q>a>span:not(.v84ic),#bd.h8 .h8q>button>b,#bd.h8 .h8q>button>small{display:block;max-width:100%;font-size:12.5px!important;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+#bd.h8 .h8q.h8q3>button,#bd.h8 .h8q.h8q3>a{min-height:96px!important}`;document.head.appendChild(st);}
+/* V3GF: «Сарын зорилт» цонх */
+{const st=document.createElement('style');st.textContent=`
+#sheet .gf3c{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:rgba(239,127,174,.1)}
+#sheet .gf3c small{font-size:12px;color:rgba(255,255,255,.6)}#sheet .gf3c b{font-size:15px;font-weight:600!important;color:#f7a9c8}
+#sheet .gf3s{margin:-4px 0 18px}#sheet .gf3s button{flex:0 1 auto;padding:8px 12px;font-size:12.5px}`;document.head.appendChild(st);}
+/* V3W: Ажлын самбарын доод хэсэг — карт, хоосон төлөв */
+{const fxW3=()=>{const bd=$('#bd');if(!bd||!bd.classList.contains('v108')||bd.dataset.w3)return;bd.dataset.w3=1;bd.classList.add('w3');
+  const lbls=[...bd.querySelectorAll(':scope>.lbl')];
+  const wrap=(lb,cls)=>{const c=document.createElement('div');c.className='w3c '+(cls||'');let n=lb.nextElementSibling;const it=[];while(n&&n.matches('button.row')){it.push(n);n=n.nextElementSibling;}if(!it.length)return null;lb.after(c);it.forEach(x=>c.append(x));return c;};
+  const e=bd.querySelector('.v108e');if(e){const s=e.closest('.sec');s.classList.add('w3e');s.innerHTML=`<div class="w3eh"><i><svg class="v58i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></i><div><b>Нэмэх эрх алга</b><small>Та бүх мэдээллийг харах боломжтой</small></div></div>`;const d=bd.querySelector(':scope>.v108x');if(d)s.append(d);}
+  lbls.forEach(lb=>{const t=lb.textContent.trim();
+   if(/^Харах/.test(t)){lb.textContent='Төслүүд';wrap(lb,'w3p');}
+   else if(/^Бүртгэл/.test(t)){const m=t.match(/\((\d+)\)/);lb.innerHTML=`Бүртгэл${m&&+m[1]?` <em class="w3n">${m[1]}</em>`:''}`;const nx=lb.nextElementSibling;
+    if(nx&&nx.matches('.sec')&&nx.querySelector('.note')){nx.className='sec w3z';nx.innerHTML=`<i>${ic58('file')}</i><b>Бүртгэл хоосон</b><small>Даалгавар, захиалга, ирц, гэрээ, төлбөрийн бичлэг энд харагдана</small>`;}else{const c=wrap(lb,'w3l');c&&c.querySelectorAll('.tx b').forEach(b=>b.textContent=b.textContent.replace(/[«»]|\s*ХХК/g,'').replace(/Шижир\s+/,''));}}});
+  const rt=bd.querySelector(':scope>button.row.sm');if(rt){const c=document.createElement('div');c.className='w3c w3r';rt.before(c);c.append(rt);}
+ };
+ const bd=$('#bd');if(bd)new MutationObserver(()=>{const b=$('#bd');if(b&&!b.querySelector(':scope>.mp-h'))delete b.dataset.w3;fxW3();}).observe(bd,{childList:true});
+ {const _s=show;show=function(...a){const b=$('#bd');if(b){delete b.dataset.w3;b.classList.remove('w3');}return _s.apply(this,a);};}
+ const st=document.createElement('style');st.textContent=`
+#bd.w3>.lbl{margin:22px 20px 10px!important;padding:0!important;font-size:11px!important;letter-spacing:.09em;color:rgba(255,255,255,.42)!important;display:flex;align-items:center;gap:8px}
+#bd.w3 .w3n{font-style:normal;font-size:10.5px;letter-spacing:0;padding:1px 7px;border-radius:999px;background:rgba(95,211,160,.16);color:#8fe0bd}
+#bd.w3 .w3c{margin:0 16px;border-radius:20px;background:rgba(255,255,255,.045);overflow:hidden}
+#bd.w3 .w3c>button.row{margin:0!important;border:0!important;border-radius:0!important;background:none!important;padding:12px 14px!important;box-shadow:none!important}
+#bd.w3 .w3c>button.row+button.row{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)!important}
+#bd.w3 .w3c>button.row .av{width:42px!important;height:42px!important;border-radius:13px!important;flex:none;overflow:hidden}
+#bd.w3 .w3c>button.row .tx b{font-size:15px!important;font-weight:600!important}
+#bd.w3 .w3c>button.row .tx small{font-size:12px!important;color:rgba(255,255,255,.45)!important}
+#bd.w3 .w3c>button.row .ar{color:rgba(255,255,255,.3)!important}
+#bd.w3 .w3c>button.row:active{background:rgba(255,255,255,.04)!important}
+#bd.w3 .w3e{margin:0 16px!important;padding:0!important;border:0!important;border-radius:20px!important;background:rgba(255,255,255,.045)!important;overflow:hidden}
+#bd.w3 .w3eh{display:flex;align-items:center;gap:12px;padding:14px}
+#bd.w3 .w3eh>i{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:rgba(255,255,255,.55)}
+#bd.w3 .w3eh>i .v58i{width:19px;height:19px}
+#bd.w3 .w3eh b{display:block;font-size:14.5px;font-weight:600!important;color:#fff}
+#bd.w3 .w3eh small{display:block;margin-top:2px;font-size:12px;color:rgba(255,255,255,.45)}
+#bd.w3 .w3e .v108x{margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+#bd.w3 .w3e .v108x summary{padding:12px 14px!important}
+#bd.w3 .w3z{margin:0 16px!important;padding:22px 20px!important;border:0!important;border-radius:20px!important;background:rgba(255,255,255,.03)!important;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+#bd.w3 .w3z>i{width:44px;height:44px;margin-bottom:6px;border-radius:14px;display:grid;place-items:center;background:rgba(95,211,160,.12);color:#5fd3a0}
+#bd.w3 .w3z>i .v58i{width:21px;height:21px}
+#bd.w3 .w3z b{font-size:14.5px;font-weight:600!important;color:#fff}
+#bd.w3 .w3z small{max-width:250px;font-size:12px;line-height:1.45;color:rgba(255,255,255,.45)}
+#bd.w3>.gap{height:14px!important}
+#bd.w3 .w3l>button.row .tx{min-width:0}#bd.w3 .w3l>button.row .tx b,#bd.w3 .w3l>button.row .tx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bd.w3 .w3l>button.row .tm{font-size:11.5px;color:rgba(255,255,255,.4)}
+#bd.w3 .w3r>button.row .av{width:36px!important;height:36px!important;border-radius:11px!important}`;document.head.appendChild(st);}
+/* V3PR: профайлын үүргийн шошго нэг мөрөнд */
+{const st=document.createElement('style');st.textContent=`
+#bd .v3737c{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px!important;min-width:0}
+#bd .v3737c>*{white-space:nowrap!important;flex:none}
+#bd .v3737c>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0;line-height:1.2!important}`;document.head.appendChild(st);}
+{const fxPR=()=>{document.querySelectorAll('#bd .v3737c>span').forEach(s=>{if(/^Айл ·/.test(s.textContent))s.textContent='Оршин суугч';});};const bd=$('#bd');if(bd)new MutationObserver(fxPR).observe(bd,{childList:true,subtree:true});fxPR();}
+/* V3QR: «Миний QR» хуудас */
+{const _q=R.myqr;R.myqr=(...a)=>{_q(...a);const bd=$('#bd'),s=bd&&bd.querySelector(':scope>.sec');if(!s||s.dataset.q3)return;s.dataset.q3=1;
+ const svg=s.querySelector('svg,.qr,img,table,div:not(.note)');const qh=svg?svg.outerHTML:qr();
+ const rl=ST.role==='guest'?'Зочин':isAil()?AILV[AL()].n:ROLES[ST.role].n,nm=myName(),id=typeof id3736==='function'?id3736():'';
+ const SV=d=>`<svg class="v58i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+ s.className='sec q3';s.removeAttribute('style');
+ s.innerHTML=`<div class="q3h"><span class="q3a">${SV('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>')}</span><div><b>${esc(nm)}</b><small>${esc(rl===nm?(isAil()?'Оршин суугч':isStaff()?'Цонжин ажилтан':'Цонжин апп'):rl)}${id?' · '+id:''}</small></div></div>
+ <div class="q3b"><div class="q3q">${qh}<span class="q3l">Ц</span></div></div>
+ <p class="q3t">Хаалга, үзлэг, харилцагч нэмэхэд энэ кодыг уншуулна</p>
+ <div class="q3x"><button onclick="toast('Зургийн санд хадгаллаа (загвар)')">${SV('<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>')}<span>Хадгалах</span></button><button onclick="toast('Хуваалцах холбоос хуулагдлаа (загвар)')">${SV('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>')}<span>Хуваалцах</span></button><button onclick="toast('QR шинэчлэгдлээ (загвар)')">${SV('<path d="M20 11a8 8 0 0 0-14.9-3.9M4 4v4h4M4 13a8 8 0 0 0 14.9 3.9M20 20v-4h-4"/>')}<span>Шинэчлэх</span></button></div>`;};}
+{const st=document.createElement('style');st.textContent=`
+#bd .sec.q3{margin:18px 16px!important;padding:20px 18px 16px!important;border:0!important;border-radius:24px!important;background:linear-gradient(90deg,#0a3d2a,#14935a)!important;text-align:left!important;box-shadow:0 14px 30px -18px rgba(10,61,42,.9)}
+#bd .q3h{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+#bd .q3a{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff}
+#bd .q3a .v58i{width:22px;height:22px}
+#bd .q3h b{display:block;font-size:17px;font-weight:600!important;color:#fff}
+#bd .q3h small{display:block;margin-top:2px;font-size:12px;color:rgba(255,255,255,.7)}
+#bd .q3b{display:grid;place-items:center;padding:18px;border-radius:20px;background:#fff}
+#bd .q3q{position:relative;width:220px;max-width:100%;aspect-ratio:1;line-height:0}
+#bd .q3q>*:not(.q3l){width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important}
+#bd .q3l{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#14935a;color:#fff;font-size:20px;line-height:1;font-weight:700!important;box-shadow:0 0 0 5px #fff}
+#bd .q3t{margin:14px 6px 16px;font-size:12.5px;line-height:1.45;text-align:center;color:rgba(255,255,255,.8)}
+#bd .q3x{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#bd .q3x button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border:0;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:12px;cursor:pointer}
+#bd .q3x button .v58i{width:20px;height:20px}
+#bd .q3x button:active{background:rgba(255,255,255,.2)}`;document.head.appendChild(st);}
+/* V3RL: Reel — SVG дүрс, цэвэр доод хэсэг */
+{const SV=(d,f)=>`<svg class="v58i" viewBox="0 0 24 24" fill="${f||'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+ const HEART='<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>';
+ const _r=R.reels;R.reels=(...a)=>{_r(...a);const rl=$('#bd .v57rl');if(!rl||rl.dataset.r3)return;rl.dataset.r3=1;rl.classList.add('r3');
+  const N=REELS.length,k=ri%N;
+  const nx=rl.querySelector('.nx');if(nx)nx.innerHTML=`<span>${k+1}/${N}</span>${SV('<path d="m9 6 6 6-6 6"/>')}`;
+  const sd=rl.querySelectorAll('.side button');
+  if(sd[0]){const on=!!ST.likes['r'+k];sd[0].classList.toggle('on',on);sd[0].innerHTML=`<i>${SV(HEART,on?'currentColor':'none')}</i><span>${on?'Таалагдсан':'Таалагдлаа'}</span>`;}
+  if(sd[1])sd[1].innerHTML=`<i>${SV('<path d="M4 5h16v11H9l-5 4z"/>')}</i><span>Асуух</span>`;
+  if(sd[2])sd[2].innerHTML=`<i>${SV('<path d="M7 17 17 7M9 7h8v8"/>')}</i><span>Хуваалцах</span>`;
+  const ct=rl.querySelectorAll('.ctas .cta');
+  if(ct[0])ct[0].innerHTML=`${SV('<path d="M20 6 9 17l-5-5"/>')}<span>Сонирхож байна</span>`;
+  if(ct[1])ct[1].innerHTML=`<span>Дэлгэрэнгүй</span>${SV('<path d="m9 6 6 6-6 6"/>')}`;};
+ const st=document.createElement('style');st.textContent=`
+.ph .v57rl.r3 .sh{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 42%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.94) 100%)!important}
+.ph .v57rl.r3 .dots i{height:2.5px}
+.ph .v57rl.r3 .nx{display:flex;align-items:center;gap:4px;padding:6px 8px 6px 12px!important;font-size:12px!important}
+.ph .v57rl.r3 .nx .v58i{width:15px;height:15px}
+.ph .v57rl.r3 .side{right:12px!important;bottom:150px!important;gap:14px!important}
+.ph .v57rl.r3 .side button{display:flex;flex-direction:column;align-items:center;gap:5px!important;border:0;background:none;padding:0;font-size:10.5px!important;color:rgba(255,255,255,.9);cursor:pointer}
+.ph .v57rl.r3 .side i{width:42px!important;height:42px!important;background:rgba(255,255,255,.14)!important;border:0!important;color:#fff;font-size:0!important}
+.ph .v57rl.r3 .side i .v58i{width:20px;height:20px}
+.ph .v57rl.r3 .side button.on i{background:rgba(255,92,122,.22)!important;color:#ff5c7a}
+.ph .v57rl.r3 .inf{right:70px!important;bottom:86px!important}
+.ph .v57rl.r3 .who{margin-bottom:8px!important}
+.ph .v57rl.r3 .who .av{width:26px!important;height:26px!important}
+.ph .v57rl.r3 .who b{font-size:13px!important;opacity:.9}
+.ph .v57rl.r3 h2{font-size:23px!important;line-height:1.2!important;margin-bottom:6px!important;font-weight:600!important}
+.ph .v57rl.r3 .inf p{font-size:13px!important;opacity:.75!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ph .v57rl.r3 .ctas{bottom:20px!important;gap:8px!important}
+.ph .v57rl.r3 .cta{display:flex;align-items:center;justify-content:center;gap:7px;height:48px!important;border-radius:16px!important;font-size:14.5px!important}
+.ph .v57rl.r3 .cta span{font-weight:600!important}
+.ph .v57rl.r3 .cta .v58i{width:18px;height:18px;flex:none}
+.ph .v57rl.r3 .cta:not(.g){background:linear-gradient(135deg,#34c48a,#22946a)!important;color:#04261a!important}
+.ph .v57rl.r3 .cta.g{background:rgba(255,255,255,.14)!important;border:0!important;color:#fff!important}`;document.head.appendChild(st);}
+/* V3MP: мини-програмын «⋯» цэс */
+{const st=document.createElement('style');st.textContent=`
+#sheet h3.cm3h .mp3s{display:block;margin-top:3px;font-size:12.5px;font-weight:400!important;color:rgba(255,255,255,.45)}
+#sheet .mp3x{display:block;width:100%;height:50px;margin-top:10px;border:0;border-radius:16px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);font:inherit;font-size:15px;cursor:pointer}
+#sheet .mp3x:active{background:rgba(255,255,255,.1)}`;document.head.appendChild(st);}
+/* V3NB: ирж буй мэдэгдлийн баннер */
+pushBanner=function(n){let w=$('#v34push');if(!w){w=document.createElement('div');w.id='v34push';$('#ph').appendChild(w);}
+ const at=n.go?(n.go.startsWith('tab2:')?`data-tab2="${n.go.slice(5)}"`:`data-go="${n.go}"`):'';const t=String(n.t||''),ix=t.indexOf(':'),cat=ix>0&&ix<28?t.slice(0,ix).trim():'',ttl=ix>0&&ix<28?t.slice(ix+1).trim():t;
+ w.className='nb3';w.innerHTML=`<button ${at} data-ntid="${n.id}"><div class="nb3h"><span class="nb3a">Ц</span><span class="nb3n">Цонжин${cat?' · '+esc(cat):''}</span><em>одоо</em></div><div class="nb3m"><span class="nb3i">${n.i||''}</span><div><b>${esc(ttl)}</b>${n.s?`<small>${esc(n.s)}</small>`:''}</div></div></button>`;
+ w.classList.remove('on');void w.offsetWidth;w.classList.add('on');beep('recv');clearTimeout(pushBanner.h);pushBanner.h=setTimeout(()=>w.classList.remove('on'),4200);
+ if(!w.dataset.sw){w.dataset.sw=1;let y0=null;w.addEventListener('pointerdown',e=>{y0=e.clientY;});w.addEventListener('pointermove',e=>{if(y0!=null&&e.clientY-y0<-18){w.classList.remove('on');y0=null;}});w.addEventListener('pointerup',()=>{y0=null;});}};
+{const st=document.createElement('style');st.textContent=`
+#v34push.nb3{left:10px!important;right:10px!important;top:34px!important}
+#v34push.nb3 button{display:block!important;width:100%;padding:10px 12px 12px!important;border:0!important;border-radius:20px!important;background:rgba(28,36,32,.88)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 32px -8px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.07)!important;color:#fff;text-align:left}
+#v34push.nb3 .nb3h{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+#v34push.nb3 .nb3a{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;background:linear-gradient(135deg,#34c48a,#14935a);color:#fff;font-size:10.5px!important;line-height:1;font-weight:700!important}
+#v34push.nb3 .nb3n{flex:1;min-width:0;font-size:11.5px!important;letter-spacing:.02em;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v34push.nb3 em{font-size:11px!important;color:rgba(255,255,255,.45)!important}
+#v34push.nb3 .nb3m{display:flex;align-items:center;gap:11px}
+#v34push.nb3 .nb3i{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:19px!important;line-height:1}
+#v34push.nb3 .nb3m>div{flex:1;min-width:0}
+#v34push.nb3 b{display:block;font-size:14px!important;line-height:1.3!important;font-weight:600!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#v34push.nb3 small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:12.5px!important;line-height:1.35;color:rgba(255,255,255,.62)!important}
+#v34push.nb3 .nb3g{display:block;width:36px;height:4px;margin:-9px auto 0;position:relative;border-radius:2px;background:rgba(255,255,255,.22);pointer-events:none}`;document.head.appendChild(st);}
+/* V3PX: Үнэ, тооцоо — зөөлөн, хүрээгүй */
+{const st=document.createElement('style');st.textContent=`
+.v63 .v63s{gap:6px!important;margin-bottom:6px!important}
+.v63 .v63s button{min-width:0;padding:12px 4px 10px!important;gap:4px!important;border:0!important;border-radius:16px!important;background:rgba(255,255,255,.045)!important}
+.v63 .v63s button.on{background:rgba(34,181,115,.14)!important;box-shadow:inset 0 0 0 1.5px rgba(52,196,138,.75)}
+.v63 .v63s button span .lg{width:28px!important;height:28px!important;border-radius:8px}
+.v63 .v63s b{max-width:100%;font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.v63 .v63s small{font-size:10.5px!important;white-space:nowrap}
+.v63 .v63s small.so3{padding:1px 6px;border-radius:6px;background:rgba(232,163,90,.16);color:#e8a35a!important}
+.v63 .v63h{margin:18px 4px 8px!important;font-size:11px!important;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45)!important;font-weight:500!important}
+.v63 .v63l{gap:0!important;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.045)}
+.v63 .v63o{min-height:62px!important;padding:11px 14px!important;border:0!important;border-radius:0!important;background:none!important}
+.v63 .v63o+.v63o{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.v63 .v63o.on{background:rgba(34,181,115,.12)!important}
+.v63 .v63r{width:20px!important;height:20px!important;border:2px solid rgba(255,255,255,.25)!important}
+.v63 .v63o.on .v63r{border:0!important;background:#22b573;box-shadow:inset 0 0 0 6px #22b573,inset 0 0 0 20px #fff!important;background:#fff}
+.v63 .v63o.on .v63r{box-shadow:inset 0 0 0 6px #22b573!important;background:#fff!important}
+.v63 .v63n b{font-size:14.5px!important}
+.v63 .v63p{font-size:15px!important}
+.v63 .v63z button{border:0!important;background:rgba(255,255,255,.045)!important;border-radius:12px!important}
+.v63 .v63z button.on{background:rgba(34,181,115,.14)!important;box-shadow:inset 0 0 0 1.5px rgba(52,196,138,.75)}
+.v63 .v63t{margin-top:14px!important;border:0!important;border-radius:20px!important;background:linear-gradient(90deg,#0a3d2a,#14935a)!important;padding:16px!important}
+.v63 .v63th,.v63 .v63th small,.v63 .v63tv small{color:rgba(255,255,255,.72)!important}
+.v63 .v63k{gap:6px!important;margin-top:12px!important;background:none!important;border-radius:0!important}
+.v63 .v63k>div{align-items:center;text-align:center;gap:4px!important;padding:10px 6px!important;border:0!important;border-radius:14px;background:rgba(0,0,0,.18)!important}
+.v63 .v63k small{font-size:10.5px!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:rgba(255,255,255,.6)!important}
+.v63 .v63k b{font-size:15px!important;max-width:100%}
+.v63.v3715{border:0!important;background:rgba(255,255,255,.025)!important}
+.v63 .v63a .btn:not(.l){background:#fff!important;color:#0a3d2a!important;border:0!important;box-shadow:none!important;font-weight:600!important}
+.v63 .v63a .btn:not(.l) svg{color:#14935a}
+.v63 .v63a .btn.l{background:rgba(255,255,255,.14)!important;border:0!important;color:#fff!important}
+.v63 .v63g{border:0!important;border-radius:18px!important;background:rgba(232,179,76,.09)!important}`;document.head.appendChild(st);}
+/* V3GC: бэлгийн хэсэг — зурагтай, автоматаар солигддог сурталчилгаа */
+{const G3={house:[['zakh','Зах 40 м² талбай','84 сая ₮-ийн талбай бэлгээр'],['school','2 хүүхэд сургуульд','Кибер Боардинг сургууль үнэгүй'],['kg','Цэцэрлэг','Хотхон дотор, алхах зайд үнэгүй']],zakh:[['zakh','Зах 40 м² талбай','Сингл хаус авбал 84 сая ₮-ийн талбай бэлгээр']]};
+ const _h=c15html;c15html=function(){let s=_h.apply(this,arguments);const L=G3[ST.c15&&ST.c15.i];if(!L)return s;
+  const im=k=>(typeof IMG376==='object'&&(IMG376[k]||IMG376.city))||'';
+  const car=`<div class="g3c"><div class="g3t">${L.map(([k,t,d],i)=>`<div class="g3s" style="background-image:url(${im(k)})"><span class="g3b">Үнэгүй${L.length>1?` · ${i+1}/${L.length}`:''}</span><div class="g3x"><small>Сингл хаус авбал</small><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>${L.length>1?`<div class="g3d">${L.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>`;
+  return s.replace(/<div class="v63g">[\s\S]*?<\/div>/,car);};
+ const sync=t=>{const c=t.closest('.g3c'),i=Math.round(t.scrollLeft/t.clientWidth);c.querySelectorAll('.g3d i').forEach((d,j)=>d.classList.toggle('on',j===i));};
+ document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('g3t'))sync(t);},true);
+ document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.g3c');if(c)c.dataset.hold=Date.now();},true);
+ setInterval(()=>{document.querySelectorAll('.g3c').forEach(c=>{if(c.dataset.hold&&Date.now()-c.dataset.hold<6000)return;const t=c.querySelector('.g3t'),n=t.children.length;if(n<2||!t.clientWidth)return;const i=Math.round(t.scrollLeft/t.clientWidth),nx=(i+1)%n;t.scrollTo({left:nx*t.clientWidth,behavior:nx?'smooth':'auto'});});},3500);
+ const st=document.createElement('style');st.textContent=`
+.g3c{position:relative;margin-top:14px;border-radius:20px;overflow:hidden;background:#111}
+.g3t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.g3t::-webkit-scrollbar{display:none}
+.g3s{position:relative;flex:0 0 100%;height:150px;scroll-snap-align:start;background:#1b1f1d center/cover no-repeat}
+.g3s::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78) 0,rgba(0,0,0,.45) 55%,rgba(0,0,0,.1) 100%)}
+.g3b{position:absolute;top:12px;left:12px;z-index:2;padding:4px 9px;border-radius:999px;background:#e8b34c;color:#2a1c04;font-size:11px;font-weight:600!important}
+.g3x{position:absolute;left:14px;right:40%;bottom:14px;z-index:2;color:#fff}
+.g3x small{display:block;font-size:11px;color:rgba(255,255,255,.7)}
+.g3x b{display:block;margin:2px 0 3px;font-size:18px;line-height:1.2;font-weight:600!important}
+.g3x p{margin:0;font-size:12px;line-height:1.35;color:rgba(255,255,255,.75)}
+.g3d{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;gap:4px}
+.g3d i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.4);transition:width .25s}
+.g3d i.on{width:16px;background:#fff}`;document.head.appendChild(st);}
+/* V3NW: Хотын мэдээ — зурагтай карт */
+{const IM={y:'kg',z:'zakh',r:'resort',s:'house',h:'house',t:'town',c:'school',k:'kg'},TG={y:['Цэцэрлэг','#ef7fae'],z:['Зах','#ff8a7a'],r:['Ресорт','#e8b34c'],s:['Хаус','#5fb8e8'],h:['Хаус','#5fb8e8'],c:['Сургууль','#b494e8'],k:['Цэцэрлэг','#ef7fae']};
+ const fxN3=()=>{const bd=$('#bd');if(!bd||bd.querySelector('.n3w'))return;const hd=[...bd.querySelectorAll(':scope>.v376sh')].find(e=>/Хотын мэдээ/.test(e.textContent));if(!hd)return;
+  const rows=[];let n=hd.nextElementSibling;while(n&&n.matches('button.row')){rows.push(n);n=n.nextElementSibling;}if(!rows.length)return;
+  const im=k=>(typeof IMG376==='object'&&(IMG376[k]||IMG376.city))||'';
+  const it=rows.map(r=>{const av=r.querySelector('.av'),c=[...(av?.classList||[])].find(x=>x.length===1)||'',sm=r.querySelector('.tx small')?.textContent||'',dt=(sm.match(/\d{4}-(\d{2})-(\d{2})/)||[]),src=sm.split(' · ').slice(1).join(' · ');
+   const at=[...r.attributes].filter(a=>a.name.startsWith('data-')).map(a=>`${a.name}="${a.value}"`).join(' ');
+   return{c,at,t:(r.querySelector('.tx b')?.textContent||'').replace(/\s*🎉/g,'').trim(),d:dt[1]?dt[1]+'.'+dt[2]:'',src,lg:av?.innerHTML||'',img:im(IM[c]||'city'),tg:TG[c]||['Хот','#5fd3a0']};});
+  const w=document.createElement('div');w.className='n3w';
+  const f=it[0];
+  w.innerHTML=`<button class="n3f" ${f.at}><span class="n3i" style="background-image:url(${f.img})"></span><span class="n3fb"><em style="--c:${f.tg[1]}">${f.tg[0]}</em><b>${esc(f.t)}</b><small><span class="n3l">${f.lg}</span>${esc(f.src)}${f.d?' · '+f.d:''}</small></span></button>`+
+   (it.length>1?`<div class="n3l2">${it.slice(1).map(x=>`<button class="n3r" ${x.at}><span class="n3t" style="background-image:url(${x.img})"></span><span class="n3rb"><b>${esc(x.t)}</b><small><em style="--c:${x.tg[1]}">${x.tg[0]}</em>${x.d}</small></span></button>`).join('')}</div>`:'');
+  rows[0].before(w);rows.forEach(r=>r.remove());
+  const nt=bd.querySelector(':scope>.v378n');if(nt)nt.classList.add('n3note');};
+ const bd=$('#bd');if(bd)new MutationObserver(fxN3).observe(bd,{childList:true});
+ const st=document.createElement('style');st.textContent=`
+#bd .n3w{margin:0 16px}
+#bd .n3f{display:block;width:100%;padding:0;border:0;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.045);color:#fff;font:inherit;text-align:left;cursor:pointer}
+#bd .n3f .n3i{display:block;height:150px;background:#1b1f1d center/cover no-repeat}
+#bd .n3fb{display:block;padding:12px 14px 14px}
+#bd .n3w em{display:inline-block;font-style:normal;font-size:10.5px;font-weight:600!important;padding:2px 8px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+#bd .n3fb b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:8px 0 8px;font-size:15.5px;line-height:1.35;font-weight:600!important}
+#bd .n3fb small{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(255,255,255,.5)}
+#bd .n3l{width:20px;height:20px;flex:none;border-radius:6px;overflow:hidden;display:grid;place-items:center;background:#fff}
+#bd .n3l img{width:100%!important;height:100%!important;object-fit:cover}
+#bd .n3l2{margin-top:8px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.045)}
+#bd .n3r{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer}
+#bd .n3r+.n3r{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+#bd .n3t{width:64px;height:64px;flex:none;border-radius:14px;background:#1b1f1d center/cover no-repeat}
+#bd .n3rb{flex:1;min-width:0}
+#bd .n3rb b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;font-weight:600!important}
+#bd .n3rb small{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11.5px;color:rgba(255,255,255,.45)}
+#bd .n3f:active,#bd .n3r:active{opacity:.85}
+#bd .sec.n3note{margin:12px 16px 0!important;padding:0 4px!important;border:0!important;background:none!important}
+#bd .sec.n3note .note{font-size:11px!important;text-align:center;color:rgba(255,255,255,.35)!important}`;document.head.appendChild(st);}
+/* V3TS: доод мэдэгдэл (toast) — дүрстэй, цэвэр */
+{const SV=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+ const K={ok:['#34c48a',SV('<path d="M20 6 9 17l-5-5"/>')],lock:['#e8a35a',SV('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')],err:['#ff7a6a',SV('<path d="M12 8v5M12 16.5h.01"/>')],info:['#7ab0ff',SV('<path d="M12 11v5M12 7.5h.01"/>')],like:['#ff5c7a',SV('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>')]};
+ toast=function(t,ms=2000){const e=$('#toast');if(!e)return;let s=String(t??'');
+  const kind=/^🔒|зөвхөн|эрхгүй/i.test(s)?'lock':/^(⚠|❌)|алдаа|олдсонгүй|боломжгүй/i.test(s)?'err':/^(♡|❤)|Таалагд/.test(s)?'like':/^(✅|✓|✔|🎁|🎯)|лээ|лаа|лоо|лөө|гдсэн|хадгал|илгээ|хуулагд|нэмэгд|бүртгэ/i.test(s)?'ok':'info';
+  s=s.replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\u20E3✓✔♡]+/gu,'').replace(/\s{2,}/g,' ').replace(/^[\s·:,-]+|[\s·:,-]+$/g,'');
+  const [c,ic]=K[kind];e.className='toast t3';e.style.setProperty('--c',c);e.innerHTML=`<i>${ic}</i><span>${esc(s)}</span>`;
+  e.classList.remove('on');void e.offsetWidth;e.style.display='flex';e.classList.add('on');clearTimeout(toast.h);clearTimeout(toast.h2);
+  toast.h=setTimeout(()=>{e.classList.remove('on');toast.h2=setTimeout(()=>e.style.display='none',250);},Math.max(ms,s.length>40?2800:ms));};
+ const st=document.createElement('style');st.textContent=`
+.toast.t3{display:none;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 40px);bottom:92px!important;padding:10px 16px 10px 10px!important;border-radius:16px!important;background:rgba(24,32,28,.92)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 12px 30px -8px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)!important;text-align:left!important;font-size:13.5px!important;line-height:1.35;color:#fff;z-index:70}
+.toast.t3 i{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
+.toast.t3 i svg{width:15px;height:15px}
+.toast.t3 span{min-width:0}`;document.head.appendChild(st);}
+/* V3PL: «Оруулах» товч → зөвхөн + */
+{const st=document.createElement('style');st.textContent=`
+#bd .utb td.v82c,#bd .utb tr.v82r>th{vertical-align:middle!important;padding-top:8px!important;padding-bottom:8px!important}
+#bd .utb td.v82c{text-align:right!important;padding-right:14px!important}
+#bd .utb .v82b{display:inline-grid!important;place-items:center;width:28px!important;height:28px!important;min-height:0!important;padding:0!important;margin:0!important;gap:0!important;border:0!important;border-radius:9px!important;background:rgba(63,191,138,.14)!important;color:#5fd3a0!important;vertical-align:middle}
+#bd .utb .v82b .v58i{width:15px!important;height:15px!important}
+#bd .utb .v82b:active{background:rgba(63,191,138,.28)!important}`;document.head.appendChild(st);}
+/* V3CP: чатын «+» самбар — SVG дүрс */
+{const st=document.createElement('style');st.textContent=`
+.plus.p3{gap:14px 2px!important;padding:16px 6px 18px!important}
+.plus.p3>button{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;font-size:11.5px!important;color:rgba(255,255,255,.72)!important;line-height:1.25;text-align:center;letter-spacing:-.01em}
+.plus.p3>button>i{width:54px!important;height:54px!important;border:0!important;border-radius:16px!important;display:grid!important;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent)!important;color:var(--c)!important;font-size:0!important;font-style:normal}
+.plus.p3>button>i svg{width:24px;height:24px}
+.plus.p3>button:active>i{background:color-mix(in srgb,var(--c) 26%,transparent)!important}`;document.head.appendChild(st);}
 setTab('chats');
 }
 </script>
