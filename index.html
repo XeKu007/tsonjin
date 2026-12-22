@@ -8067,6 +8067,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nf57]');if
 .v63src{margin:8px 0 0;font-size:10.5px;color:var(--mute);opacity:.7;text-align:center}
 .v59w .v63s{display:none!important}`;document.head.appendChild(st);}
 
+/* ===== V37.64: нүүрэнд дараалсан мөрүүдийг (Хотын мэдээ г.м.) дээрх картуудтай ижил зайтай нэг картад багцлах ===== */
+{const _h=R.home;R.home=function(...a){const r=_h.apply(this,a);$('#bd')?.classList.add('v3764h');return r;};
+ const _st=setTab;setTab=function(...a){$('#bd')?.classList.remove('v3764h');return _st.apply(this,a);};
+ const _sw=show;show=function(...a){$('#bd')?.classList.remove('v3764h');return _sw.apply(this,a);};
+ const st=document.createElement('style');st.textContent=`
+#bd.v3764h>button.row{margin-left:10px!important;margin-right:10px!important;width:auto!important;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+#bd.v3764h>:not(button.row)+button.row{border-top:1px solid var(--line);border-radius:14px 14px 0 0}
+#bd.v3764h>button.row+button.row{border-top:1px solid var(--line)}
+#bd.v3764h>button.row:not(:has(+button.row)){border-bottom:1px solid var(--line);border-radius:0 0 14px 14px;margin-bottom:12px}
+#bd.v3764h>:not(button.row)+button.row:not(:has(+button.row)){border-radius:14px}`;document.head.appendChild(st);}
+
 /* ===== V37.61: чатын «Илгээх» — бичгийн оронд дугуй, сум icon-той товч ===== */
 {const SND61='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 4.6a1 1 0 0 1 1.38-1.2l14.6 7.7a1 1 0 0 1 0 1.8l-14.6 7.7a1 1 0 0 1-1.38-1.2L7 12z" fill="currentColor"/></svg>';
  const fx61=()=>{const b=$('#sendb');if(b&&!b.querySelector('svg')){b.innerHTML=SND61;b.setAttribute('aria-label','Илгээх');b.title='Илгээх';}};
