@@ -8005,8 +8005,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nf57]');if
   const tots=c.o.map(x=>x[5]==null?null:x[5]*k).filter(x=>x!=null),mn=Math.min(...tots),mx=Math.max(...tots);
   let[,nm,up,mon,n,tot]=o;if(c.m2){up=up==null?null:up*k;tot=tot==null?null:tot*k;}
   const sv=tot!=null&&mx-tot>0.001?mx-tot:0;
-  const det=[];if(mon)det.push(`Эхэнд <b>${f63(up)} сая</b> + сар бүр <b>${f63(mon)} сая</b> × ${n}`);else if(up!=null&&up!==tot)det.push(`Эхэнд <b>${f63(up)} сая</b>, үлдсэнийг банкны зээлээр`);
-  if(sv)det.push(`<span class="ok">${f63(sv)} сая хэмнэнэ</span>`);
+  const cells=mon?[['Эхэнд',f63(up)+' сая'],['Сар бүр',f63(mon)+' сая'],['Хугацаа',n+' сар']]:(up!=null&&up!==tot)?[['Эхэнд',f63(up)+' сая'],['Банкны зээл',f63(tot-up)+' сая']]:[];
+  const det=[];if(sv)det.push(`<span class="ok">✓ ${f63(sv)} сая хэмнэнэ</span>`);
   return`<div class="v3715 v3716 v63">
   <div class="v3716s v63s">${ORD15.map(kk=>{const x=C15[kk],b=x.o[0];return`<button type="button" data-c37="c15i:${kk}" class="${kk===S.i?'on':''}"><span>${L(x.lg)}</span><b>${x.n}</b><small>${b[5]}${x.m2?' сая/м²':' сая'}</small>${x.sold?'<i class="so">Зарагдсан</i>':''}</button>`;}).join('')}</div>
   ${c.m2?`<div class="v63h">Талбайн хэмжээ</div><div class="v63z">${[20,40,60,80].map(z=>`<button type="button" data-c37="c15s:${z}" class="${z===k?'on':''}">${z} м²</button>`).join('')}</div>`:''}
@@ -8014,6 +8014,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nf57]');if
   <div class="v63l">${c.o.map(x=>opt63(c,x,k,x[0]===S.m,tots.length>1&&x[5]!=null&&Math.abs(x[5]*k-mn)<0.001&&mn<mx)).join('')}</div>
   <div class="v63t"><div class="v63th"><span>${c.n}${c.m2?` · ${k} м²`:''} · ${nm}</span><small>${SZ3719[S.i]||''}</small></div>
    <div class="v63tv"><small>Нийт үнэ</small><strong>${tot==null?'Үнэлгээгээр':f63(tot)+'<i> сая ₮</i>'}</strong></div>
+   ${cells.length?`<div class="v63k" style="grid-template-columns:repeat(${cells.length},1fr)">${cells.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>`:''}
    ${det.length?`<p>${det.join(' · ')}</p>`:''}
    ${c.sold?'<p class="so">Бүгд зарагдсан — дахин худалдах нэгжийг лавлана уу</p>':''}
    <div class="v63a"><button class="btn" data-act="c15req">${SN63}Борлуулагчид илгээх</button><a class="btn l" href="tel:${c.tel.replace('-','')}" aria-label="Залгах ${c.tel}">${PH63}</a></div></div>
@@ -8051,6 +8052,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nf57]');if
 .v63tv strong{font-size:28px;line-height:1.1;font-weight:700!important;color:#fff}
 .v63tv strong i{font-style:normal;font-size:14px;font-weight:500;color:#b8cabf}
 .v63t p{margin:6px 0 0;font-size:12.5px;color:#b8cabf;line-height:1.45}.v63t p b{color:#fff;font-weight:600}.v63t p .ok{color:#5fe0a2}.v63t p.so{color:#e8a35a}
+.v63k{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:10px;border-radius:12px;background:rgba(0,0,0,.22)}
+.v63k>div{display:flex;flex-direction:column;gap:3px;padding:9px 10px;min-width:0}
+.v63k>div+div{border-left:1px solid rgba(255,255,255,.08)}
+.v63k small{display:block;font-size:11px;color:var(--mute);text-transform:none!important;letter-spacing:0!important}
+.v63k b{display:block;font-size:15px;font-weight:600!important;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .v63a{display:flex;gap:8px;margin-top:12px}
 .v63a .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin:0}
 .v63a .btn:first-child{flex:1;font-size:15px;background:#22b573;color:#fff;border:0}
