@@ -1492,6 +1492,32 @@ aside.side h1,aside.side h2,aside.side b,aside.side .tag{font-weight:500}
 /* ---------- ирцийн календарийн амралтын өдрийн тоо (r12): 2.5 → 3.4 тодрол ---------- */
 .ph .v37cal.kd button.h,.ph .v37cal.kd button.n{color:#66756d}
 </style>
+<style>
+.v100so{background:rgba(255,105,95,.28)!important;color:#ffd6d2!important}
+.v100w{display:flex;gap:11px;align-items:flex-start;margin:0 12px 16px;padding:12px 14px;border-radius:16px;background:rgba(242,193,78,.1);color:#f2c14e}
+.v100w i{flex:none;display:flex;margin-top:1px}.v100w i svg{width:20px;height:20px}
+.v100w span{font-size:12px;line-height:1.5;color:#d9cfae}.v100w span b{display:block;font-size:13.5px;color:#f6d27a;margin-bottom:2px}
+.ph .v100o{margin-top:0!important}
+.v100r{display:flex;flex-direction:column;gap:14px}
+.v100gh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.v100gh b{font-size:13.5px;color:#fff}.v100gh small{font-size:11px;color:var(--mute)}
+.v100gl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.v100gl span{padding:10px 12px;border-radius:12px;background:#0d1411}
+.v100gl b{display:block;font-size:13px;font-weight:600;color:#fff;letter-spacing:.02em}
+.v100gl small{font-size:10.5px;color:var(--mute)}
+.v100p{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.v100p svg{width:18px;height:18px}
+</style>
+<style>
+.ph .sec.v109{position:relative;overflow:hidden;display:flex!important;flex-direction:column;align-items:center;text-align:center;padding:26px 18px 20px!important;border:1px solid rgba(95,211,160,.22)!important;border-radius:22px!important;background:radial-gradient(120% 90% at 50% 0%,rgba(47,208,129,.22),rgba(20,30,25,.9) 60%)!important}
+.ph .sec.v109 .v109c{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#2fd081,#139456);box-shadow:0 0 0 8px rgba(47,208,129,.12),0 12px 28px -10px rgba(34,179,108,.9);margin-bottom:14px;animation:v109p .5s cubic-bezier(.3,1.5,.6,1) both}
+.ph .sec.v109 .v109c svg{width:32px;height:32px}
+.ph .sec.v109 small{font-size:10.5px!important;letter-spacing:.16em;color:#7fe0a8!important;font-weight:600}
+.ph .sec.v109 b{display:block;margin:4px 0 2px;font-size:20px!important;font-weight:700;color:#fff!important}
+.ph .sec.v109 p{margin:0!important;font-size:13px!important;color:rgba(255,255,255,.6)!important}
+.ph .sec.v109 .v109n{margin-top:14px;padding:5px 12px;border-radius:999px;background:rgba(47,208,129,.14);color:#7fe0a8;font-size:12px;font-weight:600;text-decoration:none}
+@keyframes v109p{from{transform:scale(.6);opacity:0}}
+</style>
 </head>
 <body>
 <div class="ph" id="ph">
@@ -1787,9 +1813,7 @@ MP.resort=()=>['Цонжин Ресорт',`<div class="v43"><div class="v43h" s
 MP.single=()=>['Сингл хаус',`<div class="v43 v45"><div class="v43h" style="--hi:url(${(typeof IMG376==='object'&&IMG376.house)||''})"><div class="v43ht"><span class="v43lg">${L('house')}</span><div><small>Бөртэ хотхон</small><h2>Сингл хаус</h2></div></div><div class="v43tg"><span>54 айл</span><span>A+ эрчим хүч</span><span>Нарны панел</span></div></div><div class="v43kp"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg></i><b>54</b><span>айл</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h5V4M15 20v-6h5"/></svg></i><b>126<small>–134</small></b><span>м²</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/></svg></i><b>2</b><span>давхар</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></i><b>A+</b><span>нарны панел</span></div></div><div class="v43c"><div class="v43ct"><b>Санхүүжилт</b><small>tsonjin.com · 12-08</small></div><div class="seg v43sg" id="sp"><button data-v="0" class="on">Бэлэн</button><button data-v="1">Эхний 10</button><button data-v="2">Ногоон зээл</button><button data-v="3">Лизинг</button></div><div class="out v43o" id="so"></div></div><div class="v43l">Давуу тал</div><div class="v43c v43rt"><ul><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3.5 2.5 7.5 2.5 11 0v-5"/></svg></i><span><b>2 хүүхэд</b> Цонжин Кибер Боардинг Сургуульд 12-р анги хүртэл үнэгүй</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/></svg></i><span>Цэцэрлэгийн сургалтын төлбөргүй</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16v10.5H4zM4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M10 20v-5h4v5"/></svg></i><span>Захад <b>40 м² талбай</b> бэлэг</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V6l2-2 2 2v15M15 21V6l2-2 2 2v15M3 10h18M3 16h18"/></svg></i><span>5 га, 9 багана × 6 эгнээ · тусдаа газар, хашаатай</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></i><span>Бартер: машин, байр, үл хөдлөх — зах зээлийн үнээр</span></li></ul></div><button class="v45vr" data-act="vr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h15A1.5 1.5 0 0 1 21 8.5v7a1.5 1.5 0 0 1-1.5 1.5h-4l-2-2.5h-3L8.5 17h-4A1.5 1.5 0 0 1 3 15.5z"/><circle cx="8" cy="11.5" r="1.5"/><circle cx="16" cy="11.5" r="1.5"/></svg></i><span><b>Загвар байшингийн 3D аялал</b><small>Байшин дотор алхаж үзэх</small></span><em>›</em></button><div class="v43cta"><button class="v43p" data-go="chat:sales">Загвар байшин үзэх цаг</button><a class="v43i" href="tel:80226060" aria-label="8022-6060 руу залгах"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4.5-2 1.5a11 11 0 0 0 6 6l1.5-2 4.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5A16 16 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4z"/></svg></a><button class="v43i" data-sub="house" aria-label="Үнэ, сул байшингийн мэдэгдэл авах"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button></div></div>`,
  ()=>{const S=[['100% бэлэн','650',[]],['Эхний 10 айл, бэлэн','550',[]],['Ногоон зээл','650',[['Урьдчилгаа','130 сая'],['Ногоон зээлээр','520 сая']]],['Лизинг 24 сар','650',[['Урьдчилгаа','325 сая'],['Сард','13.54 сая × 24']]]];
   const c=()=>{const [n,t,r]=S[+$('#sp .on').dataset.v];$('#so').innerHTML=`<div class="note">${n}</div><div class="tot">${t} сая ₮</div>`+r.map(x=>`<div class="ln"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');};segs(['sp'],c);c();}];
-MP.town=()=>['Таунхаус',head('t','Таунхаус · Баатрууд хотхон','80 айл · 100 м² · 8 эгнээ × 10')+
- `<div class="sec"><div class="warn">tsonjin.com дээр <b>80 нэгж бүгд зарагдсан</b>. Сул эсвэл дахин худалдах нэгжийг 8022-6060-аас лавлана уу.</div><table><tr><td>100% бэлэн</td><td class="n">400 сая</td></tr><tr><td>Ногоон зээл: урьдчилгаа</td><td class="n">80 сая</td></tr><tr><td>Лизинг: 200 сая + 8.33 × 24</td><td class="n">400 сая</td></tr><tr><td>Бартер</td><td class="n">зах зээлийн үнээр</td></tr></table></div>`+
- `<div class="sec"><h3>8 эгнээ</h3><div class="kp">${['BOORCHI','ZELME','SUBUTAI','BELGUTEI','MUKHULAI','JELME','KHASAR','TEMUGE'].map((n,i)=>`<div><b style="font-size:15px">${n}</b><span>${i<4?'Баруун':'Зүүн'} · 10 нэгж</span></div>`).join('')}</div><p class="note">2026-05-27: 60 айл (8 блок) улсын комиссоор орсон.</p></div>`];
+MP.town=()=>['Таунхаус',`<div class="v43 v45 v100"><div class="v43h" style="--hi:url(${(typeof IMG376==='object'&&(IMG376.town||IMG376.house))||''})"><div class="v43ht"><span class="v43lg">${L('house')}</span><div><small>Баатрууд хотхон</small><h2>Таунхаус</h2></div></div><div class="v43tg"><span>80 айл</span><span>100 м²</span><span class="v100so">Бүгд зарагдсан</span></div></div><div class="v43kp"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></i><b>80</b><span>айл</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/></svg></i><b>100</b><span>м²</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></i><b>8</b><span>эгнээ</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></i><b>10</b><span>нэгж / эгнээ</span></div></div><div class="v100w"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg></i><span><b>tsonjin.com дээр 80 нэгж бүгд зарагдсан</b>Сул эсвэл дахин худалдах нэгжийг 8022-6060-аас лавлана уу.</span></div><div class="v43c"><div class="v43ct"><b>Үнэ, нөхцөл</b><small>нэг нэгж</small></div><div class="v43o v100o"><div class="note">100% бэлэн</div><div class="tot">400 сая ₮</div><div class="ln"><span>Ногоон зээл: урьдчилгаа</span><b>80 сая</b></div><div class="ln"><span>Лизинг: 200 сая + 8.33 × 24</span><b>400 сая</b></div><div class="ln"><span>Бартер</span><b>зах зээлийн үнээр</b></div></div></div><div class="v43l">8 эгнээ</div><div class="v43c v100r">${[['Баруун',['BOORCHI','ZELME','SUBUTAI','BELGUTEI']],['Зүүн',['MUKHULAI','JELME','KHASAR','TEMUGE']]].map(([sd,ns])=>`<div class="v100g"><div class="v100gh"><b>${sd} тал</b><small>${ns.length} эгнээ · ${ns.length*10} нэгж</small></div><div class="v100gl">${ns.map(n=>`<span><b>${n}</b><small>10 нэгж</small></span>`).join('')}</div></div>`).join('')}</div><div class="v43c v43rt"><ul><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></i><span><b>2026-05-27</b> · 60 айл (8 блок) улсын комиссоор орсон</span></li></ul></div><div class="v43cta"><a class="v43p v100p" href="tel:80226060"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4.5-2 1.5a11 11 0 0 0 6 6l1.5-2 4.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5A16 16 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4z"/></svg>Сул нэгж лавлах</a><button class="v43i" data-go="chat:sales" aria-label="Борлуулагчтай чатлах"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="v43i" data-sub="house" aria-label="Сул байшингийн мэдэгдэл авах"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button></div></div>`];
 MP.repair=()=>['Засвар, хүсэлт',head('o','Засвар, хүсэлт','Хүсэлт бүр бүртгэгдэж, хариуцсан хүнд очно')+
  `<form class="sec" id="rf"><label class="f">Та юу эзэмшдэг вэ?</label><select class="fi" id="ro2"><option value="house">Таунхаус</option><option value="house">Сингл хаус</option><option value="resort">Ресортын өрөө</option><option value="zakh">Захын талбай</option></select>
  <label class="f">Төрөл</label><select class="fi" id="rt"><option>Засвар, гэмтэл</option><option>Төлбөр, үлдэгдэл</option><option>Гэрээ, гэрчилгээ</option><option>СӨХ, зогсоол</option><option>Түрээслүүлэх боломж</option><option>Санал</option><option>Гомдол</option></select>
@@ -3607,7 +3631,7 @@ R.newgroup=()=>{const M=ST.role==='resident'?['Хөршүүд (миний эгн
  `<div class="sec"><div class="warn" style="margin:0">Оршин суугч хоорондын чатыг нээх эсэх шийдвэр хүлээгдэж байна. Загварт туршиж болно.</div></div>`,{back:true});};
 A37.grp_make=()=>{const n=$('#gnm').value.trim(),ms=[...document.querySelectorAll('.v37chk input:checked')].map(x=>x.value);if(!n)return toast('Группийн нэрээ бичнэ үү');if(!ms.length)return toast('Гишүүн сонгоно уу');const k='g'+(++grpN)+'x';CH[k]={n,c:'s',e:'👥',own:true,grp:ms,m:[{w:'sys',t:'Та «'+n+'» группийг үүсгэлээ · '+ms.join(', ')}],qk:[]};stack.pop();go('chat',k);toast('👥 Групп үүслээ');};
 R.addf=()=>{show('Харилцагч нэмэх',`<div class="sec"><label class="f" style="margin-top:0">Утас эсвэл Цонжин ID</label><input class="fi" id="afq" inputmode="tel" placeholder="8 оронтой утас" maxlength="20"><button class="btn" data-act="af_find">Хайх</button><div id="afr"></div></div>`+srow('📷','Скан хийж нэмэх','data-go="scan"')+srow('📰','Албан хуудсууд','data-go="oalist"')+srow('▦','Миний QR харуулах','data-go="myqr"'),{back:true});};
-A37.af_find=()=>{const v=$('#afq').value.trim();if(v.replace(/\D/g,'').length<8)return toast('8 оронтой утасны дугаар оруулна уу');$('#afr').innerHTML=`<div class="warn">Энэ дугаараар бүртгэлтэй хэрэглэгч олдсонгүй. Урилгын холбоос илгээх үү?</div><button class="btn l" data-act="sh_copy" data-u="https://tsonjin.com/go/invite">🔗 Урилгын холбоос хуулах</button>`;};
+A37.af_find=()=>{const v=$('#afq').value.trim();if(v.replace(/\D/g,'').length<8)return toast('8 оронтой утасны дугаар оруулна уу');$('#afr').innerHTML=`<div class="warn">Энэ дугаараар бүртгэлтэй хэрэглэгч олдсонгүй. Урилгын холбоос илгээх үү?</div><button class="btn l" data-act="sh_copy" data-u="https://tsonjin.com/go/invite">${ic58('link')} Урилгын холбоос хуулах</button>`;};
 /* хариу ирэх үед хэрэглэгч чатын жагсаалт дээр байвал уншаагүй тоо, сүүлийн мессеж шинэчлэгдэнэ */
 const _reply37=reply;reply=(k,t)=>{if(CH[k]&&CH[k].grp){if(curChat()===k)R.chat(k);return;}const r=_reply37(k,t);setTimeout(bgList37,760);return r;};
 /* ===== V37c: ⋯ ЦЭС, ХУВААЛЦАХ, ТОХИРГОО, ПРОФАЙЛ, УХААЛАГ ЧЕКЛИСТ + БАГИЙН ЧЕКЛИСТ ===== */
@@ -3740,7 +3764,7 @@ R.tasks=()=>{if(!isStaff())tkV='mine';if(tkV==='team')return tasksTeam();
  show('Чеклист',`<div class="v37tkh v38h"><div><small class="v38k">МИНИЙ ЗАМ</small><b>${c.t}</b><small>${c.sub||nowD()+' · '+ROLES[ST.role].n}</small>${(()=>{const sc=sc38(rows),k=lv38(sc),nx=LV38[k+1];return`<div class="v38sc"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9Z"/></svg><b id="v38sc">${sc}</b> оноо</span><em>${LV38[k][1]}${nx?` · ${nx[1]} хүртэл ${nx[0]-sc}`:''}</em></div>`;})()}</div>${ring37(pct,pct+'%')}<div class="v38bar">${rows.map(x=>`<i class="${x.done?'on':''}"></i>`).join('')}</div><span>${done}/${rows.length} алхам дууссан${asg.filter(a=>!a.done).length?' · '+asg.filter(a=>!a.done).length+' даалгавар':''}</span></div>`+
  (isStaff()?`<div class="sec" style="padding:8px 12px">${chip37('tkv',[['mine','Миний'],['team',ST.role==='ceo'||ST.role==='chair'?'👥 Бусдын чеклист':'👥 Багийн']],tkV)}</div>`:'')+
  (c.per?`<div class="sec" style="padding:8px 12px">`+chips('tkp',[['day','Өдөр'],['week','7 хоног'],['month','Сар']],tkP)+`</div>`:'')+
- (nx?`<div class="sec v37next v38nx"><small><em>Алхам ${nx.i+1}</em>Одоо хийх<u class="v38rw">+${PT38(nx.i)} оноо</u></small><b>${nx.t}</b>${nx.live||nx.due?`<p>${[nx.due?'⏰ '+nx.due:'',nx.live].filter(Boolean).join(' · ')}</p>`:''}<div class="v31b2">${nx.go?`<button class="btn" ${tgt37(nx.go)}>Нээх</button>`:`<button class="btn" data-act="tk_t" data-k="${nx.i}">Дууссан</button>`}<button class="btn l" data-act="tk_rem" data-k="${nx.i}">Сануулах</button></div></div>`:`<div class="sec v37next done"><small>ДУУСЛАА</small><b>🎉 Бүх ажил дууссан</b><p>${c.per?'Маргааш шинэ жагсаалт гарна.':'Сайн байна.'}</p></div>`)+
+ (nx?`<div class="sec v37next v38nx"><small><em>Алхам ${nx.i+1}</em>Одоо хийх<u class="v38rw">+${PT38(nx.i)} оноо</u></small><b>${nx.t}</b>${nx.live||nx.due?`<p>${[nx.due?'⏰ '+nx.due:'',nx.live].filter(Boolean).join(' · ')}</p>`:''}<div class="v31b2">${nx.go?`<button class="btn" ${tgt37(nx.go)}>Нээх</button>`:`<button class="btn" data-act="tk_t" data-k="${nx.i}">Дууссан</button>`}<button class="btn l" data-act="tk_rem" data-k="${nx.i}">Сануулах</button></div></div>`:`<div class="sec v37next done v109"><i class="v109c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg></i><small>ДУУСЛАА</small><b>Бүх ажил дууссан</b><p>${c.per?'Маргааш шинэ жагсаалт гарна.':'Сайн байна.'}</p><u class="v109n">${rows.length} / ${rows.length} алхам</u></div>`)+
  `<div class="v38lt">Бүх алхам</div><div class="sec v30ck v38ck">${rows.slice().sort((a,b)=>a.done-b.done).map(x=>tkItem(x)).join('')}</div>`+
  (asg.length?`<div class="lbl">НАДАД ӨГСӨН ДААЛГАВАР (${asg.length})</div><div class="sec v30ck">${asg.map(a=>`<div class="v33i v37ti ${a.done?'on':''}"><button data-act="tk_asg" data-id="${a.id}" class="${a.done?'on':''}"><i>${a.done?'☑':'☐'}</i><span>${esc(a.t)}<small>👔 ${esc(a.by)} · ${a.d} ${a.at}${a.src?' · '+esc(a.src):''}</small></span></button></div>`).join('')}</div>`:'')+
  (DT.length?`<div class="lbl">🧠 ӨГӨГДЛӨӨС АВТОМАТААР · админ ${TV.SNAP}</div><div class="sec v30ck">${DT.map(t=>`<div class="v33i v37ti"><button data-go="${t.go}"><i>◌</i><span>${t.t}<small>${t.n}</small></span></button><button class="v33go" data-go="${t.go}">Нээх ›</button></div>`).join('')}</div>`:'')+
@@ -7934,7 +7958,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nf57]');if
   [...bd.children].forEach(c=>{if(c.matches('.v117s,.v117e'))return;const rows=c.matches('button.row')?[c]:[...c.querySelectorAll('button.row')];
    if(!q){c.classList.remove('v117h');rows.forEach(r=>r.classList.remove('v117h'));return;}
    if(!rows.length){c.classList.add('v117h');return;}
-   let any=0;rows.forEach(r=>{const m=r.textContent.toLowerCase().includes(q);r.classList.toggle('v117h',!m);if(m)any++;});n+=any;c.classList.toggle('v117h',!any);});
+   /* «Групп үүсгэх» бол үйлдэл, хайлтын үр дүн биш — хайж байхад нуугдана */
+   let any=0;rows.forEach(r=>{const m=r.dataset.go!=='newgroup'&&r.textContent.toLowerCase().includes(q);r.classList.toggle('v117h',!m);if(m)any++;});n+=any;c.classList.toggle('v117h',!any);});
   let e=bd.querySelector(':scope>.v117e');if(q&&!n){if(!e){e=document.createElement('div');e.className='v117e';bd.append(e);}e.innerHTML=`${ic58('search')}<b>«${esc(q)}» олдсонгүй</b><small>Нэр, утасны дугаараа шалгана уу</small>`;}else e?.remove();};
  const fx117=()=>{document.querySelectorAll('#bd button.sr:is([data-go="contacts"],[data-go="search"])').forEach(b=>{const t=noE58(b.textContent).split('·')[0].trim();const w=document.createElement('div');w.className='v117s';
    w.innerHTML=ic58('search')+`<input type="search" placeholder="${esc(t)}" autocomplete="off" enterkeyhint="search"><button type="button" class="v117x" aria-label="Цэвэрлэх" hidden>${ic58('x')}</button>`;b.replaceWith(w);
@@ -7963,6 +7988,122 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nf57]');if
 /* iPhone: 16px-ээс жижиг үсэгтэй талбар дарахад дэлгэц томордог — мэдрэгч дэлгэцэнд 16px */
 @media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}}`;document.head.appendChild(st);
  const s2=document.createElement('style');s2.textContent=`@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}}`;TVHOST.shadowRoot?.appendChild(s2);}
+/* ===== V37.61: чатын «Илгээх» — бичгийн оронд дугуй, сум icon-той товч ===== */
+{const SND61='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 4.6a1 1 0 0 1 1.38-1.2l14.6 7.7a1 1 0 0 1 0 1.8l-14.6 7.7a1 1 0 0 1-1.38-1.2L7 12z" fill="currentColor"/></svg>';
+ const fx61=()=>{const b=$('#sendb');if(b&&!b.querySelector('svg')){b.innerHTML=SND61;b.setAttribute('aria-label','Илгээх');b.title='Илгээх';}};
+ const _s=show;show=function(...a){const r=_s.apply(this,a);fx61();return r;};fx61();
+ const st=document.createElement('style');st.textContent=`
+.ph .inp .send{width:40px;height:40px;min-width:40px;padding:0!important;border-radius:50%!important;display:grid;place-items:center;background:#22b573;color:#fff;flex:none;box-shadow:0 4px 12px rgba(34,181,115,.35)}
+.ph .inp .send svg{width:21px;height:21px;margin-left:2px}
+.ph .inp .send:active{transform:scale(.93)}
+/* V37.62: бичих мөрийн эможи товч хэрэггүй — утасны гар өөрөө эможитэй */
+.ph .inp .ib[data-act="emo"]{display:none!important}`;document.head.appendChild(st);}
+
+/* ===== V37.60: v57 (14)-ийн үлдсэн шинэчлэл — чатын жагсаалт (V102, хайлтгүй: хайлт V37.58-д), Ажлын самбар (V108). Мэдэгдлийн .all57 товчийг V102 хөндөхгүй. ===== */
+/* V102: чатын жагсаалт — жигд аватар, баруун талд цаг + тоо, эможигүй */
+{const SV=d=>`<svg class="v58i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+ const AV102={'🤖':SV('<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M10 16.5h4"/>'),'💬':SV('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>'),'➕':SV('<path d="M12 5v14M5 12h14"/>'),'🔴':SV('<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/>'),'🟥':SV('<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/>'),'❄️':SV('<path d="M12 2v20M4 7l16 10M20 7 4 17M9 4l3 2 3-2M9 20l3-2 3 2"/>'),'🏨':SV('<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-4h6v4M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01"/>'),'🏘':SV('<path d="M2 21V11l6-5 6 5v10"/><path d="M14 13l4-3 4 3v8M6 21v-4h4v4"/>'),'✏️':SV('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>')};
+ let fx102=()=>{const bd=$('#bd');if(!bd)return;bd.querySelectorAll((typeof tab!=='undefined'&&tab!=='chats')?'button.row[data-crow]:not([data-v102]),.v34n>button.row:not([data-v102])':'button.row[data-crow]:not([data-v102]),button.row[data-go="nbnew"]:not([data-v102]),button.row[data-go="work"]:not([data-v102]),button.row[data-go="rqin"]:not([data-v102]),button.row[data-go="crm"]:not([data-v102]),button.row[data-act="tk_team"]:not([data-v102]),button.row[data-go="newgroup"]:not([data-v102]),button.row[data-go^="chat:"]:not([data-v102]),.v34n>button.row:not([data-v102])').forEach(r=>{r.dataset.v102=1;r.classList.add('v102');
+   const av=r.querySelector(':scope>.av');const dot=av?.querySelector('.dot');
+   if(av){const t=[...av.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join('').trim();if(t&&AV102[t]){[...av.childNodes].forEach(x=>{if(x.nodeType===3)x.remove();});av.insertAdjacentHTML('afterbegin',AV102[t]);av.classList.add('v102i');if(t==='🔴'||t==='🟥')av.classList.add('v102w');}else if(t&&!noE58(t)&&r.hasAttribute('data-crow')&&!av.matches('.v3739i,[data-i3739]')&&!av.querySelector('svg,img')){const n=noE58(r.querySelector('.tx b')?.textContent||'');[...av.childNodes].forEach(x=>{if(x.nodeType===3)x.remove();});av.insertAdjacentText('afterbegin',n.charAt(0));}}
+   r.querySelectorAll(':scope>.tx small,:scope>.tx b').forEach(x=>{if(!x.children.length)x.textContent=noE58(x.textContent);});
+   r.querySelector(':scope>.ar')?.remove();r.querySelectorAll('.v373n').forEach(n=>{const k=noE58(n.textContent);n.innerHTML=ic58('users')+'<i>'+esc(k)+'</i>';});
+   const tm=r.querySelector(':scope>.tm');const rc=document.createElement('span');rc.className='v102r';if(tm)rc.append(tm);if(dot)rc.append(dot);r.append(rc);});};
+ const fx103=()=>{document.querySelectorAll('#bd button[data-act="ntall"]:not(.all57):not([data-v106])').forEach(b=>{b.dataset.v106=1;const c=b.parentElement;c.classList.add('v106h');c.removeAttribute('style');const n=c.querySelector('.note');if(n){const k=parseInt(n.textContent)||0;n.innerHTML=k?`<b>${k}</b> уншаагүй`:'Бүгдийг уншсан';n.classList.toggle('z',!k);}b.textContent='Бүгдийг уншсан болгох';b.hidden=!(parseInt(n?.textContent)||0);});
+ document.querySelectorAll('#bd .v34n.new>button.row:not([data-v106])').forEach(r=>{r.dataset.v106=1;const rc=r.querySelector('.v102r');if(rc&&!rc.querySelector('.v106d'))rc.insertAdjacentHTML('beforeend','<i class="v106d"></i>');});};
+ const _fx102=fx102;fx102=()=>{_fx102();fx103();};
+ const bd=$('#bd');if(bd)new MutationObserver(fx102).observe(bd,{childList:true,subtree:true});fx102();
+ const st=document.createElement('style');st.textContent=`
+#bd button.row.v102{display:grid!important;grid-template-columns:48px minmax(0,1fr) auto!important;align-items:center!important;column-gap:12px!important;padding:11px 16px!important;min-height:70px;background:none!important;border:0!important;position:relative}
+#bd button.row.v102:after{content:"";position:absolute;left:76px;right:0;bottom:0;height:1px;background:rgba(255,255,255,.06)}
+#bd button.row.v102:last-of-type:after{display:none}
+#bd button.row.v102>.av{width:48px!important;height:48px!important;border-radius:15px!important;margin:0!important;overflow:hidden;display:grid!important;place-items:center;font-size:18px!important;font-weight:600;color:#fff;position:relative}
+#bd button.row.v102>.av.v102i{font-size:0!important}
+#bd button.row.v102>.av img{width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important}
+#bd button.row.v102>.av.v102i{background:linear-gradient(135deg,#1e3a2f,#15281f)!important;color:#7fe0a8!important}
+#bd button.row.v102>.av.v102i.v102w{background:rgba(255,105,95,.14)!important;color:#ff8a80!important}
+#bd button.row.v102>.av.v102i .v58i{width:24px;height:24px}
+#bd button.row.v102>.av.v3739i{background:color-mix(in srgb,var(--c,#7fe0a8) 16%,#141d18)!important;color:var(--c,#7fe0a8)!important}
+#bd button.row.v102>.av.v3739i svg{width:24px!important;height:24px!important}
+#bd button.row.v102>.av .sohl{width:100%;height:100%;display:grid;place-items:center}
+#bd button.row.v102>.tx{min-width:0}
+#bd button.row.v102>.tx b{display:block;font-size:15px!important;font-weight:600!important;color:#f2f6f4!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bd button.row.v102>.tx small{display:block;margin-top:3px;font-size:12.5px!important;color:rgba(255,255,255,.5)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bd .v102r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;align-self:stretch;justify-content:center;min-width:34px}
+#bd .v102r .tm{position:static!important;font-size:11.5px!important;color:rgba(255,255,255,.4)!important}
+#bd .v102r .dot{position:static!important;min-width:20px!important;height:20px!important;padding:0 6px!important;border-radius:999px!important;display:grid!important;place-items:center;font-size:11px!important;font-weight:700!important;line-height:1!important;background:#22b36c!important;color:#fff!important;box-shadow:none!important;transform:none!important}
+#bd button.row.v102:has(.dot) .tm{color:#5fd3a0!important}
+#bd button.row.v102:has(.dot) .tx b{color:#fff!important}
+#bd:has(button.row.v102){padding-bottom:90px!important}
+#bd .v34n{border:0!important;background:none!important;margin:0!important;padding:0!important}
+#bd .v34n.new button.row.v102 .tx b{color:#fff!important}
+#bd .v34n.new button.row.v102 .tm{color:#5fd3a0!important}
+#bd .v34n:not(.new) button.row.v102 .tx b{font-weight:500!important;color:rgba(255,255,255,.82)!important}
+#bd .v106d{width:9px;height:9px;border-radius:50%;background:#22b36c;display:block}
+#bd .sec.v106h{display:flex!important;align-items:center;justify-content:space-between;margin:10px 16px 6px!important;padding:0 4px!important;background:none!important;border:0!important;box-shadow:none!important;min-height:32px}
+#bd .sec.v106h .note{margin:0!important;padding:0!important;background:none!important;border:0!important;font-size:13px!important;color:rgba(255,255,255,.6)!important}
+#bd .sec.v106h .note b{color:#5fd3a0}
+#bd .sec.v106h .note.z{color:rgba(255,255,255,.4)!important}
+#bd .sec.v106h button{height:30px;padding:0 12px!important;border:0!important;border-radius:999px!important;background:rgba(34,179,108,.14)!important;color:#5fd3a0!important;font-size:12px!important;font-weight:600}
+#bd button.row.v102 .v373n{display:inline-flex!important;align-items:center;gap:3px;margin-left:6px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.07);font-size:11px!important;font-weight:500;color:rgba(255,255,255,.6)!important;vertical-align:2px}
+#bd button.row.v102 .v373n .v58i{width:12px;height:12px}
+#bd button.row.v102 .v373n i{font-style:normal}
+#bd button.row.v102[data-go="newgroup"]>.av{background:linear-gradient(135deg,#2fd081,#139456)!important;color:#fff!important}
+#bd button.sr[data-v103]{display:flex!important;align-items:center!important;gap:9px!important;width:calc(100% - 32px)!important;height:42px!important;margin:10px 16px 6px!important;padding:0 14px!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:14px!important;background:#151e1a!important;color:rgba(255,255,255,.55)!important;font-size:14px!important;text-align:left!important;justify-content:flex-start!important;cursor:pointer}
+#bd button.sr[data-v103] .v58i{width:18px;height:18px;color:rgba(255,255,255,.45);flex:none}
+#bd button.sr[data-v103] span{color:rgba(255,255,255,.6)}
+#bd button.sr[data-v103] small{font-size:12px;color:rgba(255,255,255,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bd button.sr[data-v103] small:before{content:"·";margin-right:6px}`;document.head.appendChild(st);}
+/* V108: Ажлын самбар */
+{const SV=d=>`<svg class="v58i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+ const X108={'🛡':SV('<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/>'),'👁':SV('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),'🔒':SV('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')};
+ const E108={'🎯':'target','📋':'clip','🏅':'award','📊':'chart','📦':'box','👥':'users','✅':'checkc','🔑':'key','📝':'pen','🗓':'cal','📷':'cam','🕘':'clock','🚚':'truck','📄':'file','🖋':'pen'};
+ const C108=['#5fd3a0','#6cb8ff','#f0b35a','#c4a2ff','#ef7fae','#5fc8d8','#e8c46a','#9fb5ab'];
+ const RI108={chair:'bank',ceo:'brief',pm:'clip',seller:'users',daamal:'hat',lawyer:'scale'};
+ const icn=e=>{e=(e||'').trim();return X108[e]||(E108[e]?ic58(E108[e]):SV('<circle cx="12" cy="12" r="8"/>'));};
+ const fx108=()=>{const bd=$('#bd');const h=bd?.querySelector(':scope>.mp-h');if(!h||h.dataset.v108||!bd.querySelector('[data-wact]'))return;h.dataset.v108=1;bd.classList.add('v108');
+  const r=ROLES[ST.role]||{n:''};const p=h.querySelector('p')?.textContent||'';const seg={};p.split(' · ').forEach(x=>{const i=x.indexOf(':');if(i>0)seg[x.slice(0,i).trim()]=x.slice(i+1).trim();});
+  const add=(seg['Нэмэх']&&seg['Нэмэх']!=='—')?seg['Нэмэх'].split(',').length:0;
+  h.innerHTML=`<div class="v108t"><i>${ic58(RI108[ST.role]||'brief')}</i><div><small>Ажлын самбар</small><h2>${esc(r.n)}</h2></div></div><div class="v108p"><span><small>Харах</small><b>${esc(seg['Харах']||'—')}</b></span><span><small>Нэмэх</small><b>${add?add+' үйлдэл':'алга'}</b></span><span><small>Устгах</small><b>${esc(seg['Устгах']||'—')}</b></span></div>`;
+  const grids=[...bd.querySelectorAll('.soh-g')];
+  grids.forEach(g=>g.querySelectorAll(':scope>button').forEach((b,i)=>{const ii=b.querySelector('i');if(ii&&!ii.querySelector('svg')){ii.innerHTML=icn(ii.textContent);}b.style.setProperty('--c',C108[i%C108.length]);}));
+  const ag=bd.querySelector('[data-wact]')?.closest('.soh-g');if(ag){const lk=[...ag.querySelectorAll(':scope>button')].filter(b=>/opacity/.test(b.getAttribute('style')||''));
+   if(lk.length){const d=document.createElement('details');d.className='v108x';const own=w=>{const a=(typeof ACTS!=='undefined')&&ACTS.find(x=>x[0]===w);return a?(ROLES[a[3]]?.n||''):''};
+    d.innerHTML=`<summary>${SV('<path d="m6 9 6 6 6-6"/>')}<span>Бусад үүргийн үйлдэл</span><em>${lk.length}</em></summary><div class="v108xl"></div>`;const l=d.querySelector('.v108xl');
+    lk.forEach(b=>{b.removeAttribute('style');b.className='v108lk';const t=b.textContent.trim();b.innerHTML=`${X108['🔒']}<span>${esc(t)}</span><small>${esc(own(b.dataset.wact))}</small>`;l.append(b);});
+    ag.closest('.sec').after(d);}
+   if(!ag.querySelector(':scope>button')){ag.closest('.sec').innerHTML='<p class="note v108e">Танд нэмэх үйлдэл алга.</p>';}}
+ };
+ const bd=$('#bd');if(bd)new MutationObserver(fx108).observe(bd,{childList:true});
+ {const _s=show;show=function(...a){$('#bd')?.classList.remove('v108');return _s.apply(this,a);};}
+ const st=document.createElement('style');st.textContent=`
+#bd.v108 .mp-h{margin:12px 16px 14px!important;padding:16px!important;border-radius:20px!important;background:linear-gradient(145deg,#173327,#111a16)!important;border:1px solid rgba(255,255,255,.06)!important;color:#fff!important}
+#bd.v108 .v108t{display:flex;align-items:center;gap:12px}
+#bd.v108 .v108t>i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(95,211,160,.16);color:#5fd3a0}
+#bd.v108 .v108t>i .v58i{width:22px;height:22px}
+#bd.v108 .v108t small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+#bd.v108 .v108t h2{margin:2px 0 0!important;font-size:21px!important;font-weight:700!important;color:#fff!important}
+#bd.v108 .v108p{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+#bd.v108 .v108p span{padding:9px 10px;border-radius:12px;background:rgba(0,0,0,.22);min-width:0}
+#bd.v108 .v108p small{display:block;font-size:10.5px;color:rgba(255,255,255,.45)}
+#bd.v108 .v108p b{display:block;margin-top:2px;font-size:12px;font-weight:600;color:#eef4f0;line-height:1.3}
+#bd.v108 .soh-g{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
+#bd.v108 .soh-g>button{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:12px 4px 10px!important;min-height:0!important;border:0!important;border-radius:14px!important;background:#141d18!important;color:#dfe8e3!important;font-size:11.5px!important;line-height:1.25!important;text-align:center}
+#bd.v108 .soh-g>button>i{width:38px;height:38px;border-radius:12px;display:grid!important;place-items:center;font-style:normal;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+#bd.v108 .soh-g>button>i .v58i{width:20px;height:20px}
+#bd.v108 .sec:has(>.soh-g){background:none!important;border:0!important;padding:0 16px!important;margin:0 0 14px!important;box-shadow:none!important}
+#bd.v108 .lbl{margin:18px 20px 8px!important;font-size:11px!important;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45)!important}
+#bd.v108 .v108x{margin:0 16px 14px;border-radius:14px;background:#111815;border:1px solid rgba(255,255,255,.05);overflow:hidden}
+#bd.v108 .v108x summary{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;list-style:none;font-size:13px;color:rgba(255,255,255,.6)}
+#bd.v108 .v108x summary::-webkit-details-marker{display:none}
+#bd.v108 .v108x summary .v58i{width:16px;height:16px;transition:transform .2s}
+#bd.v108 .v108x[open] summary .v58i{transform:rotate(180deg)}
+#bd.v108 .v108x summary em{margin-left:auto;font-style:normal;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07)}
+#bd.v108 .v108xl{display:flex;flex-direction:column;padding:0 6px 6px}
+#bd.v108 .v108lk{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:10px;padding:10px 8px;border:0;border-top:1px solid rgba(255,255,255,.04);background:none;color:rgba(255,255,255,.5);font:inherit;font-size:12.5px;text-align:left;cursor:pointer}
+#bd.v108 .v108lk .v58i{width:15px;height:15px;opacity:.6}
+#bd.v108 .v108lk small{font-size:11px;color:rgba(255,255,255,.35)}
+#bd.v108 .v108e{margin:0!important;padding:12px 4px!important;color:rgba(255,255,255,.5)!important}`;document.head.appendChild(st);}
 setTab('chats');
 }
 </script>
