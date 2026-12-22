@@ -3461,7 +3461,7 @@ A37.st_like=()=>{const G=stGroups(),g=G[stS.gi],key='st'+g.k+stS.si;ST.likes[key
 A37.st_cta=()=>{const G=stGroups(),sl=G[stS.gi].sl[stS.si];stClose();setTimeout(()=>nav37(sl.go),20);};
 A37.st_sub=d=>openSub(d.k);
 /* ===== V37b: ЧАТЫН БҮХ ҮЙЛДЭЛ — хариулах, хуулах, дамжуулах, хадгалах, бэхлэх, буцаах, хайх, реакц, файл, санал асуулга ===== */
-ST.pin={};ST.mute={};ST.draft={};ST.chq=null;ST.rq=null;ST.cpin={};ST.hint37=false;ST.asg=[];ST.rep=[];LIM.fileMB=100;LIM.recallSec=120;
+ST.pin={};ST.mute={};ST.draft={};ST.chq=null;ST.rq37=null;ST.cpin={};ST.hint37=false;ST.asg=[];ST.rep=[];LIM.fileMB=100;LIM.recallSec=120;
 CH.team={n:'Ажлын групп',c:'k',e:'👥',grp:['СЕО','Менежер','Борлуулагч','Даамал','Хуульч'],m:[{w:'sys',t:'Ажлын групп · СЕО, Менежер, Борлуулагч, Даамал, Хуульч'}],qk:['Өнөөдрийн явц','Чеклист бөглөсөн','Материал ирсэн']};
 CH.grp.grp=['Айлууд','СӨХ'];
 const RX37=['👍','❤️','😂','😮','🙏','✅'];
@@ -3469,7 +3469,7 @@ const EMO37='😀 😂 🙂 😉 😍 🤔 😮 😢 😡 👍 👎 🙏 👏 �
 const curChat=()=>stack.at(-1)?.[0]==='chat'?stack.at(-1)[1][0]:null;
 const mtxt=m=>m.w==='card'?'['+m.t+']':m.w==='poll'?'📊 '+m.qn:m.vo?'🔊 Дуут мессеж · '+m.t:m.media?'🖼 Зураг, видео'+(m.t?' · '+m.t:''):m.file?'📄 '+m.file.name:(m.t||'');
 const isMe=m=>m.w==='me'||m.me;
-const _new37=v34new;v34new=(m,k)=>{m.at=Date.now();if(ST.rq&&ST.rq.k===k&&m.w==='me'&&!m.q){m.q={n:ST.rq.n,t:ST.rq.t};ST.rq=null;}ST.draft[k]='';return _new37(m,k);};
+const _new37=v34new;v34new=(m,k)=>{m.at=Date.now();if(ST.rq37&&ST.rq37.k===k&&m.w==='me'&&!m.q){m.q={n:ST.rq37.n,t:ST.rq37.t};ST.rq37=null;}ST.draft[k]='';return _new37(m,k);};
 const _got37=v34got;v34got=k=>{if(ST.mute[k]){const s=ST.snd;ST.snd=false;_got37(k);ST.snd=s;}else _got37(k);};
 function copy37(t){const ok=()=>toast('📋 Хуулагдлаа');try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(ok,()=>fb());}catch(_){}fb();
  function fb(){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let done=false;try{done=document.execCommand('copy');}catch(_){}a.remove();
@@ -3502,7 +3502,7 @@ function chatMsgs(k){const c=CH[k],q=ST.chq&&ST.chq.k===k?ST.chq.t.trim().toLowe
   return`<div class="m-w${q&&!match?' dim':''}" id="mm${m.id}"><div class="m ${me?'me':''}">${av}${b}</div>${re?`<div class="v37rw ${me?'me':''}">${re}</div>`:''}</div>`;}).join('');
  chatMsgs.hit=hit;return h+(c.typing?'<div class="typing">бичиж байна…</div>':'');}
 R.chat=k=>{const c=CH[k];if(!c){stack.pop();return stack.length?rerender():R[tab]();}ST.unread[k]=0;c.m.forEach(m=>{if(!m.id)m.id=mid++;});
- const sq=ST.chq&&ST.chq.k===k,pm=ST.cpin[k]!=null?c.m.find(m=>m.id===ST.cpin[k]&&!m.rc):null,rq=ST.rq&&ST.rq.k===k?ST.rq:null,dr=ST.draft[k]||'';
+ const sq=ST.chq&&ST.chq.k===k,pm=ST.cpin[k]!=null?c.m.find(m=>m.id===ST.cpin[k]&&!m.rc):null,rq=ST.rq37&&ST.rq37.k===k?ST.rq37:null,dr=ST.draft[k]||'';
  const top=(sq?`<div class="v37cs"><input id="chqi" placeholder="Чатаас хайх…" value="${esc(ST.chq.t)}" autocomplete="off"><span id="chqn"></span><button data-act="c_qx">Болих</button></div>`:'')+
   (pm?`<div class="v37cp"><button data-act="m_jump" data-id="${pm.id}">📌 <span>${esc(mtxt(pm).slice(0,70))}</span></button><button data-act="m_unpin" aria-label="Бэхэлгээ авах">✕</button></div>`:'')+
   (!ST.hint37?`<div class="v37hint"><span>💡 Мессеж дээр удаан дарвал: хариулах, хуулах, дамжуулах, хадгалах, буцаах</span><button data-act="c_hintx">Ойлголоо</button></div>`:'');
@@ -3546,8 +3546,8 @@ function msgMenu(k,i){const c=CH[k],m=c.m[i];if(!m||m.w==='sys'||m.w==='ts'||m.r
  <p class="note">${own?(canRc?'Илгээснээс хойш 2 минутын дотор буцааж болно.':'Буцаах хугацаа (2 минут) өнгөрсөн.'):'Хэн ч мессеж устгахгүй. Буцаасан мессежийн тэмдэглэл үлдэнэ.'}</p>`);}
 const cm37=d=>{const k=curChat();return k?[k,CH[k],CH[k].m[+d.i]]:[null,null,null];};
 const reChat=k=>{const y=$('#bd').scrollTop;R.chat(k);$('#bd').scrollTop=y;};
-A37.m_reply=d=>{const [k,c,m]=cm37(d);if(!m)return;ST.rq={k,n:isMe(m)?'Та':c.n,t:mtxt(m)};closeSheet();if(voice)voice=false;R.chat(k);$('#ci')?.focus();};
-A37.m_rqx=()=>{const k=curChat();ST.rq=null;k&&reChat(k);};
+A37.m_reply=d=>{const [k,c,m]=cm37(d);if(!m)return;ST.rq37={k,n:isMe(m)?'Та':c.n,t:mtxt(m)};closeSheet();if(voice)voice=false;R.chat(k);$('#ci')?.focus();};
+A37.m_rqx=()=>{const k=curChat();ST.rq37=null;k&&reChat(k);};
 A37.m_copy=d=>{const [k,c,m]=cm37(d);if(!m)return;closeSheet();copy37(mtxt(m));};
 A37.m_star=d=>{const [k,c,m]=cm37(d);if(!m)return;m.star=!m.star;closeSheet();toast(m.star?'⭐ Хадгаллаа · Би → Хадгалсан':'Хадгалснаас хаслаа');reChat(k);};
 A37.m_pin=d=>{const [k,c,m]=cm37(d);if(!m)return;ST.cpin[k]=ST.cpin[k]===m.id?null:m.id;closeSheet();toast(ST.cpin[k]?'📌 Чатын дээр бэхэллээ':'Бэхэлгээг авлаа');reChat(k);};
@@ -7959,10 +7959,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nf57]');if
    if(!q){c.classList.remove('v117h');rows.forEach(r=>r.classList.remove('v117h'));return;}
    if(!rows.length){c.classList.add('v117h');return;}
    /* «Групп үүсгэх» бол үйлдэл, хайлтын үр дүн биш — хайж байхад нуугдана */
-   let any=0;rows.forEach(r=>{const m=r.dataset.go!=='newgroup'&&r.textContent.toLowerCase().includes(q);r.classList.toggle('v117h',!m);if(m)any++;});n+=any;c.classList.toggle('v117h',!any);});
-  let e=bd.querySelector(':scope>.v117e');if(q&&!n){if(!e){e=document.createElement('div');e.className='v117e';bd.append(e);}e.innerHTML=`${ic58('search')}<b>«${esc(q)}» олдсонгүй</b><small>Нэр, утасны дугаараа шалгана уу</small>`;}else e?.remove();};
+   /* V37.65: нэр + холбогдсон gmail-ээр хайна */
+   const gm=r=>{const k=(r.dataset.crow||r.dataset.go||'').split(':').pop();return((typeof CH!=='undefined'&&CH[k]?.gm)||(typeof NB!=='undefined'&&NB[k]?.gm)||'');};
+   let any=0;rows.forEach(r=>{const m=r.dataset.go!=='newgroup'&&(r.textContent+' '+gm(r)).toLowerCase().includes(q);r.classList.toggle('v117h',!m);if(m)any++;});n+=any;c.classList.toggle('v117h',!any);});
+  let e=bd.querySelector(':scope>.v117e');if(q&&!n){if(!e){e=document.createElement('div');e.className='v117e';bd.append(e);}e.innerHTML=`${ic58('search')}<b>«${esc(q)}» олдсонгүй</b><small>Нэр эсвэл gmail-ээ шалгана уу</small>`;}else e?.remove();};
  const fx117=()=>{document.querySelectorAll('#bd button.sr:is([data-go="contacts"],[data-go="search"])').forEach(b=>{const t=noE58(b.textContent).split('·')[0].trim();const w=document.createElement('div');w.className='v117s';
-   w.innerHTML=ic58('search')+`<input type="search" placeholder="${esc(t)}" autocomplete="off" enterkeyhint="search"><button type="button" class="v117x" aria-label="Цэвэрлэх" hidden>${ic58('x')}</button>`;b.replaceWith(w);
+   w.innerHTML=ic58('search')+`<input type="search" placeholder="Нэр, gmail-ээр хайх" autocomplete="off" enterkeyhint="search"><button type="button" class="v117x" aria-label="Цэвэрлэх" hidden>${ic58('x')}</button>`;b.replaceWith(w);
    const inp=w.querySelector('input'),x=w.querySelector('.v117x');const key=$('#hd')?.textContent.trim()||'';
    if(window.__q117&&window.__q117[0]===key){inp.value=window.__q117[1];}
    const run=()=>{window.__q117=[key,inp.value];x.hidden=!inp.value;F117(inp.value);};inp.addEventListener('input',run);x.addEventListener('click',()=>{inp.value='';run();inp.focus();});if(inp.value)run();});};
@@ -8066,6 +8068,80 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nf57]');if
 .v63g .v3719gt{flex-basis:100%;font-size:12.5px;color:#e8c46a;font-weight:600!important}
 .v63src{margin:8px 0 0;font-size:10.5px;color:var(--mute);opacity:.7;text-align:center}
 .v59w .v63s{display:none!important}`;document.head.appendChild(st);}
+
+/* ===== V37.65: эрхийн баримтын дагуу (12-22) — «+» цэс 4 (скан = төлөх, QR = нэхэмжлэх), Messenger шиг удаан дарах цэс, «⋯» цэс (хоч, хайх, мэдэгдэл, дуу, зураг/файл),
+   Даамал/Хуульчид чатын «Ажил» хэсэггүй, Сингл хаусын айл Захын 40 м²-ийг шууд эзэмшинэ, Хуульч «Гэрээ засах», харилцагчийг gmail-ээр нэмнэ ===== */
+Object.assign(I57,{copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>',
+ more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+ share:'<path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6v1"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+ pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+ undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',eyeoff:'<path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 6.6A17 17 0 0 0 2 12s3.5 6 10 6a9 9 0 0 0 4.4-1.1"/>'});
+ST.nick=ST.nick||{};ST.snd=ST.snd||{};
+/* 1. «+» цэс */
+{const dd=$('#dd');if(dd)dd.innerHTML=[['newgroup','chat','g','Групп үүсгэх'],['addf','uplus','b','Харилцагч нэмэх'],['scan','scan','a','Төлбөр төлөх · скан'],['inv65','qr','p','Нэхэмжлэх · QR']].map(x=>`<button data-go="${x[0]}">${ib57(x[1],x[2])}<span>${x[3]}</span></button>`).join('');}
+R.inv65=()=>{show('Нэхэмжлэх',`<div class="card57"><div class="hd57">${ib57('qr','p','lg')}<div><b>Мөнгө хүлээн авах</b><small>Дүнгээ бичээд QR-ээ төлөгчид уншуулна</small></div></div>
+ <label class="lb57">Дүн (₮)</label><input class="in57" id="iv65a" inputmode="numeric" placeholder="0" maxlength="14">
+ <label class="lb57">Утга</label><input class="in57" id="iv65n" placeholder="Юуны төлбөр" maxlength="60">
+ <button class="btn57" data-act="iv65go">QR үүсгэх</button><div id="iv65q"></div></div>
+ <div class="warn57">${sv57('info')}<span>Төлбөрийн систем (QPay эсвэл банк) шийдэгдээгүй — QR загвар, мөнгө шилжихгүй.</span></div>`,{back:true});
+ const a=$('#iv65a');if(a)a.oninput=()=>{const d=a.value.replace(/\D/g,'');a.value=d?(+d).toLocaleString('en-US'):'';};};
+A37.iv65go=()=>{const a=($('#iv65a')?.value||'').replace(/\D/g,'');if(!a)return toast('Дүн оруулна уу');const n=$('#iv65n')?.value.trim()||'';
+ $('#iv65q').innerHTML=`<div class="iv65"><b>₮${(+a).toLocaleString('en-US')}</b>${n?`<small>${esc(n)}</small>`:''}${qr()}<p>Төлөгч «Төлбөр төлөх · скан»-аар уншуулна</p></div>`;};
+/* Харилцагч нэмэх: gmail эсвэл утсаар */
+{const _af=R.addf;R.addf=function(...x){const r=_af.apply(this,x);const q=$('#afq');if(q){q.setAttribute('inputmode','email');q.type='email';q.placeholder='нэр@gmail.com эсвэл утас';q.maxLength=60;}
+  const s=$('#bd .card57 .hd57 small');if(s)s.textContent='Gmail, утас эсвэл Цонжин ID-аар хайж нэмнэ';return r;};}
+A37.af_find=()=>{const v=($('#afq')?.value||'').trim(),gm=/^[a-z0-9._%+-]+@gmail\.com$/i.test(v),ph=v.replace(/\D/g,'').length>=8;
+ if(!gm&&!ph)return toast('Gmail хаяг (нэр@gmail.com) эсвэл 8 оронтой утас оруулна уу');
+ const hit=gm&&[...Object.entries(NB)].find(([,x])=>x.gm&&x.gm.toLowerCase()===v.toLowerCase());
+ $('#afr').innerHTML=hit?`<button class="row" data-go="chat:${hit[0]}"><span class="tx"><b>${esc(hit[1].n)}</b><small>${esc(hit[1].u)}</small></span><span class="ar">›</span></button>`
+  :`<div class="warn">Энэ ${gm?'gmail':'дугаар'}аар бүртгэлтэй хэрэглэгч олдсонгүй. Урилгын холбоос илгээх үү?</div><button class="btn l" data-act="sh_copy" data-u="https://tsonjin.com/go/invite">${ic58('link')} Урилгын холбоос хуулах</button>`;};
+/* 2. Мессеж дээр удаан дарах: Хариулах · Хуулах · Нэмэх (Messenger шиг) */
+const mb65=(a,ic,c,t,i,x='')=>`<button data-act="${a}" data-i="${i}" ${x}>${ib57(ic,c)}${t}</button>`;
+msgMenu=function(k,i){const c=CH[k],m=c.m[i];if(!m||m.w==='sys'||m.w==='ts'||m.rc)return;
+ sh37(`<div class="v37mq">${esc(mtxt(m).slice(0,110))}</div><div class="v37rx">${RX37.map(e=>`<button data-act="m_re" data-i="${i}" data-e="${e}" class="${m.re&&m.re[e]?'on':''}">${e}</button>`).join('')}</div>
+ <div class="v37mm mm57 mm65" data-v57="1">${mb65('m_reply','reply','b','Хариулах',i)}${mb65('m_copy','copy','t','Хуулах',i)}${mb65('m_more65','more','k','Нэмэх',i)}</div>`);};
+A37.m_more65=d=>{const k=curChat();if(!k)return;const c=CH[k],i=+d.i,m=c.m[i];if(!m)return;
+ sh37(`<div class="v37mq">${esc(mtxt(m).slice(0,110))}</div><div class="v37mm mm57 mm65" data-v57="1">${mb65('m_fwd','share','b','Хуваалцах',i)}${mb65('m_pin','pin','a',ST.cpin[k]===m.id?'Бэхэлгээ авах':'Бэхлэх',i)}${mb65('m_del65','trash','r','Устгах',i,'class="dg65"')}
+ ${isStaff()?mb65('m_lead','target','m','Лид болгох',i)+mb65('m_task','doc','b','Даалгавар болгох',i):''}</div>`);};
+A37.m_del65=d=>{const k=curChat();if(!k)return;const i=+d.i,m=CH[k].m[i];if(!m)return;const own=m.w==='me',canRc=own&&m.at&&Date.now()-m.at<LIM.recallSec*1000;
+ sh37(`<h3>Мессеж устгах</h3><div class="v37mm mm57 mm65" data-v57="1">${canRc?mb65('m_recall','undo','r','Бүгдээс устгах',i):''}${mb65('m_hide65','eyeoff','k','Зөвхөн надаас устгах',i)}</div>
+ <p class="note">${canRc?'Илгээснээс хойш 2 минутын дотор бүгдээс устгана. Устгасан тэмдэглэл үлдэнэ.':own?'2 минут өнгөрсөн тул зөвхөн өөрөөсөө нууна.':'Бусдын мессежийг зөвхөн өөрөөсөө нууна.'}</p>`);};
+A37.m_hide65=d=>{const k=curChat();if(!k)return;const m=CH[k].m[+d.i];if(!m)return;m.hid=true;if(ST.cpin[k]===m.id)ST.cpin[k]=null;closeSheet();toast('Таны чатаас устгагдлаа');reChat(k);};
+/* 3. «⋯» цэс */
+chatMenu=function(k){const c=CH[k],nk=ST.nick[k],B=(a,ic,col,t,s)=>`<button data-act="${a}">${ib57(ic,col)}<span class="t65">${t}${s?`<small>${s}</small>`:''}</span></button>`;
+ sh37(`<h3>${esc(nk||c.n)}</h3><div class="v37mm mm57 mm65" data-v57="1">${B('c_nick65','pen','b','Хоч өгөх',nk?'«'+esc(nk)+'»':'')}${B('c_search','search','b','Чатаас хайх')}
+ ${B('c_mute',ST.mute[k]?'belloff':'bell','a','Мэдэгдэл',ST.mute[k]?'Унтраалттай':'Асаалттай')}${B('c_snd65','music','m','Мэдэгдлийн дуу',SND65[ST.snd[k]||'def'])}${B('c_media','image','t','Зураг, файл')}</div>`);};
+const SND65={def:'Үндсэн',bell:'Хонх',soft:'Зөөлөн',pop:'Товшилт'};
+A37.c_nick65=()=>{const k=curChat();if(!k)return;sh37(`<h3>Хоч өгөх</h3><p class="note" style="margin:0 0 8px">Зөвхөн танд харагдана. «${esc(CH[k].n)}»</p>
+ <input class="fi" id="nk65" maxlength="30" placeholder="${esc(CH[k].n)}" value="${esc(ST.nick[k]||'')}"><button class="btn" data-act="nk65ok">Хадгалах</button>${ST.nick[k]?'<button class="btn l" data-act="nk65rm">Хочийг арилгах</button>':''}`);setTimeout(()=>$('#nk65')?.focus(),50);};
+A37.nk65ok=()=>{const k=curChat();if(!k)return;const v=($('#nk65')?.value||'').trim();if(v)ST.nick[k]=v;else delete ST.nick[k];closeSheet();toast(v?'Хоч хадгалагдлаа':'Хоч арилгалаа');reChat(k);};
+A37.nk65rm=()=>{const k=curChat();if(!k)return;delete ST.nick[k];closeSheet();toast('Хоч арилгалаа');reChat(k);};
+A37.c_snd65=()=>{const k=curChat();if(!k)return;const cur=ST.snd[k]||'def';sh37(`<h3>Мэдэгдлийн дуу</h3><div class="v37mm mm57 mm65" data-v57="1">${Object.entries(SND65).map(([v,n])=>`<button data-act="snd65" data-v="${v}">${ib57(v===cur?'check':'music',v===cur?'g':'k')}${n}</button>`).join('')}</div><p class="note">Сонгоход сонсгоно. Мэдэгдлийг бүр унтраах бол «Мэдэгдэл».</p>`);};
+A37.snd65=d=>{const k=curChat();if(!k)return;ST.snd[k]=d.v;try{beep('recv');}catch(_){}A37.c_snd65();};
+/* чат дотор хоч + нууцалсан мессеж */
+{const _ch=R.chat;R.chat=function(k,...x){const r=_ch.call(this,k,...x);const c=CH[k];if(!c)return r;
+  const nk=ST.nick[k],t=$('#hd>span:not(.v85c)');if(nk&&t)t.textContent=nk;
+  c.m.forEach(m=>{if(m.hid&&m.id!=null)$('#mm'+m.id)?.remove();});return r;};
+ const _cs=R.chats;R.chats=function(...x){const r=_cs.apply(this,x);Object.entries(ST.nick).forEach(([k,v])=>{const b=$(`#bd [data-crow="chat:${k}"] .tx b`);if(b)b.textContent=v;});
+  /* 4. Даамал, Хуульчид чатын «Ажил» хэсэг байхгүй */
+  if(['daamal','lawyer'].includes(ST.role)){const bd=$('#bd');bd.querySelectorAll('.v3739lb,.row[data-go="work"],.row[data-go="rqin"],.row[data-act="tk_team"],.row[data-go="crm"]').forEach(e=>e.remove());}
+  return r;};}
+/* 5. Сингл хаусын айл Захын 40 м²-ийг шууд эзэмшинэ — сонгох алхамгүй */
+const zk65=()=>{if(ST.own&&ST.own.house){ST.own.zakh=true;ST.gift=true;}};zk65();
+{const _sr=setRole;setRole=function(...x){zk65();const r=_sr.apply(this,x);return r;};
+ const _o=C37.own5;C37.own5=k=>{const r=_o(k);if(k==='house')zk65();return r;};}
+{const it=TK.resident&&TK.resident.it,j=it?it.findIndex(x=>/бэлгийн талбайгаа сонгох/.test(x[0])):-1;if(j>=0)it[j]=['🎁 Захын 40 м² талбайгаа үзэх','biz'];
+ if(TKA.resident&&TKA.resident.once)TKA.resident.once[j>=0?j:3]={a:()=>!!ST.vis.biz65,c:()=>'Сингл хаусын бэлэг · таны нэр дээр'};
+ const _b=R.biz;R.biz=function(...x){ST.vis.biz65=1;return _b.apply(this,x);};}
+/* 6. Хуульч: Гэрээ засах */
+if(!ACTS.find(a=>a[0]==='ctredit'))ACTS.push(['ctredit','✏️','Гэрээ засах','lawyer']);
+{const st=document.createElement('style');st.textContent=`
+.mm65 button small{display:block;font-size:11.5px;color:var(--mute);margin-top:1px}
+.mm65 .t65{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.mm65 .dg65{color:#ff8a7a}
+.iv65{margin-top:14px;padding:16px;border-radius:16px;background:#fff;color:#111;text-align:center}
+.iv65 b{display:block;font-size:24px;font-weight:700}.iv65 small{display:block;color:#555;margin-top:2px}
+.iv65 .qr{margin:12px auto}.iv65 p{margin:6px 0 0;font-size:12px;color:#555}`;document.head.appendChild(st);}
 
 /* ===== V37.64: нүүрэнд дараалсан мөрүүдийг (Хотын мэдээ г.м.) дээрх картуудтай ижил зайтай нэг картад багцлах ===== */
 {const _h=R.home;R.home=function(...a){const r=_h.apply(this,a);$('#bd')?.classList.add('v3764h');return r;};
