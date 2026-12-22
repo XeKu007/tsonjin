@@ -6755,7 +6755,7 @@ function goals63(){const S=G5.map(g=>({g,s:GS63[g5st(g.k)]?g5st(g.k):'todo'})),n
   return`<button class="v63c ${st[1]}" style="grid-area:${g.k};--i:${i}" data-v63="${g.k}" aria-label="${g.n}: ${st[0]}"><span class="v63i">${ic58(GI63[g.k])}</span><span class="v63t"><b>${g.n}</b>${g.k==='house'?`<small>${esc(m||'')}</small>`:`<small><em>${st[3]}</em></small>${m?`<small class="m">${esc(m)}</small>`:''}`}</span>${g.k==='house'?`<em>${ic58(st[2])}<span>${st[0]}</span></em>`:''}</button>`;}).join('')}</div></section>`;}
 function goalSh63(k){const g=G5.find(x=>x.k===k);if(!g)return;const s=GS63[g5st(k)]?g5st(k):'todo',st=GS63[s];let nx=null;try{nx=NX5[k]?NX5[k]():null;}catch(_){nx=null;}
  const pri=s==='own'?`<button class="v58btn" data-go="${g.dash}">${OW63[k]}</button>`:s==='wait'?`<button class="v58btn l" disabled>${ic58('hour')}Хүсэлт шийдэгдэж байна</button>`:nx?`<button class="v58btn" ${tgt37(nx[3])}>${esc(nx[2])}</button>`:'';
- sh37(`<div class="v63s"><div class="v63sh ${st[1]}"><span class="v63i">${ic58(GI63[k])}</span><div><b>${esc(g.nm)}</b><small>${esc(g.co)}</small></div></div>
+ sh37(`<div class="g63s"><div class="v63sh ${st[1]}"><span class="v63i">${ic58(GI63[k])}</span><div><b>${esc(g.nm)}</b><small>${esc(g.co)}</small></div></div>
   <span class="v63sp ${st[1]}">${ic58(st[2])}${st[0]}</span>
   ${s!=='own'&&nx?`<p class="v63sd">${esc(noE58(nx[1]))}</p>`:''}
   <ul class="v63sf">${(g.f||[]).map(x=>`<li>${esc(noE58(x))}</li>`).join('')}</ul>
@@ -6800,7 +6800,7 @@ const _homeV63=R.home;R.home=(...a)=>{_homeV63(...a);if(isStaff())return;const b
 .v63c.wait .v63i{background:rgba(124,192,234,.14);color:#8cc8f0}.v63c.wait em{color:#8cc8f0}
 .v63c.todo em{color:#9fb5a8}
 .v63c[style*="grid-area:house"]::after{content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(127,224,168,.12),transparent 70%);pointer-events:none}
-.v63s{padding:2px 0 4px}
+.g63s{padding:2px 0 4px}
 .v63sh{display:flex;align-items:center;gap:12px}
 .v63sh .v63i{width:46px;height:46px;border-radius:14px}.v63sh .v63i .v58i{width:22px;height:22px}
 .v63sh.own .v63i{background:#1f9d63;color:#fff}.v63sh.gift .v63i{background:rgba(217,180,90,.16);color:#e6c578}.v63sh.wait .v63i{background:rgba(124,192,234,.14);color:#8cc8f0}
