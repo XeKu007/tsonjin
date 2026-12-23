@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a3e2b">
+<title>Цонжин апп v4</title>
+<link rel="icon" href="logo/tsonjin.jpg">
+<style>
+@font-face{font-family:Onest;font-weight:300;src:url(fonts/Onest-300.ttf)}
+@font-face{font-family:Onest;font-weight:400;src:url(fonts/Onest-400.ttf)}
+@font-face{font-family:Onest;font-weight:600;src:url(fonts/Onest-600.ttf)}
+:root{--bg:#0e1411;--tx:#e3ece6;--mut:#8a998f;--cell:#141c18;--nav:#101714;--ac:#22b36c;--soft:#9ff0c4;--err:#ff7b6e;--line:rgba(255,255,255,.07);--gold:#e8b34c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b110e;color:var(--tx);font:300 14px/1.4 Onest,system-ui,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,p,dl,dd,figure{margin:0}h1,h2,h3{font-weight:300}b{font-weight:400}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;text-align:left}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--soft);outline-offset:-2px}
+a{color:inherit;text-decoration:none}
+svg{display:block;flex:none}
+#ph{position:relative;display:flex;flex-direction:column;width:100%;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg)}
+@media(min-width:600px){body{display:flex;align-items:center;justify-content:center}#ph{width:390px;height:min(844px,calc(100vh - 40px));border-radius:22px;box-shadow:0 0 0 8px #1a2420,0 24px 70px rgba(0,0,0,.5)}}
+/* толгой */
+#hd{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;flex:none;height:calc(56px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:linear-gradient(100deg,#0a3e2b,#149259)}
+#hd h1{max-width:calc(100% - 120px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:400}
+#hd .l,#hd .r{position:absolute;bottom:4px;display:grid;place-items:center;width:48px;height:48px;color:#fff}
+#hd .l{left:4px}#hd .r{right:0}
+#hd .tag{position:absolute;left:40px;bottom:14px;padding:5px 10px;border-radius:14px;background:rgba(255,255,255,.18);font-size:12px;line-height:18px}
+.bdg{position:absolute;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff6b5e;color:#fff;font-size:10.5px;line-height:17px;text-align:center}
+#hd .bdg{top:4px;right:4px}
+#off{flex:none;padding:8px 24px;background:#2b2a1c;color:#e2c36f;font-size:12px;line-height:17px;text-align:center}
+#off[hidden]{display:none}
+/* их бие */
+#bd{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 11px 16px;scrollbar-width:none}
+#bd::-webkit-scrollbar{display:none}
+.card{margin-bottom:12px;border:1px solid var(--line);border-radius:16px;background:var(--cell);overflow:hidden}
+.pad{padding:14px}
+.hero{border-color:rgba(159,240,196,.22);background:linear-gradient(135deg,#17402c,#121b16 85%)}
+.lbl{padding:14px 9px 8px;color:var(--mut);font-size:11px;line-height:16px;letter-spacing:.09em;text-transform:uppercase}
+.mut{color:var(--mut)}
+.row{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:8px 14px}
+.row+.row:before{content:"";position:absolute;top:0;left:49px;right:0;height:1px;background:var(--line)}
+button.row:active,a.row:active{background:rgba(255,255,255,.04)}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font-weight:400;overflow-wrap:anywhere}.row .t small,.sm{display:block;margin-top:1px;color:var(--mut);font-size:11.5px;line-height:16px}
+.row .em{width:20px;flex:none;font-size:15px;text-align:center}.row>svg:last-child{color:var(--mut)}
+.chat .row,.goal .row{min-height:59px;gap:12px}.chat .row+.row:before,.goal .row+.row:before{left:49px}
+.lg{position:relative;flex:none;width:42px;height:42px;border-radius:9px;background:#22302a center/cover no-repeat}
+.goal .lg{width:40px;height:40px}
+.lg .bdg{top:-5px;right:-5px}.lg.soh{display:grid;place-items:center;background:#7a4fa3;font-size:12px;font-weight:600}
+.row.as{min-height:70px}.row time{color:var(--mut);font-size:11.5px}
+.five{display:flex;padding:4px 0 12px}
+.five button{flex:1;text-align:center;font-size:11px}
+.five i{position:relative;display:block;width:50px;height:50px;margin:0 auto 5px;border-radius:50%;border:2px solid var(--cell);background:center/cover no-repeat;box-shadow:0 0 0 1px #2b3a32}
+.five .on i{box-shadow:0 0 0 1.5px var(--ac)}
+.five .on i:after,.tick:after{content:"";position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e1411' stroke-width='3.4'%3E%3Cpath d='m6 12.500 4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:40px;padding:8px 14px;border-radius:12px;background:var(--ac);color:#fff;font-weight:400;font-size:13px;text-align:center}
+.btn:active{background:#1c9c5d}
+.btn.o{border:1px solid rgba(255,255,255,.16);background:none;color:var(--tx);font-weight:400}.btn.o:active{background:rgba(255,255,255,.05)}
+.two{display:flex;gap:8px;margin-top:8px}.two>*{flex:1}
+.pill{flex:none;padding:3px 10px;border:1px solid currentColor;border-radius:12px;font-size:11px;line-height:16px;white-space:nowrap}
+.pill.g{color:var(--soft)}.pill.b{color:#8fc6e6}.pill.y{color:#e2c36f}.pill.m{color:var(--mut)}
+.bar{height:3px;margin-top:7px;border-radius:2px;background:#2b3a32;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.kv{display:flex;justify-content:space-between;gap:20px;padding:9px 14px;font-size:13px}.kv+.kv{border-top:1px solid var(--line)}.kv dt{color:var(--mut);flex:none}.kv dd{text-align:right;font-weight:400}
+.dl{padding:6px 0}
+.ph{display:block;width:100%;height:280px;margin-bottom:12px;border-radius:16px;object-fit:cover;background:#1b2620}
+/* мэдээ */
+.nw{display:block;width:100%}.nw img{display:block;width:100%;height:172px;object-fit:cover;background:#1b2620}.nw span{display:block;padding:12px 14px 14px;font-size:14.5px;line-height:20px}.nw small{display:block;margin-top:5px;color:var(--mut);font-size:11.5px}
+.art{padding:0 5px;font-size:14.5px;line-height:23px;overflow-wrap:anywhere}
+.art h1{font-size:19px;line-height:26px;font-weight:300}.art h2{margin:22px 0 8px;font-size:17px;line-height:24px;font-weight:300}.art h3{margin:16px 0 6px;font-size:15px;font-weight:600}.art p{margin:12px 0}.art li{margin:6px 0}.art ul{margin:10px 0;padding:0;list-style:none}.art b{font-weight:600}
+.art img{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:14px;background:#1b2620}.art figure{margin:14px 0}.art figcaption{margin-top:6px;color:var(--mut);font-size:11.5px;line-height:16px}
+.art blockquote{margin:16px 0;padding:4px 0 4px 14px;border-left:3px solid var(--ac);color:#c6d5cc}
+.tw{overflow-x:auto;margin:12px 0}.art table{border-collapse:collapse;font-size:12.5px;line-height:18px}.art td{min-width:110px;padding:8px;border:1px solid #2b3a32;vertical-align:top}
+/* чат */
+#bd.msgs{display:flex;flex-direction:column;padding-bottom:10px}#bd.msgs>:first-child{margin-top:auto}#bd.msgs>.card:first-child{margin-top:0}
+.ms{max-width:82%;margin:5px 0}.ms p{padding:9px 14px;border-radius:14px;background:#18201c;border:1px solid var(--line);line-height:20px;white-space:pre-wrap;overflow-wrap:anywhere}.ms small{display:block;margin-top:4px;color:var(--mut);font-size:10.5px}.ms.me{align-self:flex-end;text-align:right}.ms.me p{background:#1a7a4c;border-color:transparent;text-align:left}.ms img{display:block;max-width:220px;border-radius:14px}
+.em0{margin:auto!important;padding:40px;color:var(--mut);text-align:center}
+#ft{flex:none;background:var(--nav);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#ft form{display:flex;align-items:center;gap:4px;padding:7px 4px}#ft form>button{display:grid;place-items:center;width:44px;height:44px;flex:none}#ft form .sd{color:var(--ac)}
+#ft input{flex:1;min-width:0;height:40px;padding:0 14px;border:1px solid #34453c;border-radius:12px;background:#1b2520;font-size:16px}
+nav{display:flex}nav button{position:relative;flex:1;height:56px;padding-top:9px;color:var(--mut);font-size:10px;text-align:center}nav svg{margin:0 auto 4px}nav .on{color:var(--ac)}nav .bdg{top:4px;left:50%;margin-left:4px}nav .bdg.y{background:#a8791f}
+/* маягт */
+.f{display:block;margin:14px 0 6px;color:var(--mut);font-size:11.5px}.f:first-child{margin-top:0}#pt .f{margin-top:14px}
+.fi{display:block;width:100%;min-height:40px;padding:9px 14px;border:1px solid #34453c;border-radius:12px;background:#1b2520;font-size:16px;resize:none}.fi::placeholder,#ft input::placeholder{color:#7c8b82}
+.chs{display:flex;flex-wrap:wrap;gap:8px}.chs button{min-height:38px;padding:8px 14px;border:1px solid rgba(255,255,255,.13);border-radius:19px;font-size:12.5px}.chs .on{border-color:var(--ac);background:#17402c;color:#eafff3}
+.sw{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;font-weight:400;font-size:13px}.sw i{position:relative;width:50px;height:30px;border:2px solid #4b5a52;border-radius:15px;background:#1b2520}.sw i:after{content:"";position:absolute;top:5px;left:6px;width:16px;height:16px;border-radius:50%;background:#7c8b82;transition:left .15s}.sw[aria-checked=true] i{border-color:var(--ac);background:var(--ac)}.sw[aria-checked=true] i:after{left:23px;background:#fff}
+.er{margin:4px 0 10px;color:var(--err);font-size:12.5px}.er:empty{display:none}
+.pics{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pics img{width:62px;height:62px;border-radius:10px;object-fit:cover}
+/* чеклист */
+.ring{position:relative;display:grid;place-items:center;width:60px;height:60px;font-size:13px}.ring svg{position:absolute;inset:0}
+.ck{display:flex}.ck>button:first-child{display:grid;place-items:center;flex:none;width:46px}.ck .row{padding-left:0;min-height:58px}.ck+.ck{border-top:1px solid var(--line)}
+.bx{display:grid;place-items:center;width:18px;height:18px;border:2px solid #cfd9d3;border-radius:3px;color:#0e1411}.bx.on{border-color:var(--ac);background:var(--ac)}.bx.au{border-color:#6e7c74}.bx.au.on{background:#6e7c74}
+/* хотын зураг */
+.mp{display:block;width:100%;padding:12px 14px 14px}.mp h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;font-weight:400}.mp h3 svg{color:var(--mut)}
+.mini{display:grid;gap:3px}.mini div{display:flex;gap:2px}.mini i{flex:1;height:14px;border-radius:2px;background:#4a5750}.mini .gp{flex:none;width:7px;background:none}.mini .free{background:var(--ac)}.mini .resv{background:#c0892f}.mini .mine{background:var(--gold)}
+.mini.zk i{height:20px;border-radius:1px}.mini.zk div,.mini.zk{gap:1px}.mini.tw4 i{height:12px;border-top:3px solid var(--c);border-radius:1px}.mini.tw4{gap:7px}.mini.rs i{height:14px}
+.lgd{display:flex;justify-content:center;gap:14px;padding:2px 0 10px;font-size:11px;color:#b9c7c0}.lgd span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;background:var(--c);vertical-align:-1px}
+.plan{padding:9px 7px;overflow-x:auto;scrollbar-width:none}.plan::-webkit-scrollbar{display:none}.plan div{display:flex;width:max-content}.plan.fit div{width:auto}.plan p{padding:4px 0 6px;color:var(--mut);font-size:11px}
+.plan button{flex:none;width:46px;height:46px;margin:2px;border:1px solid #37463e;border-radius:6px;background:#2c3631;font-size:12px;text-align:center}.plan.fit button{flex:1;width:auto}.plan s{flex:none;width:12px}
+.plan .free{border-color:var(--ac);background:#17402c}.plan .resv{border-color:#c0892f;background:#40341c}.plan .mine{border-color:var(--gold);background:#54451f}.plan.tw4 button{border-top:4px solid var(--c)}
+/* цонх */
+#sc{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.45)}#sc[hidden]{display:none}#sc.d{align-items:center;justify-content:center}
+#sh{padding:28px 16px calc(16px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:#141c18;position:relative}#sh:before{content:"";position:absolute;top:12px;left:50%;width:32px;height:4px;margin-left:-16px;border-radius:2px;background:#4b5a52}#sh h2{flex:1;font-size:16px;font-weight:400}#sh .h{display:flex;align-items:center;gap:10px;margin:12px 0}
+.d #sh{width:280px;padding:20px 24px 14px;border-radius:26px;background:#18201c}.d #sh:before{display:none}.d #sh footer{display:flex;justify-content:flex-end;gap:4px;margin-top:20px}.d #sh footer button{min-height:44px;padding:8px 12px;color:var(--ac);font-weight:400}
+#ts{position:absolute;z-index:6;left:16px;right:16px;bottom:76px;padding:12px 16px;border-radius:12px;background:#e3ece6;color:#0e1411;font-size:13px}#ts[hidden]{display:none}
+/* нэвтрэх */
+#ph.in #hd,#ph.in #ft{display:none}#ph.in #bd{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 22px;background:linear-gradient(#17402c,var(--bg) 45%);text-align:center}
+.in .logo{width:92px;height:92px;border-radius:20px}.in h2{margin:18px 0 6px;font-size:22px;font-weight:300}.in .btn.w{margin:28px 0 14px;min-height:44px;background:#fff;color:#1f1f1f}.in .lk{min-height:44px;padding:0 12px;color:var(--ac)}.in .lk.s{color:var(--mut);font-size:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="ph"><header id="hd"></header><div id="off" role="status" hidden>Интернэт холбогдохгүй байна. Сүүлд хадгалсан мэдээлэл харагдаж байна.</div><main id="bd"></main><footer id="ft"></footer><div id="sc" hidden><div id="sh" role="dialog" aria-modal="true"></div></div><div id="ts" role="status" hidden></div></div>
+<script src="data.js"></script>
+<script>
+/* Цонжин апп v4 — Flutter аппын дэлгэцүүдийг HTML-ээр буулгав.
+   Дэлгэц нэмэх: P.нэр=(аргумент)=>({t:гарчиг, h:HTML}). Нээх: data-go="нэр:аргумент". Үйлдэл: A.нэр=(d,el)=>{} , data-a="нэр". */
+const X=h=>typeof FILES==='undefined'?h:h.replace(/\b(?:img|logo|home)\/[\w.-]+\.(?:webp|jpg)/g,m=>FILES[m]||m);/* зургийн зам */
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const two=n=>String(n).padStart(2,'0'),dstr=(d=new Date())=>`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`,tstr=(d=new Date())=>`${two(d.getHours())}:${two(d.getMinutes())}`,ago=(days,h=0)=>new Date(Date.now()-days*864e5-h*36e5);
+/* ===== дүрс ===== */
+const I={back:'<path d="M20 12H5M11 5.500 4.500 12l6.500 6.500"/>',chr:'<path d="m9.500 6 6 6-6 6"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 1.500h-15zM10 21h4"/>',call:'<path d="M5 4h4l1.500 5-2.500 1.500a12 12 0 0 0 5.500 5.500L15 13.500l5 1.500v4c0 .6-.4 1-1 1C11 20 4 13 4 5c0-.6.4-1 1-1z" fill="currentColor" stroke="none"/>',chat:'<path d="M4 4h16v13H8l-4 4z"/>',home:'<path d="M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z"/>',list:'<path d="m3 7 2 2 3.500-4M3 16l2 2 3.500-4M12 7.500h9M12 16.500h9"/>',map:'<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',me:'<circle cx="12" cy="8" r="3.700"/><path d="M4.500 20v-1.500c0-2.500 4-4 7.500-4s7.500 1.500 7.500 4V20z"/>',img:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m7 16 3.500-4.500 2.500 3 1.500-2L17 16z"/>',cam:'<path d="M4 7h3.500L9 5h6l1.500 2H20v12H4z"/><circle cx="12" cy="13" r="3.300"/>',send:'<path d="M3 20.500V14l8-2-8-2V3.500L21 12z" fill="currentColor" stroke="none"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.500h16M8 3v4M16 3v4M13 13h3v3h-3z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',zoom:'<circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5M8 10.500h5M10.500 8v5"/>',ok:'<path d="m5 12.500 4.500 4.500L19 7.500"/>'};
+const ic=(k,s=22,w=1.8)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${I[k]}</svg>`;
+/* ===== мэдээлэл ===== */
+const G={
+ haus:{s:'Хаус',n:'Цонжин Хаус',lg:'single-house',im:'haus',t:'Сингл хаус · Бөртэ хотхон',d:'1 давхар амины сууц, нарны эрчим хүч, A+ зэрэглэл.',kv:[['Хотхон','54 хаус'],['Бэлэг','Захад 40 м² талбай']],tel:['8022-6060','8023-6060','8064-6060'],ml:'city@amjilt.com',plan:'haus'},
+ zakh:{s:'Зах',n:'Цонжин Зах',lg:'tsonjin-zakh',im:'zakh',t:'Цонжин Зах · талбай',d:'Өөрийн бизнес. Талбайгаа планаас сонгоно.',kv:[['Хуурай бүс (А)','20 м² талбай'],['Нойтон бүс (Б)','40 м² талбай'],['Өмчлөл','Талбай өмчлөх эрхийн гэрчилгээтэй']],tel:['8651-6060','8653-6060'],ml:'zakh@amjilt.com',plan:'zakh'},
+ resort:{s:'Ресорт',n:'Цонжин Ресорт',lg:'tsonjin-resort',im:'resort',t:'Цонжин Ресорт · өрөө',d:'Өөрөө амарна, ашиглахгүй үедээ түрээслүүлэх боломж.',kv:[['Өрөө','72 м²'],['Давхар','2–5 давхар, давхар бүрт 32 өрөө']],tel:['8648-6060','8653-6060'],ml:'resort@amjilt.com',plan:'resort'},
+ school:{s:'Сургууль',n:'Цонжин Кибер Боардинг Сургууль',lg:'tsonjin-school',im:'school',t:'Цонжин Кибер Боардинг Сургууль',d:'Кембрижийн хөтөлбөртэй, K–12 дотуур байртай.',kv:[['Анги','1–12, дотуур байртай'],['Гүнзгийрүүлсэн','Математик, программчлал, график дизайн, англи, хятад хэл']],tel:['7282-6060'],ml:'tsonjin@amjilt.com'},
+ kg:{s:'Цэцэрлэг',n:'Зузугийн найзууд цэцэрлэг',lg:'zuzu',im:'kg',t:'Зузугийн найзууд цэцэрлэг',d:'2–5 насны хүүхдийн холимог бүлэг.',kv:[['Бүлэг','«ЗУЗУ» холимог бүлэг'],['Цаг','07:30–17:30'],['Хоол','Өдөрт 5 удаа хоол, цай']],tel:['9534-7097'],ml:'zuzu@amjilt.com'}};
+const GK=Object.keys(G),REQ=[['🔧','Засвар, гэмтэл'],['✍️','Хүсэлт'],['💡','Санал'],['📣','Гомдол'],['👏','Талархал']],PART=['Ус, сантехник','Халаалт','Цахилгаан','Цонх, хаалга','Дээвэр','Шал','Тааз','Дулаан зогсоол','Бусад'],REL=[['💑','Эхнэр / нөхөр'],['🎒','Хүүхэд'],['👥','Хамт амьдрагч'],['👪','Төрөл садан']];
+/* ===== төлөв (хуудас хаахад арилна, хаашаа ч илгээгдэхгүй) ===== */
+const S={in:false,tab:'chat',me:{n:'Жишээ хэрэглэгч',p:'99000000',m:'jishee@example.com'},own:{haus:1,zakh:1,kg:1},push:true,did:{},vote:null,
+ chat:{haus:[{me:1,rd:1,t:'Бямба гаригт хаус үзэж болох уу?',d:ago(0,1)},{by:'Борлуулагч (жишээ)',t:'Болно. Үзлэгийн цагийг баталгаажууллаа.',d:ago(0)}],zakh:[{me:1,rd:1,t:'Сайн байна уу',d:ago(1)}],resort:[]},un:{haus:1},
+ note:[{t:'Шинэ мессеж',s:'Болно. Үзлэгийн цагийг баталгаажууллаа.',d:ago(0),go:'talk:haus',un:1}],
+ fam:[{e:'💑',n:'Гишүүн (жишээ)',r:'Эхнэр / нөхөр',m:'gishuun@example.com'}],
+ req:[{id:1003,k:0,t:'Угаалгын өрөөний крант гоожиж байна.',part:'Ус, сантехник',st:2,who:'Даамал (жишээ)',d:ago(0,18),ms:[]}],
+ poll:[['Бямба гариг',4],['Ням гариг',3]]};
+const HOUSE=12;
+/* ===== нэгжийн төлөв ===== */
+const has=(a,x)=>a.map(String).includes(String(x));
+const U={
+ haus:n=>n===HOUSE&&S.own.haus?'mine':{free:'free',sold:'sold'}[DATA.houses.find(h=>h.num===n)?.sale_status]||'resv',
+ zakh:c=>has(DATA.zakh.sold_units,c)?'sold':has(DATA.zakh.resv_units,c)?'resv':'free',
+ resort:n=>has(DATA.resort.sold,n)?'sold':has(DATA.resort.reserved,n)||S.hold===n?'resv':'free',town:()=>'sold'};
+const STN={free:['Сул','g'],resv:['Захиалсан','y'],sold:['Зарагдсан','m'],mine:['Таных','y']};
+const rng=(a,b)=>Array.from({length:Math.abs(b-a)+1},(_,i)=>a<b?a+i:a-i),pre=(p,a)=>a.map(x=>p+x);
+const TC={8:'#7b4a2b',7:'#d4a63a',6:'#f0c419',5:'#2e9e48',4:'#1f6fd1',3:'#c62a2f',2:'#ef7d1a',1:'#8e979e'};
+const M={/* мөр бүр: хэсгүүд (хооронд нь зай) */
+ town:{e:'🏘',n:'Таунхаус · Баатрууд хотхон',nm:u=>'Таунхаус '+u,rows:[8,6,4,2].map(b=>[rng(1,10).map(n=>b*100+n),rng(10,1).map(n=>(b-1)*100+n)])},
+ zakh:{e:'🟥',n:'Цонжин Зах',nm:u=>`Захын талбай ${u} · ${u[0]==='Б'?'нойтон, 40':'хуурай, 20'} м²`,rows:[[pre('Б',rng(25,1)),pre('А',rng(54,1))],[pre('Б',rng(50,26)),pre('А',rng(108,55))]]},
+ haus:{e:'🏡',n:'Сингл хаус · Бөртэ хотхон',nm:u=>'Сингл хаус №'+u,rows:rng(8,0).map(r=>[0,2,4].map(c=>[r*6+c+1,r*6+c+2]))},
+ resort:{e:'🏨',n:'Цонжин Ресорт',nm:u=>'Ресортын өрөө '+u,rows:[5,4,3,2].map(f=>[rng(1,16).map(n=>f*100+n),rng(17,32).map(n=>f*100+n)])}};
+const free=(k,p='')=>M[k].rows.flat(2).filter(u=>String(u).startsWith(p)&&U[k](u)==='free').length;
+const LGD=`<div class="lgd"><span style="--c:#22b36c">сул</span><span style="--c:#c0892f">захиалсан</span><span style="--c:#4a5750">зарагдсан</span><span style="--c:#e8b34c">таны хөрөнгө</span></div>`;
+/* ===== бүрдэл ===== */
+const lbl=t=>`<h2 class="lbl">${t}</h2>`,logo=(k,x='')=>`<span class="lg" style="background-image:url(logo/${G[k].lg}.jpg)">${x}</span>`;
+const row=(at,l,t,s='',r='')=>`<button class="row" ${at}>${l}<span class="t"><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${r}${ic('chr',18)}</button>`,erow=(e,t,go,s)=>row(`data-go="${go}"`,`<span class="em">${e}</span>`,t,s);
+const lnk=(e,t,href,s='')=>`<a class="row" href="${href}"><span class="em">${e}</span><span class="t"><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${ic('chr',18)}</a>`;
+const kv=a=>`<dl class="card dl">${a.map(([k,v])=>`<div class="kv"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const five=()=>`<div class="five">${GK.map(k=>`<button class="${S.own[k]?'on':''}" data-go="goal:${k}"><i style="background-image:url(logo/${G[k].lg}.jpg)"></i>${G[k].s}</button>`).join('')}</div>`;
+const assets=()=>`<button class="card row as" style="min-height:79px" data-go="haus">${logo('haus')}<span class="t"><b>Сингл хаус ${HOUSE}</b><small>Барилгын явц 62%</small><span class="bar" style="display:block"><i style="width:62%"></i></span></span>${ic('chr',18)}</button><button class="card row as" data-go="stall">${logo('zakh')}<span class="t"><b>Захын талбай А-101</b><small>20 м²</small></span>${ic('chr',18)}</button><button class="card row as" data-go="kid">${logo('kg')}<span class="t"><b>Миний хүүхэд</b><small>1 хүүхэд</small></span>${ic('chr',18)}</button>`;
+const ST4=['Илгээсэн','Хариуцагчтай','Хүлээн авсан','Шийдсэн'],stp=r=>r.st>=3?['Шийдсэн','g']:r.st>0?['Хийгдэж байна','b']:['Шинэ','y'];
+const reqRow=r=>`<button class="card row" data-go="req:${r.id}"><span class="em">${REQ[r.k][0]}</span><span class="t"><b>${esc(r.t)}</b><small>${HOUSE} · ${dstr(r.d)} ${tstr(r.d)}</small></span><span class="pill ${stp(r)[1]}">${stp(r)[0]}</span></button>`;
+const newsCard=n=>`<button class="card nw" data-go="art:${n.slug}"><img src="${n.cover_url}" alt="" loading="lazy"><span>${esc(n.title)}<small>${n.published_at.slice(0,10)}</small></span></button>`;
+const CL=()=>[['fam','Гэр бүлээ нэмэх','fam'],['haus','Хаустай болох','goal:haus'],['zakh','Захын талбайтай болох','goal:zakh'],['resort','Ресортын өрөөтэй болох','goal:resort'],['school','Хүүхдээ сургуульд бүртгүүлэх','goal:school'],['kg','Хүүхдээ цэцэрлэгт бүртгүүлэх','goal:kg']].map(([k,t,go])=>({k,t,go,au:k!=='fam',on:k==='fam'?!!S.did.fam:!!S.own[k]}));
+/* ===== 5 таб ===== */
+const T={
+ chat:['Чат','Чат','chat',()=>five()+`<div class="card chat">${['haus','zakh','resort'].map(k=>{const m=S.chat[k].at(-1),old=m&&dstr(m.d)!==dstr();return`<button class="row" data-go="talk:${k}">${logo(k,S.un[k]?`<span class="bdg">${S.un[k]}</span>`:'')}<span class="t"><b>${G[k].n}</b><small>${m?esc(m.t||'📷 Зураг'):'Борлуулагчаас асуух'}</small></span>${m?`<time>${old?two(m.d.getMonth()+1)+'/'+two(m.d.getDate()):tstr(m.d)}</time>`:''}</button>`;}).join('')}<button class="row" data-go="soh"><span class="lg soh">СӨХ</span><span class="t"><b>СӨХ</b><small>Мэдээ, санал асуулга, яаралтай дугаар</small></span></button>${['school','kg'].map(k=>`<button class="row" data-go="goal:${k}">${logo(k)}<span class="t"><b>${G[k].n}</b><small>${G[k].d}</small></span></button>`).join('')}</div>`],
+ home:['Нүүр','Миний Цонжин','home',()=>{const n=GK.filter(k=>S.own[k]).length;return`<section class="card hero pad" style="padding-bottom:0"><p style="color:var(--soft);font-size:11px;letter-spacing:.09em">МИНИЙ ЦОНЖИН</p><p style="font-size:34px;font-weight:300;line-height:44px">${n}<span style="font-size:18px" class="mut">/5</span></p><p style="margin-bottom:14px;font-size:12px">Амьдрах · бизнес · амралт · сургууль · цэцэрлэг</p>${five()}</section>${lbl('Миний хөрөнгө')}${assets()}${lbl('Миний айл · хүсэлт')}<div class="two" style="gap:21px;margin:0 0 12px">${[[0,'Засвар'],[2,'Санал'],[3,'Гомдол']].map(([k,t])=>`<button class="card" style="margin:0;padding:14px 4px 12px;text-align:center;font-size:12px;font-weight:400" data-go="newreq:${k}"><span style="display:block;margin-bottom:6px;font-size:18px;line-height:24px">${REQ[k][0]}</span>${t}</button>`).join('')}</div>${S.req.filter(r=>r.st<3).slice(0,1).map(reqRow).join('')}${lbl('Таван зорилго')}<div class="card goal">${GK.map(k=>row(`data-go="goal:${k}"`,logo(k),G[k].t,G[k].d,S.own[k]?'<span class="pill g">✓ Танд бий</span>':'')).join('')}</div>${lbl('Мэдээ')}${DATA.news.slice(0,2).map(newsCard).join('')}<button class="btn o" data-go="news">Бүх мэдээ</button>`;}],
+ list:['Чеклист','Чеклист','list',()=>{const L=CL(),n=L.filter(x=>x.on).length,p=Math.round(n/L.length*100),nx=L.find(x=>!x.on),C=2*Math.PI*28;return`<div class="card pad" style="display:flex;align-items:center;gap:14px"><span class="ring"><svg viewBox="0 0 60 60" fill="none" stroke-width="3"><circle cx="30" cy="30" r="28" stroke="#22302a"/><circle cx="30" cy="30" r="28" stroke="#22b36c" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 30 30)"/></svg>${p}%</span><span><b style="font-size:15px;font-weight:400">Айлын чеклист</b><small style="display:block;color:var(--soft);font-size:12.5px">${n}/${L.length} дууссан</small></span></div>${nx?`<div class="card hero pad"><p style="color:var(--soft);font-size:11px;letter-spacing:.09em">ОДОО ХИЙХ</p><p style="margin:4px 0 14px;font-size:15px">${nx.t}</p><button class="btn" data-go="${nx.go}">Нээх</button></div>`:''}<div class="card">${L.map(x=>`<div class="ck"><button ${x.au?'disabled':'data-a="tick"'} role="checkbox" aria-checked="${x.on}" aria-label="${x.t}"><span class="bx ${x.on?'on':''} ${x.au?'au':''}">${x.on?ic('ok',14,3.4):''}</span></button>${row(`data-go="${x.go}"`,'',x.t,x.au&&x.on?'автоматаар тэмдэглэсэн':'')}</div>`).join('')}</div>`;}],
+ city:['Хот','Хот','map',()=>`<h2 style="padding:8px 9px 0;font-size:17px;font-weight:300">Цонжин Кибер Сити</h2><p class="mut" style="padding:2px 9px 12px;font-size:11.5px">Хэсэг дээр дарж томруулна.</p>`+['town','zakh','haus','resort'].map(k=>`<button class="card mp" data-go="plan:${k}" aria-label="${M[k].n}"><h3><span>${M[k].e}&nbsp; ${M[k].n}</span>${ic('zoom',16)}</h3><span class="mini ${{zakh:'zk',town:'tw4',resort:'rs'}[k]||''}" style="display:grid">${M[k].rows.map(r=>`<div>${r.map(g=>g.map(u=>`<i class="${U[k](u)}"${k==='town'?` style="--c:${TC[(u/100)|0]}"`:''}></i>`).join('')).join('<i class="gp"></i>')}</div>`).join('')}</span></button>`).join('')+LGD+lbl('Сул нэгж')+kv([['Сингл хаус',DATA.houses.filter(h=>h.sale_status==='free').length+' / 54'],['Захын хуурай талбай',free('zakh','А')+' / 108'],['Захын нойтон талбай',free('zakh','Б')+' / 50'],['Ресортын өрөө',free('resort')+' / 128']])+lbl('Хүүхдэд')+`<div class="card goal">${row('data-go="goal:school"',`<span class="lg" style="width:32px;height:32px;background-image:url(logo/tsonjin-school.jpg)"></span>`,G.school.n)}${row('data-go="goal:kg"',`<span class="lg" style="width:32px;height:32px;background-image:url(logo/zuzu.jpg)"></span>`,G.kg.n)}${lnk('📍','Газрын зураг · хэрхэн очих','https://www.google.com/maps/search/?api=1&query=47.805883%2C107.551020" target="_blank" rel="noopener')}</div>`],
+ me:['Би','Би','me',()=>{const o=S.req.filter(r=>r.st<3).length;return`<button class="card hero row" style="padding:16px 14px;gap:16px" data-go="prof"><span style="display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.1)">${ic('me',26)}</span><span class="t"><b style="font-size:16px">${esc(S.me.n)}</b><small>${S.me.m}</small></span>${ic('chr',18)}</button>${lbl('Миний хөрөнгө')}${assets()}${lbl('Миний айл')}<div class="card">${erow('👨‍👩‍👧','Миний айл','fam')}${erow('🏘','СӨХ · мэдээ, санал асуулга','soh')}${erow('✍️','Хүсэлт илгээх','newreq:0')}${erow('📬','Миний хүсэлтүүд','reqs',o?o+' нээлттэй':'')}</div>${lbl('Цонжин')}<div class="card">${erow('🗓','Үзлэгийн цаг товлох','visit:haus')}${row('data-a="tab" data-k="city"','<span class="em">🗺</span>','Хотын зураг')}${erow('📰','Мэдээ','news')}</div>${lbl('Бусад')}<div class="card">${erow('⚙️','Тохиргоо','set')}<button class="row" data-a="out"><span class="em">↩️</span><span class="t"><b>Гарах</b></span></button></div>`;}]};
+/* ===== дэлгэцүүд ===== */
+const TB=new RegExp('₮|төгрөг|лизинг|урьдчилгаа|хураамж|данс(анд|аар|ны)|(^|[^\\p{L}])(үнэ(?!\\p{L})|үнийн|үнээр|үнэд|үнэтэй|зээл|бартер|төлбөр(?!гүй)|төлөх|төлнө|төлсөн|төлбөл)','iu');/* v4: үнэ, төлбөрийн мэдээллийг аппад харуулахгүй */
+const inl=s=>esc(String(s).replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'),ok=s=>!TB.test(s);
+/* v4-ийн дүрэм: үнэтэй өгүүлбэр, жагсаалтын мөр, хүснэгтийн мөрийг хасна; үнийн гарчигтай хэсгийг бүхэлд нь хасна */
+const clean=B=>{const out=[];let skip=null;for(const b of B){if(b.type==='heading'){const l=b.level||2;if(skip!==null&&l>skip)continue;skip=ok(b.text)?null:l;}if(skip!==null)continue;const c={...b};
+ if(b.items){c.items=b.items.filter(x=>ok(typeof x==='string'?x:x.q+' '+x.a));if(!c.items.length)continue;}
+ if(b.rows){c.rows=ok((b.rows[0]||[]).join(', '))?b.rows.filter(r=>ok(r.join(', '))):[];if(c.rows.length<2)continue;}
+ if(b.text){c.text=b.text.trim().split(/(?<=[.!?…]\**)\s+/).filter(ok).join(' ');if(!c.text)continue;if((c.text.split('**').length-1)%2)c.text=c.text.replaceAll('**','');}
+ if(!ok(b.caption||''))c.caption='';out.push(c);}return out;};
+const BL={heading:b=>`<h${b.level>2?3:2}>${inl(b.text)}</h${b.level>2?3:2}>`,paragraph:b=>`<p>${inl(b.text)}</p>`,quote:b=>`<blockquote>${inl(b.text)}</blockquote>`,image:b=>`<figure><img src="${b.url}" alt="${esc(b.alt)}" loading="lazy">${b.caption?`<figcaption>${inl(b.caption)}</figcaption>`:''}</figure>`,list:b=>`<ul>${b.items.map(x=>`<li>${/^\d+\./.test(x)?'':'• '}${inl(x)}</li>`).join('')}</ul>`,table:b=>`<div class="tw"><table>${b.rows.map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</table></div>`,faq:b=>b.items.map(x=>`<h3>${inl(x.q)}</h3><p>${inl(x.a)}</p>`).join('')};
+const blocks=B=>clean(B).map(b=>BL[b.type]?BL[b.type](b):'').join('');
+const P={
+ goal:k=>{const g=G[k];return{t:g.s,h:`<img class="ph" src="home/${g.im}.webp" alt="${g.n}"><section class="card hero pad"><h2 style="font-size:17px;font-weight:300">${g.t}</h2><p style="margin:2px 0 14px;font-size:13.5px">${g.d}</p>${g.plan?`<button class="btn" data-go="plan:${g.plan}">Планаас сонгох</button><div class="two"><button class="btn o" data-go="talk:${k}">Чатлах</button><button class="btn o" data-go="visit:${k}">Үзлэг товлох</button></div>`:`<a class="btn" href="tel:${g.tel[0].replace('-','')}">Залгах · ${g.tel[0]}</a>`}</section>${kv(g.kv)}${lbl('Холбоо барих')}<div class="card">${g.tel.map(t=>lnk('<span class="mut" style="display:grid;place-items:center">'+ic('call',18)+'</span>',t,'tel:'+t.replace('-',''))).join('')}${lnk('<span class="mut" style="display:grid;place-items:center">'+ic('mail',18)+'</span>',g.ml,'mailto:'+g.ml)}</div>`};},
+ plan:k=>{const m=M[k];return{t:m.n,h:LGD+`<div class="card plan ${k==='haus'?'fit':''} ${k==='town'?'tw4':''}">${m.rows.map((r,i)=>`${k==='zakh'&&i===1?'<p>Гол коридор</p>':''}<div>${r.map(g=>g.map(u=>{const s=U[k](u);return`<button class="${s}"${k==='town'?` style="--c:${TC[(u/100)|0]}"`:''} data-a="unit" data-k="${k}" data-u="${u}" aria-label="${m.nm(u)}, ${STN[s][0]}">${u}</button>`;}).join('')).join(`<s${k==='town'?' style="width:40px"':''}></s>`)}</div>`).join('')}</div>${k==='haus'?'':'<p class="mut" style="text-align:center;font-size:11.5px">Хажуу тийш гүйлгэнэ үү</p>'}`};},
+ talk:k=>{const L=S.chat[k];S.un[k]=0;S.note.forEach(n=>{if(n.go==='talk:'+k)n.un=0;});return{t:G[k].n,r:`<a class="r" href="tel:${G[k].tel[0].replace('-','')}" aria-label="Залгах">${ic('call')}</a>`,c:'msgs',end:1,h:L.length?L.map(msg).join(''):'<p class="em0">Асуултаа бичээрэй. Борлуулагч хариулна.</p>',f:bar('say',k)};},
+ soh:()=>({t:'СӨХ',h:`<div class="card">${erow('🗳','Санал асуулга','poll')}${erow('☎️','Ажилтан, яаралтай дугаар','sos')}${erow('🔧','Засвар, санал, гомдол','newreq:0')}</div>${lbl('Мэдээ, зарлал')}<div class="card pad"><b style="font-weight:400">Жишээ зарлал</b><small class="sm">${dstr(ago(2))}</small><p style="margin-top:8px;font-size:13px">СӨХ-ийн мэдээ, зарлал энд гарна. Жинхэнэ аппад СӨХ-ийн ажилтан бичнэ.</p></div>`}),
+ poll:()=>({t:'Санал асуулга',h:`<div class="card pad"><b style="font-weight:400">Жишээ: хотхоны өвлийн баярыг хэзээ хийх вэ?</b><small class="sm">${S.poll.reduce((a,p)=>a+p[1],0)} айл санал өгсөн · хугацаа ${dstr(ago(-5))}</small>${S.poll.map(([t,n],i)=>`<button class="row" style="padding:0" ${S.vote===null?`data-a="vote" data-i="${i}"`:'disabled'}><span class="em">${S.vote===i?'✅':'▫️'}</span><span class="t">${t}</span><span class="mut">${n}</span></button>`).join('')}</div>`}),
+ sos:()=>({t:'Холбоо барих',h:lbl('Яаралтай')+`<div class="card">${[['Гал түймэр, аврах',101],['Цагдаа',102],['Түргэн тусламж',103]].map(([t,n])=>lnk('<span class="mut" style="display:grid;place-items:center">'+ic('call',18)+'</span>',t,'tel:'+n,n)).join('')}</div>`+lbl('Ажилтан')+`<div class="card"><div class="row"><span class="em">📞</span><span class="t"><b>Ажилтан (жишээ)</b><small>СӨХ-ийн ажилтан</small></span></div></div>`}),
+ news:()=>({t:'Мэдээ',h:DATA.news.map(newsCard).join('')}),
+ art:s=>{const n=DATA.news.find(x=>x.slug===s),a=DATA.articles[s];return{t:'Мэдээ',h:`<article class="art"><h1>${esc(n.title)}</h1><small class="mut" style="display:block;margin:4px 0 8px;font-size:11.5px">${n.published_at.slice(0,10)}</small>${a.blocks[0]?.type==='image'?'':`<figure><img src="${n.cover_url}" alt=""></figure>`}${blocks(a.blocks)}</article>`};},
+ haus:()=>({t:'Сингл хаус '+HOUSE,h:`<section class="card hero" style="padding:12px 0 4px"><div style="padding:0 14px 8px"><p style="color:var(--soft);font-size:11.5px">Барилгын явц</p><p style="font-size:30px;font-weight:300;line-height:38px">62%</p><div class="bar"><i style="width:62%"></i></div></div><dl><div class="kv"><dt>Гаражийн зогсоол</dt><dd>${HOUSE}</dd></div><div class="kv"><dt>Гэрчилгээ</dt><dd>Шилжүүлээгүй</dd></div></dl></section>${lbl('Сүүлийн зургууд')}<div style="display:flex;gap:8px;margin-right:-11px;overflow-x:auto;scrollbar-width:none">${DATA.home_photos.map(p=>`<img src="${p.url}" alt="Барилгын явцын зураг" style="flex:none;width:200px;height:150px;border-radius:14px;object-fit:cover">`).join('')}</div>${lbl('Явцын бүртгэл')}<dl class="card dl">${[[6,62,'Дээвэр (жишээ)'],[40,45,'Хана (жишээ)'],[90,20,'Суурь (жишээ)']].map(([d,p,t])=>`<div class="kv"><dt>${dstr(ago(d))}<br>${p}%</dt><dd>${t}</dd></div>`).join('')}</dl>${lbl('Үйлчилгээ')}<div class="card">${erow('🔧','Засвар дуудах, хүсэлт илгээх','newreq:0')}</div>`}),
+ stall:()=>({t:'Захын талбай А-101',h:kv([['Хэмжээ','20 м²'],['Гэрээ','№ЖИШЭЭ-1']])}),
+ kid:()=>({t:'Миний хүүхэд',h:`<button class="card row" data-go="goal:kg"><span class="lg" style="width:36px;height:36px;background-image:url(logo/zuzu.jpg)"></span><span class="t"><b>Хүүхэд (жишээ)</b><small>Зузугийн найзууд цэцэрлэг · ЗУЗУ</small></span></button><p class="card pad mut" style="font-size:12px">Ирц, хоолны мэдээлэл апп-д хараахан холбогдоогүй.</p>`}),
+ fam:()=>({t:'Миний айл',h:lbl('Сингл хаус '+HOUSE)+`<div class="card"><div class="row"><span class="em">🏠</span><span class="t"><b>${esc(S.me.n)} · би</b><small>Эзэмшигч · ${S.me.m}</small></span><span class="pill g">✓ нэгдсэн</span></div>${S.fam.map(f=>`<div class="row"><span class="em">${f.e}</span><span class="t"><b>${esc(f.n)}</b><small>${f.r} · ${esc(f.m)}</small></span><span class="pill b">нэвтрээгүй</span></div>`).join('')}</div><div class="card pad"><button class="btn" data-go="addfam">+&nbsp; Гэр бүлийн гишүүн нэмэх</button></div><p class="card pad mut" style="font-size:11.5px;line-height:17px">Нэмсэн хүн тэр Gmail-ээрээ нэвтэрч айлын мэдээллийг харна, хүсэлт илгээнэ. Гишүүнийг хасах бол tsonjin.com-ын «Миний хаус» хэсгийг ашиглана.</p>`}),
+ addfam:()=>({t:'Гишүүн нэмэх',h:`<form class="card pad" data-f="addfam"><div class="chs" data-n="rel">${REL.map(([e,t],i)=>`<button type="button" class="${i?'':'on'}" data-a="chip" data-v="${i}">${e} ${t}</button>`).join('')}</div><label class="f" for="fn">Нэр</label><input class="fi" id="fn" autocomplete="off"><label class="f" for="fm">Gmail хаяг</label><input class="fi" id="fm" type="email" inputmode="email" placeholder="ner@gmail.com" autocomplete="off"><p class="er" style="margin-top:12px"></p><button class="btn" style="margin-top:12px">Нэмэх</button></form>`}),
+ newreq:k=>({t:'Хүсэлт илгээх',h:`<form class="card pad" data-f="newreq"><span class="f">Төрөл</span><div class="chs" data-n="k">${REQ.map(([e,t],i)=>`<button type="button" class="${i==(k||0)?'on':''}" data-a="chip" data-v="${i}">${e} ${t}</button>`).join('')}</div><span class="f">Хаана</span><div class="chs"><button type="button" class="on">Сингл хаус ${HOUSE}</button></div><div id="pt"${+k?' hidden':''}><span class="f">Аль хэсэг</span><div class="chs" data-n="part">${PART.map((t,i)=>`<button type="button" data-a="chip" data-v="${i}">${t}</button>`).join('')}</div></div><label class="f" for="rt">Тайлбар</label><textarea class="fi" id="rt" rows="3" maxlength="2000" placeholder="Жишээ: угаалтуурын доороос ус гоожиж байна"></textarea><div class="two" style="margin-top:12px"><button type="button" class="btn o" style="flex:none;width:auto" data-a="pick" data-k="cam">${ic('cam',18)}Зураг авах</button><button type="button" class="btn o" style="flex:none;width:auto" data-a="pick">${ic('img',18)}Сонгох</button></div><div class="pics"></div><button type="button" class="sw" role="switch" aria-checked="false" id="ur" data-a="sw">Яаралтай<i></i></button><p class="er"></p><button class="btn">Илгээх</button></form>`,on:()=>{S.pics=[];}}),
+ reqs:()=>({t:'Миний хүсэлтүүд',h:`<div class="card pad"><button class="btn" data-go="newreq:0">✍️&nbsp; Хүсэлт илгээх</button></div>${S.req.map(reqRow).join('')}`}),
+ req:id=>{const r=S.req.find(x=>x.id==id);return{t:'Хүсэлт №'+r.id,c:'msgs',end:1,h:`<section class="card" style="flex:none;padding:12px 0 6px"><div style="display:flex;align-items:center;justify-content:space-between;padding:0 14px"><b style="font-size:15px;font-weight:300">${REQ[r.k][1]}</b><span class="pill ${stp(r)[1]}">${stp(r)[0]}</span></div><div style="display:flex;gap:3px;padding:8px 14px;font-size:9.5px;text-align:center">${ST4.map((s,i)=>`<span style="flex:1;color:${i<=r.st?'var(--tx)':'var(--mut)'}"><i style="display:block;height:3px;margin-bottom:5px;border-radius:2px;background:${i<=r.st?'var(--ac)':'#2b3a32'}"></i>${s}</span>`).join('')}</div><dl><div class="kv"><dt>Байршил</dt><dd>${HOUSE}</dd></div>${r.part?`<div class="kv"><dt>Хэсэг</dt><dd>${r.part}</dd></div>`:''}${r.ur?'<div class="kv"><dt>Яаралтай</dt><dd>Тийм</dd></div>':''}<div class="kv"><dt>Хариуцагч</dt><dd>${r.who||'Томилоогүй'}</dd></div></dl></section>${[{me:1,t:r.t,d:r.d,im:r.im},...r.ms].map(msg).join('')}<span style="margin-bottom:auto"></span>`,f:bar('say','req'+r.id)};},
+ visit:k=>({t:'Үзлэг товлох',h:`<form class="card pad" data-f="visit"><span class="f">Юу үзэх вэ?</span><div class="chs" data-n="what">${[['haus','🏡 Хаус'],['zakh','🟥 Зах'],['resort','🏨 Ресорт']].map(([i,t])=>`<button type="button" class="${i===k?'on':''}" data-a="chip" data-v="${i}">${t}</button>`).join('')}</div><label class="btn o" style="position:relative;margin-top:16px">${ic('cal',18)}<span id="vdt">Өдөр сонгох</span><input type="date" id="vd" min="${dstr()}" aria-label="Үзлэгийн өдөр" style="position:absolute;inset:0;width:100%;height:100%;opacity:0"></label><span class="f">Цаг</span><div class="chs" data-n="h">${rng(10,17).map(h=>`<button type="button" data-a="chip" data-v="${h}:00">${h}:00</button>`).join('')}</div><label class="f" for="vn">Нэр</label><input class="fi" id="vn" value="${esc(S.me.n)}"><label class="f" for="vp">Утас</label><input class="fi" id="vp" inputmode="numeric" maxlength="9" value="${esc(S.me.p)}"><label class="f" for="vt">Тэмдэглэл</label><textarea class="fi" id="vt" rows="2" maxlength="500" placeholder="Сонирхож буй нэгж, асуулт"></textarea><p class="er" style="margin-top:12px"></p><button class="btn" style="margin-top:12px">Илгээх</button></form>`}),
+ pickh:u=>({t:'Хаус сонгох',h:`<div class="card pad"><div class="kv" style="padding:0 0 10px"><dt>Сонгосон</dt><dd>Сингл хаус №${+u}</dd></div><p class="mut" style="margin-bottom:14px;font-size:12px">Хүсэлт борлуулагчид очно. Борлуулагч холбогдож баталгаажуулна.</p><button class="btn" data-a="askh" data-u="${+u}">Хүсэлт илгээх</button></div>`}),
+ hold:u=>({t:'Өрөө '+(+u),h:S.hold==u?`<section class="card hero pad"><h2 style="font-size:15px;font-weight:300">Өрөөг хадгаллаа</h2><p style="margin-top:4px;font-size:12.5px">${dstr(S.hd)} ${tstr(S.hd)} хүртэл таны нэр дээр хадгална. Борлуулагч холбогдоно.</p></section>`:`<div class="card pad"><p class="mut" style="margin-bottom:14px;font-size:12px">Өрөөг 48 цагийн турш таны нэр дээр хадгална. Энэ хооронд борлуулагч холбогдож, дэлгэрэнгүйг ярилцана.</p><button class="btn" data-a="hold" data-u="${+u}">48 цаг хадгалуулах</button></div>`}),
+ bell:()=>({t:'Мэдэгдэл',h:S.note.length?`<div style="text-align:right"><button data-a="read" style="min-height:36px;padding:0 6px;color:var(--ac);font-size:12.5px">Бүгдийг уншсан</button></div>${S.note.map(n=>`<button class="card row" data-go="${n.go}"><span class="em">🔔</span><span class="t"><b${n.un?'':' class="mut"'}>${n.t}</b><small>${esc(n.s)}<br>${dstr(n.d)} ${tstr(n.d)}</small></span></button>`).join('')}`:'<p class="em0">Мэдэгдэл алга.</p>'}),
+ prof:()=>({t:'Профайл',h:`<form class="card pad" data-f="prof"><label class="f" for="pn">Нэр</label><input class="fi" id="pn" value="${esc(S.me.n)}"><label class="f" for="pp">Утас</label><input class="fi" id="pp" inputmode="numeric" maxlength="9" value="${esc(S.me.p)}"><div class="kv" style="padding:16px 0"><dt>Имэйл</dt><dd>${S.me.m}</dd></div><p class="er"></p><button class="btn">Хадгалах</button></form>`}),
+ set:()=>({t:'Тохиргоо',h:`<div class="card" style="padding:2px 14px"><button class="sw" role="switch" aria-checked="${S.push}" data-a="push">Утсанд мэдэгдэл ирэх<i></i></button></div><div class="card">${row('data-a="nope"','<span class="em">🔒</span>','Нууцлалын бодлого')}${row('data-a="nope"','<span class="em">📄</span>','Үйлчилгээний нөхцөл')}<div class="row"><span class="em">ℹ️</span><span class="t"><b>Цонжин апп</b><small>Хувилбар 2.0.0</small></span></div>${row('data-a="del"','<span class="em">🗑</span>','Бүртгэлээ устгах')}</div>`})};
+const msg=m=>`<div class="ms ${m.me?'me':''}">${m.by?`<small style="margin:0 0 4px">${m.by}</small>`:''}${m.im?`<img src="${m.im}" alt="Илгээсэн зураг">`:''}${m.t?`<p>${esc(m.t)}</p>`:''}<small>${dstr(m.d)} ${tstr(m.d)}${m.rd?' · уншсан':''}</small></div>`;
+const bar=(f,k)=>`<form data-f="${f}" data-k="${k}"><button type="button" data-a="pick" data-k="chat" aria-label="Зураг">${ic('img')}</button><input id="mt" maxlength="2000" placeholder="Мессеж бичих" aria-label="Мессеж бичих" autocomplete="off"><button class="sd" aria-label="Илгээх">${ic('send')}</button></form>`;
+/* ===== дэлгэц солих ===== */
+let stack=[],pos={},hist=true;
+const cur=()=>stack.at(-1);
+function draw(keep){const bd=$('#bd'),y=bd.scrollTop;$('#ph').classList.toggle('in',!S.in);bd.className='';$('#off').hidden=navigator.onLine!==false||!S.in;
+ if(!S.in){$('#hd').innerHTML=$('#ft').innerHTML='';bd.innerHTML=X(`<img class="logo" src="logo/tsonjin.jpg" alt="">`)+`<h2>Цонжин Кибер Сити</h2><p style="color:var(--soft)">Монголын анхны хувийн хот</p><button class="btn w" data-a="login"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.500c0-1.600-.1-2.700-.4-4H24v7.400h12c-.2 2-1.500 4.900-4.400 6.900l6.800 5.200C42.500 36.300 45 31 45 24.500z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-6.900-5.300c-1.800 1.300-4.300 2.200-7.600 2.200-5.800 0-10.700-3.800-12.500-9.100l-7.100 5.500C8 41.100 15.400 46 24 46z"/><path fill="#FBBC05" d="M11.500 28.400a13.500 13.500 0 0 1 0-8.700l-7.100-5.600a22 22 0 0 0 0 19.800z"/><path fill="#EA4335" d="M24 10.500c4.100 0 6.900 1.800 8.500 3.300l6.200-6C34.900 4.200 29.900 2 24 2 15.400 2 8 6.900 4.400 14.100l7.100 5.600C13.300 14.400 18.200 10.500 24 10.500z"/></svg>Google-ээр нэвтрэх</button><p class="mut" style="font-size:12px">Борлуулагчтай чатлаж, хотын зураг, мэдээг үзнэ. Гэрээнд бүртгүүлсэн Gmail хаягаараа нэвтэрвэл хаус, талбай, өрөө тань автоматаар гарч ирнэ.</p><button class="lk" style="margin-top:14px" data-a="nope">Нууц үгээр нэвтрэх</button><div><button class="lk s" data-a="nope">Нууцлалын бодлого</button><button class="lk s" data-a="nope">Үйлчилгээний нөхцөл</button></div>`;return;}
+ const c=cur(),un=S.note.filter(n=>n.un).length;
+ if(c){const p=P[c[0]](...c.slice(1));$('#hd').innerHTML=`<button class="l" data-a="back" aria-label="Буцах">${ic('back')}</button><h1>${p.t}</h1>${p.r||''}`;bd.innerHTML=X(p.h);bd.className=p.c||'';$('#ft').innerHTML=p.f||'';if(p.on&&!keep)p.on();bd.scrollTop=keep?y:p.end?1e6:0;}
+ else{const t=T[S.tab],cn=Object.values(S.un).reduce((a,b)=>a+b,0),ln=CL().filter(x=>!x.on).length;$('#hd').innerHTML=`<span class="tag">🏠 Айл</span><h1>${t[1]}</h1><button class="r" data-go="bell" aria-label="Мэдэгдэл${un?', '+un+' шинэ':''}">${ic('bell')}${un?`<span class="bdg">${un}</span>`:''}</button>`;bd.innerHTML=X(t[3]());$('#ft').innerHTML=`<nav>${Object.entries(T).map(([k,v])=>`<button class="${k===S.tab?'on':''}" data-a="tab" data-k="${k}"${k===S.tab?' aria-current="page"':''}>${ic(v[2])}${v[0]}${k==='chat'&&cn?`<span class="bdg">${cn}</span>`:k==='list'&&ln?`<span class="bdg y">${ln}</span>`:''}</button>`).join('')}</nav>`;bd.scrollTop=keep?y:pos[S.tab]||0;}
+}
+const save=()=>{if(!cur())pos[S.tab]=$('#bd').scrollTop;else cur().y=$('#bd').scrollTop;};
+function go(s){save();stack.push(s.split(':'));if(hist)try{history.pushState({n:stack.length},'');}catch(_){hist=false;}draw();}
+function pop(){stack.pop();draw();const c=cur();if(c&&c.y!=null)$('#bd').scrollTop=c.y;}
+function back(){if(!$('#sc').hidden)return shut();if(!stack.length)return;if(hist&&history.state?.n)history.back();else pop();}
+addEventListener('popstate',()=>{if(!$('#sc').hidden){shut();if(stack.length)try{history.pushState({n:stack.length},'');}catch(_){}return;}if(stack.length)pop();});
+const swap=s=>{stack[stack.length-1]=s.split(':');draw();};
+/* ===== цонх, мэдэгдэл ===== */
+let tt,lastF;const toast=t=>{const e=$('#ts');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3000);};
+const open_=(h,d)=>{lastF=document.activeElement;$('#sc').className=d?'d':'';$('#sh').innerHTML=h;$('#sc').hidden=false;$('#sh button')?.focus({preventScroll:true});},shut=()=>{$('#sc').hidden=true;lastF?.isConnected&&lastF.focus({preventScroll:true});};
+const ask=(t,y,a,x='')=>open_(`<p>${t}</p>${x?`<p class="mut" style="margin-top:8px;font-size:12.5px">${x}</p>`:''}<footer><button data-a="shut">Болих</button><button data-a="${a}">${y}</button></footer>`,1);
+/* ===== үйлдэл ===== */
+let pend=null;
+const A={
+ login:()=>{S.in=true;S.tab='chat';draw();},back,shut,nope:()=>toast('Энэ хэсэг үзүүлэх хувилбарт ороогүй.'),
+ tab:d=>{save();const n=stack.length;stack=[];if(d.k===S.tab&&!n)pos[d.k]=0;S.tab=d.k;draw();},
+ tick:()=>{S.did.fam=!S.did.fam;draw(1);},
+ unit:d=>{const u=/^\d+$/.test(d.u)?+d.u:d.u,k=d.k,s=U[k](u),g=k==='town'?'haus':k,main=s==='free'&&k==='haus'?['Энэ хаусыг сонгох','pickh:'+u]:s==='free'&&k==='resort'?['48 цаг хадгалуулах','hold:'+u]:s==='mine'?['Дэлгэрэнгүй','haus']:null;
+  open_(`<div class="h"><h2>${M[k].nm(u)}</h2><span class="pill ${STN[s][1]}">${STN[s][0]}</span></div>${s==='sold'||s==='resv'?`<p class="mut" style="margin-bottom:12px;font-size:12.5px">Энэ нэгж эзэнтэй. Сул нэгжийг ногооноор тэмдэглэсэн.</p><button class="btn o" data-go="talk:${g}">Борлуулагчаас асуух</button>`:''}${main?`<button class="btn" data-go="${main[1]}">${main[0]}</button>`:''}${s==='free'?`<div class="two"><button class="btn o" data-go="talk:${g}">Чатлах</button><button class="btn o" data-go="visit:${g}">Үзлэг товлох</button></div>`:''}`);},
+ vote:d=>{pend=+d.i;ask(`«${S.poll[pend][0]}» гэж санал өгөх үү?`,'Санал өгөх','vote2');},vote2:()=>{S.vote=pend;S.poll[pend][1]++;shut();draw(1);},
+ out:()=>ask('Энэ утаснаас гарах уу?','Гарах','out2'),out2:()=>{shut();S.in=false;stack=[];pos={};draw();},
+ del:()=>ask('Бүртгэлээ бүрмөсөн устгах уу?','Устгах','del2','Таны нэр, утас, имэйл устана. Гэрээтэй холбоотой бүртгэл хуулийн дагуу хадгалагдана. Буцаах боломжгүй.'),del2:()=>{shut();A.nope();},
+ chip:(d,e)=>{const b=e.parentNode;[...b.children].forEach(x=>x.classList.toggle('on',x===e));if(b.dataset.n==='k')$('#pt').hidden=d.v!=='0';},
+ sw:(d,e)=>e.setAttribute('aria-checked',e.getAttribute('aria-checked')!=='true'),push:()=>{S.push=!S.push;draw(1);},
+ read:()=>{S.note.forEach(n=>n.un=0);draw(1);},
+ hold:d=>{S.hold=+d.u;S.hd=ago(-2);draw();},askh:d=>{toast('Хүсэлт илгээгдлээ.');back();},
+ pick:d=>{const f=document.createElement('input'),chat=d.k==='chat',at=cur();f.type='file';f.accept='image/*';if(d.k==='cam')f.capture='environment';else if(!chat)f.multiple=true;f.onchange=()=>{const L=[...f.files];if(!chat&&S.pics.length+L.length>6)return toast('Нэг удаад 6 хүртэл зураг илгээнэ.');L.slice(0,chat?1:6).forEach(x=>{const r=new FileReader();r.onload=()=>{if(cur()!==at)return;if(chat)post($('#ft form').dataset.k,{im:r.result});else{S.pics.push(r.result);$('.pics').innerHTML=S.pics.map(p=>`<img src="${p}" alt="Хавсаргасан зураг">`).join('');}};r.readAsDataURL(x);});};f.click();}};
+const DEMO='Энэ бол үзүүлэх хувилбар тул таны мессеж хаашаа ч очоогүй. Жинхэнэ аппад борлуулагч энд хариулна.';
+const post=(k,m)=>{const L=k.startsWith('req')?S.req.find(r=>'req'+r.id===k).ms:S.chat[k],here=cur();L.push({me:1,d:new Date(),...m});draw();if(!k.startsWith('req')&&!L.some(x=>x.t===DEMO))setTimeout(()=>{L.push({by:'Борлуулагч (жишээ)',t:DEMO,d:new Date()});if(cur()===here){const v=$('#mt')?.value;draw();if(v)$('#mt').value=v;}else{S.un[k]=(S.un[k]||0)+1;if(!cur())draw(1);}},900);};
+const val=n=>$(`[data-n=${n}] .on`)?.dataset.v,tel=v=>v.replace(/\D/g,'');
+const F={
+ say:(f)=>{const t=$('#mt').value.trim();if(!t)return;post(f.dataset.k,{t});$('#mt')?.focus();},
+ addfam:()=>{const n=$('#fn').value.trim(),m=$('#fm').value.trim();if(!n||!/^[^\s@]+@gmail\.com$/i.test(m))return'Нэр, Gmail хаягийг зөв оруулна уу.';const[e,r]=REL[+val('rel')];S.fam.push({e,r,n,m});S.did.fam=true;toast('Хадгаллаа.');back();},
+ newreq:()=>{const t=$('#rt').value.trim(),k=+val('k');if(!t)return'Юу болсныг бичнэ үү.';const id=Math.max(...S.req.map(r=>r.id))+1,im=S.pics||[];S.req.unshift({id,k,t,part:k===0?PART[val('part')]:'',st:0,d:new Date(),ur:$('#ur').getAttribute('aria-checked')==='true',im:im[0],ms:im.slice(1).map(x=>({me:1,im:x,d:new Date()}))});toast('Хүсэлт илгээгдлээ.');swap('req:'+id);},
+ visit:()=>{if(!$('#vd').value||!val('h'))return'Өдөр, цагаа сонгоно уу.';if($('#vd').value<dstr())return'Өнөөдөр эсвэл дараагийн өдрийг сонгоно уу.';if(!$('#vn').value.trim()||tel($('#vp').value).length!==8)return'Нэр, 8 оронтой утасны дугаараа оруулна уу.';toast('Үзлэгийн хүсэлт илгээгдлээ. Борлуулагч холбогдоно.');back();},
+ prof:()=>{const n=$('#pn').value.trim(),p=tel($('#pp').value);if(!n)return'Нэрээ оруулна уу.';if(p.length!==8)return'Нэр, 8 оронтой утасны дугаараа оруулна уу.';S.me.n=n;S.me.p=p;toast('Хадгаллаа.');back();}};
+document.addEventListener('click',e=>{if(e.target.id==='sc')return shut();const b=e.target.closest('[data-go],[data-a]');if(!b)return;if(b.dataset.go){if(!$('#sc').hidden)shut();return go(b.dataset.go);}A[b.dataset.a](b.dataset,b);});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=F[f.dataset.f](f),x=f.isConnected&&f.querySelector('.er');if(x)x.textContent=typeof m==='string'?m:'';});
+document.addEventListener('change',e=>{if(e.target.id==='vd')$('#vdt').textContent=e.target.value||'Өдөр сонгох';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')back();});
+['online','offline'].forEach(n=>addEventListener(n,()=>{$('#off').hidden=navigator.onLine!==false||!S.in;}));
+draw();
+</script>
+</body>
+</html>
