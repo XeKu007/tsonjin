@@ -3,8 +3,6 @@
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/../v4").Path
 $t = [IO.File]::ReadAllText("$root/index.html")
-$data = [IO.File]::ReadAllText("$root/data.js").Replace('</', '<\/')
-$t = $t.Replace('<script src="data.js"></script>', "<script>$data</script>")
 $mime = @{ '.webp' = 'image/webp'; '.jpg' = 'image/jpeg'; '.ttf' = 'font/ttf' }
 function Get-Uri64($p) { 'data:' + $mime[[IO.Path]::GetExtension($p)] + ';base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes("$root/$p")) }
 # фонт: шууд CSS дотор
