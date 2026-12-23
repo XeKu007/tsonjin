@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Цонжин v4 · 2 дэлгэц</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-wrap:wrap;gap:20px 36px;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:#0b110e;color:#e3ece6;font:15px system-ui,"Segoe UI",sans-serif}
+figure{margin:0;text-align:center}figcaption{margin-bottom:12px}
+iframe{display:block;width:390px;height:min(844px,calc(100vh - 80px));border:0;border-radius:22px;box-shadow:0 0 0 8px #1a2420}
+</style>
+</head>
+<body>
+<!-- index.html-ийг хоёр эрхээр зэрэг нээнэ. http://localhost:8036/v4/2-delgets.html -->
+<figure><figcaption>🏠 Айл</figcaption><iframe title="Айл" data-r="login"></iframe></figure>
+<figure><figcaption>🙂 Зочин</figcaption><iframe title="Зочин" data-r="guest"></iframe></figure>
+<script>
+document.querySelectorAll('iframe').forEach(f=>{f.onload=()=>f.contentWindow.eval(`hist=false;A.${f.dataset.r}();A.tab({k:'home'})`);f.src='index.html?'+Date.now();});
+</script>
+</body>
+</html>
