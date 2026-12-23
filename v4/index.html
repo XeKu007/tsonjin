@@ -109,15 +109,15 @@ nav{display:flex}nav button{position:relative;flex:1;height:56px;padding-top:9px
 #ph.in #hd,#ph.in #ft{display:none}#ph.in #bd{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 22px;background:linear-gradient(#17402c,var(--bg) 45%);text-align:center}
 .in .logo{width:92px;height:92px;border-radius:20px}.in h2{margin:18px 0 6px;font-size:22px;font-weight:300}.in .btn.w{margin:28px 0 14px;min-height:44px;background:#fff;color:#1f1f1f}.in .lk{min-height:44px;padding:0 12px;color:var(--ac)}.in .lk.s{color:var(--mut);font-size:12px}
 /* чат: WeChat загвар (.wx = чат таб ба ярианы дэлгэц) */
-.wx{--bg:#191919;--nav:#1c1c1c;--mut:#8f8f8f;--tx:#e4e4e4;--line:rgba(255,255,255,.075)}
-#ph.wx #hd{background:#111}.wx #hd h1{font-size:17px;font-weight:400}.wx #hd .tag{left:12px;background:rgba(255,255,255,.09)}.wx #hd .r2{right:42px}.wx #hd .r{width:44px}
-#ph.wx #bd:not(.msgs){padding:0}#ph.wx #bd.msgs{background:#111}
-.sr{position:relative;display:block;padding:4px 8px 8px;background:#111}.sr input{display:block;width:100%;height:38px;padding:0 38px;border:0;border-radius:6px;background:#202020;font-size:16px}.sr input::-webkit-search-cancel-button{filter:invert(.6)}.sr span{position:absolute;top:4px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:7px;height:38px;color:var(--mut);font-size:16px;pointer-events:none}.sr:focus-within span,.sr.v span{right:auto;left:18px}.sr.v b,.sr:focus-within b{display:none}
+.wx{--hd:linear-gradient(90deg,#0a3e2b,#149259)}
+#ph.wx #hd{background:var(--hd)}.wx #hd h1{font-size:17px;font-weight:400}.wx #hd .tag{left:12px}.wx #hd .r2{right:42px}.wx #hd .r{width:44px}
+#ph.wx #bd:not(.msgs){padding:0}
+.sr{position:relative;display:block;padding:4px 8px 10px;background:var(--hd)}.sr input{display:block;width:100%;height:38px;padding:0 38px;border:0;border-radius:8px;background:rgba(0,0,0,.24);color:#fff;font-size:16px}.sr input::-webkit-search-cancel-button{filter:invert(.6)}.sr span{position:absolute;top:4px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:7px;height:38px;color:#d5ebdf;font-size:16px;pointer-events:none}.sr:focus-within span,.sr.v span{right:auto;left:18px}.sr.v b,.sr:focus-within b{display:none}
 .wx .five{padding:14px 4px 12px;border-bottom:1px solid var(--line)}.wx .five i{border-color:var(--bg)}
 .wx .chat{margin:0;border:0;border-radius:0;background:none}.wx .chat .row{min-height:70px;padding:10px 14px;gap:12px}.wx .chat .row+.row:before{left:74px}.wx .chat .lg{width:48px;height:48px;border-radius:6px}.wx .chat .row b{font-size:16px;line-height:22px}.wx .chat .row small{overflow:hidden;font-size:13px;line-height:18px;text-overflow:ellipsis;white-space:nowrap}.wx .chat time{align-self:flex-start;padding-top:4px}.wx .chat .row[hidden]{display:none}
-.wx nav button{color:#d0d0d0}.wx nav .on{color:var(--ac)}.wx nav .on svg{fill:currentColor}
-.wx .ms p{border:0;border-radius:6px;background:#2a2a2a;font-size:15px}.wx .ms.me p{background:#1a7a4c}.wx #ft input{border:0;border-radius:6px;background:#2a2a2a}
-#sc.m{align-items:flex-end;justify-content:flex-start;background:none}.m #sh{width:200px;margin:calc(54px + env(safe-area-inset-top)) 8px 0 0;padding:0;border-radius:8px;background:#2c2c2c;box-shadow:0 8px 28px rgba(0,0,0,.5)}.m #sh:before{left:auto;right:9px;top:-5px;width:12px;height:12px;border-radius:2px;background:#2c2c2c;transform:rotate(45deg)}
+.wx nav .on svg{fill:currentColor}
+.wx .ms p{border:0;border-radius:6px;background:#1b2520;font-size:15px}.wx .ms.me p{background:#1a7a4c}.wx #ft input{border:0;border-radius:6px}
+#sc.m{align-items:flex-end;justify-content:flex-start;background:none}.m #sh{width:200px;margin:calc(54px + env(safe-area-inset-top)) 8px 0 0;padding:0;border-radius:8px;background:#1d2a23;box-shadow:0 8px 28px rgba(0,0,0,.5)}.m #sh:before{left:auto;right:9px;top:-5px;width:12px;height:12px;border-radius:2px;background:#1d2a23;transform:rotate(45deg)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
