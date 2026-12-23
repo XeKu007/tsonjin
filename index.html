@@ -9224,12 +9224,8 @@ pushBanner=function(n){let w=$('#v34push');if(!w){w=document.createElement('div'
 .v63 .v63a .btn:not(.l) svg{color:#14935a}
 .v63 .v63a .btn.l{background:rgba(255,255,255,.14)!important;border:0!important;color:#fff!important}
 .v63 .v63g{border:0!important;border-radius:18px!important;background:rgba(232,179,76,.09)!important}`;document.head.appendChild(st);}
-/* V3GC: бэлгийн хэсэг — зурагтай, автоматаар солигддог сурталчилгаа */
-{const G3={house:[['zakh','Зах 40 м² талбай','84 сая ₮-ийн талбай бэлгээр'],['school','2 хүүхэд сургуульд','Кибер Боардинг сургууль үнэгүй'],['kg','Цэцэрлэг','Хотхон дотор, алхах зайд үнэгүй']],zakh:[['zakh','Зах 40 м² талбай','Сингл хаус авбал 84 сая ₮-ийн талбай бэлгээр']]};
- const _h=c15html;c15html=function(){let s=_h.apply(this,arguments);const L=G3[ST.c15&&ST.c15.i];if(!L)return s;
-  const im=k=>(typeof IMG376==='object'&&(IMG376[k]||IMG376.city))||'';
-  const car=`<div class="g3c"><div class="g3t">${L.map(([k,t,d],i)=>`<div class="g3s" style="background-image:url(${im(k)})"><span class="g3b">Үнэгүй${L.length>1?` · ${i+1}/${L.length}`:''}</span><div class="g3x"><small>Сингл хаус авбал</small><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>${L.length>1?`<div class="g3d">${L.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>`;
-  return s.replace(/<div class="v63g">[\s\S]*?<\/div>/,car);};
+/* V3GC: гүйдэг баннерын хөдөлгөөн («Хотын мэдээ» ашиглана). Үнэ тооцооны доорх бэлгийн баннерыг 12-23-нд хассан */
+{const _h=c15html;c15html=function(){const s=_h.apply(this,arguments),i=ST.c15&&ST.c15.i;return i==='house'||i==='zakh'?s.replace(/<div class="v63g">[\s\S]*?<\/div>/,''):s;};
  const sync=t=>{const c=t.closest('.g3c'),i=Math.round(t.scrollLeft/t.clientWidth);c.querySelectorAll('.g3d i').forEach((d,j)=>d.classList.toggle('on',j===i));};
  document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('g3t'))sync(t);},true);
  document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.g3c');if(c)c.dataset.hold=Date.now();},true);
