@@ -1,0 +1,38 @@
+/* Аппын автомат шалгалт. Preview дээр: (0,eval)(await (await fetch('/tools/check.js')).text())
+   await LOADA('/index.html')  — аппыг EV()-тэй ачаална
+   await PAR('/index.html',390,844) — 8 эрхээр хуудас, цонх бүрийг нээж алдаа, халилт, emoji, дүрсний хэмжээг шалгана */
+window.CRAWL=async function(roles,opt={}){const W=window,bd=()=>document.querySelector('#bd'),sh=()=>document.querySelector('#sheet');const iss={},emo={},pages={};const EM=/\p{Extended_Pictographic}/u;
+const wait=ms=>new Promise(z=>setTimeout(z,ms));
+const desc=e=>e.tagName.toLowerCase()+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).slice(0,3).join('.'):'')+' «'+(e.textContent||'').trim().slice(0,40)+'»';
+const add=(m,k,w)=>{(m[k]=m[k]||[]).length<2&&m[k].push(w);};
+const chk=(root,w)=>{if(!root)return;const cont=root.getBoundingClientRect();root.querySelectorAll('*').forEach(e=>{if(e.closest('svg')&&e.tagName!=='svg')return;const r=e.getBoundingClientRect();if(!r.width||!r.height)return;const cs=getComputedStyle(e);if(cs.visibility==='hidden')return;
+ if((r.right>cont.right+1.5||r.left<cont.left-1.5)&&cs.position!=='fixed'){let p=e.parentElement,ok=false;while(p&&p!==root){if(getComputedStyle(p).overflowX!=='visible'){ok=true;break;}p=p.parentElement;}if(!ok&&![...e.children].some(c=>c.getBoundingClientRect().right>cont.right+1.5))add(iss,'OUT '+desc(e),w);}
+ if(e.classList.contains('em60')&&(r.width>44||r.height>44||r.width<7||r.height<7||Math.abs(r.width-r.height)>2))add(iss,'ICON '+Math.round(r.width)+'x'+Math.round(r.height)+' '+desc(e.parentElement),w);
+ if([...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())){
+  if(e.scrollWidth>e.clientWidth+2&&cs.display!=='inline'&&cs.overflowX==='visible'&&cs.whiteSpace==='nowrap'&&e.clientWidth>0&&!e.matches('button.v37pl'))add(iss,'TXT '+desc(e),w);
+  if(e.scrollWidth>e.clientWidth+2&&cs.overflowX==='hidden'&&cs.textOverflow!=='ellipsis')add(iss,'CLIP '+desc(e),w);
+  if(r.width<46&&r.height>62&&e.textContent.trim().length>8)add(iss,'SQUASH '+desc(e),w);
+  const c=cs.color.match(/[\d.]+/g);if(c&&(c[3]===undefined||+c[3]>.5)&&opt.contrast){let p=e,b=null;while(p&&!b){const q=getComputedStyle(p);if(q.backgroundImage!=='none'){b='img';break;}const m=q.backgroundColor.match(/[\d.]+/g);if(m&&(m[3]===undefined||+m[3]>.9))b=m;p=p.parentElement;}
+   if(b&&b!=='img'){const L=m=>{const f=m.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;});return .2126*f[0]+.7152*f[1]+.0722*f[2];},x=L(c),y=L(b),k=(Math.max(x,y)+.05)/(Math.min(x,y)+.05);if(k<2.4)add(iss,'CONTRAST '+k.toFixed(1)+' '+desc(e),w);}}
+  [...e.childNodes].forEach(n=>{if(n.nodeType===3&&EM.test(n.textContent)&&!e.closest('.v37rx,.toast,.bb,.v3736g'))add(emo,desc(e),w);});}});};
+const SK=/^qr60s$|ok$|okx|send|_go$|sh_sys|st_pick|pic$|kloc|pf_ph1|lg_|role$|login|lg_out|copy|dl_|csv|cancel|_x$|c15req|pdbuy|c_unread|vc_|closesheet|offt|mpd_|rrm|call_|mp_re|nt_test|sec_out|lk_|cj|prv_|_dl$|vo$|m_re/;
+for(const r of roles){EV(`setRole('${r}');setTab('home')`);const seen=new Set(),q=['T:chats','T:home','T:tasks','T:city','T:me'],acts=new Set();
+ while(q.length&&seen.size<130){const k=q.shift();if(seen.has(k))continue;seen.add(k);const open=()=>{EV('closeSheet()');if(k[0]==='T')EV(`setTab('${k.slice(2)}')`);else{const [n,...a]=k.slice(2).split(':');window._n=n;window._a=a;EV('go(window._n,...window._a)');}};
+  const n0=W.__errs.length;try{open();}catch(e){add(iss,'ERR '+e.message,r+' '+k);continue;}await wait(10);if(W.__errs.length>n0)add(iss,'ERR '+W.__errs.at(-1),r+' '+k);
+  chk(bd(),r+' '+k);if((bd().innerText||'').trim().length<5&&!bd().querySelector('svg,img,canvas'))add(iss,'EMPTY',r+' '+k);
+  const more=root=>root.querySelectorAll('[data-go]').forEach(e=>{const g='G:'+e.dataset.go,fam=g.split(':').slice(0,2).join(':'),c=[...seen,...q].filter(x=>x.startsWith(fam+':')).length;if(!seen.has(g)&&!q.includes(g)&&(c<5||/^G:(mp|g5):/.test(g)))q.push(g);});more(bd());
+  const id=e=>e.dataset.act+'|'+(e.dataset.k||''),A=[...bd().querySelectorAll('[data-act]')].map(id).filter((x,i,a)=>a.indexOf(x)===i&&!SK.test(x.split('|')[0]));
+  for(const a of A){const nm=a.split('|')[0];if([...acts].filter(x=>x.startsWith(nm+'|')).length>=3||acts.has(a))continue;acts.add(a);const el=[...bd().querySelectorAll('[data-act]')].find(e=>id(e)===a);if(!el)continue;const n1=W.__errs.length;try{el.click();}catch(e){}await wait(8);if(W.__errs.length>n1)add(iss,'ERR '+W.__errs.at(-1),r+' '+k+' act '+a);
+   if(sh().classList.contains('on')){chk(sh(),r+' '+k+' SHEET '+a);more(sh());try{EV('closeSheet()')}catch(e){}}else{try{open();}catch(e){}}}
+ }pages[r]=seen.size+'/'+acts.size;}
+return{pages,iss,emo};};
+window.SRC60=async p=>{const h=await (await fetch(p+'?'+Date.now(),{cache:'no-store'})).text(),i=h.lastIndexOf("setTab('chats');");return h.slice(0,i)+"window.EV=s=>eval(s);"+h.slice(i);};
+window.LOADA=async function(p='/index.html'){const H=await SRC60(p),keep=['CRAWL','LOADA','PAR','SRC60','GRID'].map(k=>[k,String(window[k])]);localStorage.setItem('tsj_onb','1');window.__errs=[];document.open();document.write(H);document.close();window.onerror=(m,s,l)=>{window.__errs.push(m+'@'+l)};await new Promise(r=>setTimeout(r,1500));keep.forEach(([k,s])=>window[k]=(0,eval)('('+s+')'));return __errs;};
+window.PAR=async function(page,w,h,opt={}){const H=await SRC60(page),src=String(CRAWL);document.querySelectorAll('.pf').forEach(e=>e.remove());
+const R=await Promise.all([['guest','resident'],['chair','ceo'],['pm','seller'],['daamal','lawyer']].map(async rs=>{const f=document.createElement('iframe');f.className='pf';f.style.cssText=`position:fixed;left:0;top:0;width:${w}px;height:${h}px;opacity:.01;pointer-events:none;z-index:-1`;document.body.append(f);const W=f.contentWindow;W.document.open();W.document.write(H);W.document.close();W.__errs=[];W.onerror=(m,s,l)=>{W.__errs.push(m+'@'+l)};await new Promise(r=>setTimeout(r,2000));W.CRAWL=W.eval('('+src+')');const r=await W.CRAWL(rs,opt);f.remove();return r;}));
+const o={pages:{},iss:{},emo:{}};R.forEach(r=>{Object.assign(o.pages,r.pages);Object.assign(o.iss,r.iss);Object.assign(o.emo,r.emo);});return o;};
+/* await GRID([['guest','home'],['ceo','mp:soh','scroll 600'],…]) — хэд хэдэн дэлгэцийг зэрэгцүүлж харуулна (4 хүртэл). Дэлгэцийн өргөн 1560 байх ёстой */
+window.GRID=async function(L,p='/index.html',w=390,h=844){window.GF=window.GF||[];const need=window.GP!==p||!GF.length||!GF[0].isConnected;if(need){GF.forEach(f=>f.remove());GF=[];window.GP=p;const H=await SRC60(p);let g=document.querySelector('#gridw');if(g)g.remove();g=document.createElement('div');g.id='gridw';g.style.cssText='position:fixed;inset:0;z-index:99999;background:#444;display:flex;gap:0';document.body.append(g);
+ for(let i=0;i<4;i++){const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:${h}px;border:0;flex:none`;g.append(f);const W=f.contentWindow;W.document.open();W.document.write(H);W.document.close();W.__errs=[];W.onerror=(m,s,l)=>{W.__errs.push(m+'@'+l)};GF.push(f);}await new Promise(r=>setTimeout(r,2500));}
+ GF.forEach((f,i)=>{const x=L[i],W=f.contentWindow;f.style.visibility=x?'':'hidden';if(!x)return;const [r,g,ex]=x;W.EV('closeSheet()');W.EV(`setRole('${r}')`);if(/^(chats|home|tasks|city|me)$/.test(g))W.EV(`setTab('${g}')`);else{W._a=g.split(':');W.EV('go(..._a)');}if(ex)setTimeout(()=>{if(/^scroll /.test(ex))W.document.querySelector('#bd').scrollTop=+ex.slice(7);else W.EV(ex);},350);
+  const n=W.document.querySelector('#v34push');if(n)n.style.display='none';});await new Promise(r=>setTimeout(r,1100));return GF.map(f=>f.contentWindow.__errs);};
