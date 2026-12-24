@@ -1,9 +1,9 @@
 # tsonjin-v5.html -> tsonjin-v5-2-delgets.html : Айл, Зочин хоёр дэлгэцийг зэрэг харуулах нэг файл (сервергүй нээгдэнэ).
 # Ажиллуулах: pwsh -File tools/build-2-delgets.ps1      Засварыг үргэлж tsonjin-v5.html дээр хийнэ.
-param([string]$Tab = 'home')
+param([string]$Tab = 'home', [string]$Src = 'tsonjin-v5')
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/..").Path
-$app = [IO.File]::ReadAllText("$root/tsonjin-v5.html")
+$app = [IO.File]::ReadAllText("$root/$Src.html")
 $json = (ConvertTo-Json $app -Compress).Replace('<', '\u003c')
 $page = @'
 <!DOCTYPE html>
@@ -31,6 +31,6 @@ document.querySelectorAll('iframe').forEach(f=>{f.srcdoc=APP+`\u003cscript>hist=
 </body>
 </html>
 '@
-$out = "$root/tsonjin-v5-2-delgets.html"
+$out = "$root/$Src-2-delgets.html"
 [IO.File]::WriteAllText($out, $page.Replace('@@TAB@@', $Tab).Replace('@@APP@@', $json), [Text.UTF8Encoding]::new($false))
-"tsonjin-v5-2-delgets.html бэлэн: $([Math]::Round((Get-Item $out).Length / 1MB, 1)) MB"
+"$Src-2-delgets.html бэлэн: $([Math]::Round((Get-Item $out).Length / 1MB, 1)) MB"
