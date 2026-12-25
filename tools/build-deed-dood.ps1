@@ -3,6 +3,8 @@
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/..").Path
 $app = [IO.File]::ReadAllText("$root/tsonjin-v5.html").Replace("'tsonjin-v5-list'", "'tsonjin-v5-deed-dood-list'")
+# 2-р хувилбар v5-д орсон тул жишээнд хуучин өнгөнөөс нь эхэлнэ
+$app = [regex]::Replace($app, '/\* доод хэсэг толгойтой ижил ногоон \*/\n.*\n', '')
 $json = (ConvertTo-Json $app -Compress).Replace('<', '\u003c')
 $page = @'
 <!DOCTYPE html>
