@@ -121,7 +121,7 @@ F.buy = f => {
   if (typeof r !== 'string' && S.guest) setTimeout(() => {
     if (!S.guest || cur()?.[0] !== 'talk' || !$('#sc').hidden) return;
     $('#ts').hidden = true;
-    open_(`<div class="h"><h2>Хүсэлт илгээгдлээ</h2></div><p class="mut" style="margin-bottom:14px">Нэвтэрвэл хүсэлтийн явц, борлуулагчийн хариуг дараа нь ч эндээс харна.</p><button class="btn w" data-a="out2">${GG}Google-ээр нэвтрэх</button><button class="btn o" style="margin-top:8px" data-a="shut">Дараа</button>`);
+    open_(`<div class="h"><h2>Хүсэлт илгээгдлээ</h2></div><p class="mut" style="margin-bottom:14px">Нэвтэрвэл хүсэлтийн явц, борлуулагчийн хариуг дараа нь ч эндээс харна.</p><button class="btn w" data-a="gin">${GG}Google-ээр нэвтрэх</button><button class="btn o" style="margin-top:8px" data-a="shut">Дараа</button>`);
   }, 1800);
   return r;
 };
@@ -131,13 +131,10 @@ const _me = T.me[3];
 T.me[3] = () => `<section class="ppt"><button class="avb" data-go="prof" aria-label="Хувийн мэдээлэл засах">${mava()}<i>${lu('pencil')}</i></button><h2>${esc(full())}</h2><p>${esc(S.me.m)}</p></section><dl class="card sts"><div><dt>Гэрээ А-101</dt><dd>№ЖИШЭЭ-1</dd></div><div><dt>Гэрчилгээ</dt><dd class="y">Шилжүүлээгүй</dd></div><div><dt>Барилгын явц</dt><dd class="g">62%</dd></div></dl>` +
   _me().replace(/^<button class="card hero.*?<\/button>/s, '');
 
-/* ===== толгойн «Зочин горим», нэвтрэх дэлгэц ===== */
+/* ===== нэвтрэх дэлгэц ===== */
 const _draw = draw;
 draw = function (kp) {
   _draw(kp);
-  const g = S.guest && (S.in || cur());
-  $('#hd').classList.toggle('gm', !!g);
-  if (g) $('#hd h1')?.insertAdjacentHTML('afterend', '<span class="gst">Зочин горим</span>');
   if (!S.in && !cur()) {
     const w = $('#bd [data-a=login]'), o = $('#bd [data-a=guest]');
     o.className = 'btn';
