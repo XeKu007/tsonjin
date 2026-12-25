@@ -6,7 +6,7 @@ const di = (i, n = 0) => `<span class="di${n ? ' new' : ''}">${lu(i)}${n > 0 ? `
 const banner = (t, s) => `<section class="hb"><img src="home/hero.webp" alt=""><h2>${t}</h2><p>${s}</p></section>`;
 const news = () => `${lbl('Мэдээ')}${carousel(DATA.news)}<button class="btn o" data-go="news">Бүх мэдээ</button>`;
 const STEPS = [['Байр харах', 'Сул нэгжээ хотын зургаас сонгоно', 'data-a="tab" data-k="city"'], ['Үнэ бодох', 'Төлбөрийн нөхцөлөө харьцуулна', 'data-go="calc:haus"'], ['Үзлэг товлох', 'Өдөр, цагаа сонгоно', 'data-go="visit:haus"']];
-const steps = tag => `<div class="card steps">${STEPS.map(([t, s, a], i) => `<${tag} class="row" ${tag === 'button' ? a : ''}><span class="n">${i + 1}</span><span class="t"><b>${t}</b>${tag === 'button' ? `<small>${s}</small>` : ''}</span>${tag === 'button' ? ic('chr', 18) : ''}</${tag}>`).join('')}</div>`;
+const steps = () => `<div class="card steps">${STEPS.map(([t, s, a], i) => `<button class="row" ${a}><span class="n">${i + 1}</span><span class="t"><b>${t}</b><small>${s}</small></span>${ic('chr', 18)}</button>`).join('')}</div>`;
 
 /* ===== Нүүр: айлд самбар, зочинд гурван алхам ===== */
 T.home[3] = () => {
@@ -23,7 +23,7 @@ T.home[3] = () => {
     quick([['wrench', 'Засвар', 'data-go="newreq:0"'], ['bulb', 'Санал', 'data-go="newreq:2"'], ['mega', 'Гомдол', 'data-go="newreq:3"']]) +
     S.req.filter(r => r.st < 3).slice(0, 1).map(reqRow).join('') + news();
 };
-GT.home = () => banner('Цонжин Кибер Сити', 'Монголын анхны хувийн хот') + steps('button') +
+GT.home = () => banner('Цонжин Кибер Сити', 'Монголын анхны хувийн хот') + steps() +
   `<button class="btn" data-go="buys">Байр авах</button>${lbl('Хотын газрууд')}${five()}${news()}`;
 
 /* ===== Чеклист: гол элемент нь явцын цагираг ===== */
@@ -139,9 +139,8 @@ draw = function (kp) {
     const w = $('#bd [data-a=login]'), o = $('#bd [data-a=guest]');
     o.className = 'btn';
     o.removeAttribute('style');
-    o.style.marginBottom = '10px';
+    o.style.margin = '24px 0 10px';
     w.before(o);
-    o.insertAdjacentHTML('beforebegin', steps('div'));
   }
 };
 

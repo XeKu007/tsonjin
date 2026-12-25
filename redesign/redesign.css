@@ -92,8 +92,6 @@ nav .bdg.y{background:var(--gold);color:var(--on-ac)}
 .steps .row .t b{font-weight:600!important}
 #ph.in #bd{background:linear-gradient(rgba(13,74,52,.55),var(--bg) 46%)}
 #ph.in .btn.w{margin:0 0 12px}
-#ph.in .steps{width:100%;margin:22px 0 14px;text-align:left}
-#ph.in .steps .row{min-height:54px;cursor:default}
 #ph.in .logo{width:76px;height:76px}
 #ph.in h2{margin:14px 0 4px}
 
