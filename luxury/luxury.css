@@ -37,6 +37,8 @@
   --reserved:#A9762E;
   --sold:#32443C;
   --mine:var(--gold-400);
+  --done:#3DCF8E;
+  --pending:#C9A227;
   --danger:#E05A5A;
   --danger-text:#F07C7C;
   --info:#8FC6E6;
@@ -220,8 +222,9 @@ button.row:active,a.row:active{background:var(--press)}
 .u{position:relative;height:30px;border-radius:7px;background:var(--sold);color:#A9BBB2;font-size:var(--fs-label);text-align:center}
 .u.free{background:rgba(61,207,142,.16);box-shadow:inset 0 0 0 1px var(--free);color:var(--free);font-weight:600}
 .u.free::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 12px 1px var(--free);opacity:0;animation:pulse 2.8s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}
-.u.resv{background:var(--reserved);color:#fff}
-.u.mine{background:linear-gradient(135deg,var(--gold-400),var(--gold-600));color:var(--on-accent);font-weight:600}
+.u.free{box-shadow:inset 0 0 0 1px var(--free),0 4px 12px -4px rgba(61,207,142,.45)}
+.u.resv{background:rgba(169,118,46,.28);color:#E2B878}
+.u.mine{background:linear-gradient(135deg,var(--gold-400),var(--gold-600));color:var(--on-accent);font-weight:600;box-shadow:0 4px 16px -3px rgba(232,197,71,.6)}
 @keyframes pulse{50%{opacity:.65}}
 .lgd{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2) var(--s4);margin:var(--s4) 0;color:var(--text-2);font-size:var(--fs-label)}
 .lgd span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:3px;background:var(--c)}
@@ -297,22 +300,23 @@ button.row:active,a.row:active{background:var(--press)}
 .wk .now{color:var(--gold-400)}
 .wk .on{background:var(--grad-green);color:#fff}
 .wk .on small{color:#D9EBE2}
-.wk .has::after{content:"";position:absolute;bottom:7px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold-400)}
-.wk .dn::after{background:var(--text-2)}
+.wk .has::after{content:"";position:absolute;bottom:7px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--pending)}
+.wk .dn::after{background:var(--done)}
+.wk .on::after{background:var(--gold-400)}
 
 .tks{--inset:56px}
 .tk{gap:0;min-height:64px;padding:0 var(--s4) 0 0}
 .ck{display:grid;place-items:center;flex:none;width:56px;min-height:64px}
-.ck i{display:grid;place-items:center;width:24px;height:24px;border:1.5px solid #5F7A6E;border-radius:50%;transition:transform var(--t-fast) var(--ease)}
+.ck i{display:grid;place-items:center;width:24px;height:24px;border:1.5px solid var(--pending);border-radius:50%;transition:transform var(--t-fast) var(--ease)}
 .ck:active i{transform:scale(.88)}
 .ck svg{width:15px;height:15px;stroke-width:2.6}
-.ck[aria-checked=true] i{border-color:transparent;background:var(--grad-green);color:#fff}
+.ck[aria-checked=true] i{border-color:var(--done);background:var(--done);color:var(--on-accent);box-shadow:0 0 12px -2px rgba(61,207,142,.55)}
 .tk .t{min-height:64px;padding:10px var(--s3) 10px 0}
 .tk .t b{line-height:20px}
-.tk.fin b{color:var(--text-2)}
+.tk.fin b{color:var(--text-2);text-decoration:line-through;text-decoration-color:var(--done);text-decoration-thickness:1.5px}
 .em1{padding:var(--s5) var(--s4);color:var(--text-2);font-size:14px;text-align:center}
 
-/* ===== 10. Хот: эхлээд зөвхөн таных тод, .all үед борлуулалтын өнгө ===== */
+/* ===== 10. Хот: сул = ногоон, таных = алтан, зарагдсан = бүдэг. .all-гүй үед зөвхөн таных тод ===== */
 .mp{display:block;width:100%;padding:14px var(--s4) var(--s4);transition:transform var(--t-fast) var(--ease)}
 .mp:active{transform:scale(.985)}
 .mp .h{display:flex;align-items:center;gap:var(--s2);margin-bottom:14px}
@@ -329,16 +333,31 @@ button.row:active,a.row:active{background:var(--press)}
 .mini.m-resort span{gap:2px}
 .mini.m-resort i{border-radius:2px}
 .mini .mine{background:var(--mine);box-shadow:0 0 10px 1px rgba(232,197,71,.65)}
-.all .mini .sold{background:var(--sold)}
+.all .mini i{box-shadow:0 2px 4px -1px rgba(0,0,0,.45)}
+.all .mini .gp{box-shadow:none}
+.all .mini .sold{background:#2A3A33}
 .all .mini .resv{background:var(--reserved)}
-.all .mini .free{background:var(--free)}
-.all .mini.m-haus .free{animation:soft 2.8s ease-in-out infinite}
+.all .mini .free{background:var(--free);box-shadow:0 0 7px -1px rgba(61,207,142,.55)}
+.all .mini .mine{box-shadow:0 0 10px 1px rgba(232,197,71,.65)}
+/* Зах, Ресортод сул нэгж олон: утсыг ачаалахгүйн тулд дөрөв тутмын нэг нь л лугшина */
+.all .mini.m-haus .free,.all .mini .free:nth-child(4n){animation:soft 2.8s ease-in-out infinite}
+.all .mini .free:nth-child(3n){animation-delay:-1.1s}
+.strip .u.free:not(:nth-child(4n))::after{animation:none}
 @keyframes soft{50%{opacity:.6}}
 .lgx .sale{display:none}
 .all .lgx .sale{display:inline}
 .lg.pin{display:grid;place-items:center;color:var(--gold-400)}
-.sheet .kinds{margin-bottom:var(--s4)}
-.kinds{--inset:16px}
+/* том план */
+.kh{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s2);font-size:14px}
+.kh span{color:var(--free);font-size:var(--fs-sm);font-weight:400;white-space:nowrap}
+.strip{position:relative;display:grid;gap:5px;margin:0 calc(-1*var(--s4)) var(--s4);padding:6px var(--s4) 10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip>div{display:flex;gap:5px;width:max-content}
+.strip .u{flex:none;width:48px;height:44px}
+.blocks{display:grid;gap:var(--s3);margin-bottom:var(--s4)}
+.blocks h3{margin-bottom:6px;color:var(--text-2);font-size:var(--fs-label);font-weight:400}
+.blocks section>div{display:flex;gap:4px}
+.blocks .u{flex:1;min-width:0;height:34px}
 
 /* ===== 11. Цонх (bottom sheet), мэдэгдэл ===== */
 .scrim{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;background:var(--scrim);animation:dim var(--t-base)}

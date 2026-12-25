@@ -153,7 +153,7 @@
   <main class="screen" data-screen="list" data-title="Чеклист" hidden></main>
 
   <!-- ================= ХОТ ================= -->
-  <main class="screen" data-screen="city" data-title="Хот" hidden>
+  <main class="screen all" data-screen="city" data-title="Хот" hidden>
     <div class="intro">
       <h2>Цонжин Кибер Сити</h2>
       <p>Таны хаус 12, талбай А-101 шараар тодорсон.</p>
@@ -161,7 +161,7 @@
     <div id="maps"></div>
     <div class="lgx">
       <div class="lgd"><span class="sale" style="--c:var(--free)">сул</span><span class="sale" style="--c:var(--reserved)">захиалсан</span><span class="sale" style="--c:var(--sold)">зарагдсан</span><span style="--c:var(--mine)">таных</span></div>
-      <button class="btn o" id="sale" aria-pressed="false">Сул нэгж харах</button>
+      <button class="btn o" id="sale" aria-pressed="false">Зөвхөн өөрийнхийг харах</button>
     </div>
     <h2 class="lbl">Хотын газрууд</h2>
     <div class="card assets">
@@ -248,12 +248,12 @@ function show(name) {
 /* ---------- хотхоны план (v5-ын өгөгдөл) ---------- */
 const FREE = [2, 9, 14, 23, 24, 26, 32, 34, 38, 40, 44, 46, 52, 53, 54], MINE = 12;
 const state = n => n === MINE ? 'mine' : FREE.includes(n) ? 'free' : 'sold';
-const NAME = { free: ['Сул', 'g'], sold: ['Зарагдсан', 'm'], mine: ['Таных', 'y'] };
+const NAME = { free: ['Сул', 'g'], resv: ['Захиалсан', 'y'], sold: ['Зарагдсан', 'm'], mine: ['Таных', 'y'] };
 const COL = [1, 3, 4, 6, 7, 9];
 const plan = () => [2, 5, 8].map(c => `<i class="road" style="grid-column:${c}"></i>`).join('') +
   Array.from({ length: 9 }, (_, r) => COL.map((c, i) => {
     const n = (8 - r) * 6 + i + 1, s = state(n);
-    return `<button class="u ${s}" style="grid-area:${r + 1}/${c};--d:-${n % 7 * .4}s" data-u="${n}" aria-label="Сингл хаус №${n}, ${NAME[s][0]}">${n}</button>`;
+    return `<button class="u ${s}" style="grid-area:${r + 1}/${c};--d:-${n % 7 * .4}s" data-u="haus:${n}" aria-label="Сингл хаус №${n}, ${NAME[s][0]}">${n}</button>`;
   }).join('')).join('');
 $('#plan').innerHTML = plan();
 $('#free').textContent = FREE.length + ' сул';
@@ -265,13 +265,28 @@ const ZS = 'А5,А59,А69,А91,А92,А93,А94,А95,Б28,Б29,Б30,Б31,Б32,А74
 const ZR = 'А106,Б45,А107,А84,А82,А83,А71,А72,Б19,Б18'.split(',');
 const RS = [416, 329, 428, 328, 425, 422, 518, 421, 505, 519], RR = [205, 225, 525, 530, 521, 507, 517, 224, 404, 407, 420, 411, 301, 419, 501, 512, 528, 527, 427, 211];
 const CITY = {
-  haus: { i: 'house', n: 'Сингл хаус · Бөртэ хотхон', st: state, rows: rng(8, 0).map(r => [[1], [2, 3], [4, 5], [6]].map(g => g.map(c => r * 6 + c))) },
-  zakh: { i: 'store', n: 'Цонжин Зах', st: u => u === 'А101' ? 'mine' : ZS.includes(u) ? 'sold' : ZR.includes(u) ? 'resv' : 'free', rows: [[pre('Б', rng(25, 1)), pre('А', rng(54, 1))], [pre('Б', rng(50, 26)), pre('А', rng(108, 55))]], kinds: [['Захын хуурай талбай, 20 м²', 'А'], ['Захын нойтон талбай, 40 м²', 'Б']] },
-  town: { i: 'bld', n: 'Таунхаус · Баатрууд хотхон', st: () => 'sold', rows: [8, 6, 4, 2].map(b => [rng(1, 10).map(n => b * 100 + n), rng(10, 1).map(n => (b - 1) * 100 + n)]) },
-  resort: { i: 'bed', n: 'Цонжин Ресорт', st: u => RS.includes(u) ? 'sold' : RR.includes(u) ? 'resv' : 'free', rows: [5, 4, 3, 2].map(f => [rng(1, 16).map(n => f * 100 + n), rng(17, 32).map(n => f * 100 + n)]), kinds: [['Ресортын өрөө, 72 м²', '']] }
+  haus: { i: 'house', n: 'Сингл хаус · Бөртэ хотхон', nm: u => 'Сингл хаус №' + u, buy: 'Энэ хаусыг авах', st: state, rows: rng(8, 0).map(r => [[1], [2, 3], [4, 5], [6]].map(g => g.map(c => r * 6 + c))) },
+  zakh: { i: 'store', n: 'Цонжин Зах', nm: u => `Захын талбай ${u} · ${u[0] === 'Б' ? 'нойтон, 40' : 'хуурай, 20'} м²`, buy: 'Энэ талбайг авах', st: u => u === 'А101' ? 'mine' : ZS.includes(u) ? 'sold' : ZR.includes(u) ? 'resv' : 'free', rows: [[pre('Б', rng(25, 1)), pre('А', rng(54, 1))], [pre('Б', rng(50, 26)), pre('А', rng(108, 55))]], kinds: [['Захын хуурай талбай, 20 м²', 'А'], ['Захын нойтон талбай, 40 м²', 'Б']] },
+  town: { i: 'bld', n: 'Таунхаус · Баатрууд хотхон', nm: u => 'Таунхаус ' + u, st: () => 'sold', rows: [8, 6, 4, 2].map(b => [rng(1, 10).map(n => b * 100 + n), rng(10, 1).map(n => (b - 1) * 100 + n)]) },
+  resort: { i: 'bed', n: 'Цонжин Ресорт', nm: u => 'Ресортын өрөө ' + u, buy: 'Энэ өрөөг авах', st: u => RS.includes(u) ? 'sold' : RR.includes(u) ? 'resv' : 'free', rows: [5, 4, 3, 2].map(f => [rng(1, 16).map(n => f * 100 + n), rng(17, 32).map(n => f * 100 + n)]), kinds: [['Ресортын өрөө, 72 м²', '']] }
 };
 const count = (k, p = '') => { const a = CITY[k].rows.flat(2).filter(u => String(u).startsWith(p)); return [a.filter(u => CITY[k].st(u) === 'free').length, a.length]; };
 $('#maps').innerHTML = Object.entries(CITY).map(([k, m]) => `<button class="card mp" data-map="${k}" aria-haspopup="dialog"><span class="h"><svg><use href="#${m.i}"/></svg><b>${m.n}</b><svg class="chr"><use href="#zoom"/></svg></span><span class="mini m-${k}" aria-hidden="true">${m.rows.map(r => `<span>${r.map(g => g.map(u => `<i class="${m.st(u)}"></i>`).join('')).join('<i class="gp"></i>')}</span>`).join('')}</span></button>`).join('');
+
+/* том план: нэгж бүр дарагдана */
+const TOWN = { 8: 'TEMUGE', 7: 'BELGUTEI', 6: 'KHASAR', 5: 'SUBUTAI', 4: 'JELME', 3: 'ZELME', 2: 'MUKHULAI', 1: 'BOORCHI' };
+const unit = (k, u, i) => { const s = CITY[k].st(u); return `<button class="u ${s}" style="--d:-${i % 7 * .4}s" data-u="${k}:${u}" aria-label="${CITY[k].nm(u)}, ${NAME[s][0]}">${k === 'town' ? String(u).slice(1) : u}</button>`; };
+const line2 = (k, g) => `<div>${g.map((u, i) => unit(k, u, i)).join('')}</div>`;
+const strip = (k, rows) => `<div class="strip" tabindex="0" role="group" aria-label="${CITY[k].n}">${rows}</div>`;
+const legend = (...a) => `<div class="lgd">${a.map(([t, c]) => `<span style="--c:var(--${c})">${t}</span>`).join('')}</div>`;
+const LG = { free: ['сул', 'free'], resv: ['захиалсан', 'reserved'], sold: ['зарагдсан', 'sold'], mine: ['таных', 'mine'] };
+const BIG = {
+  haus: () => `<div class="plan"><div class="g">${plan()}</div></div>` + legend(LG.free, LG.sold, LG.mine),
+  zakh: () => CITY.zakh.kinds.map(([t, p], i) => kindHead('zakh', t, p) + strip('zakh', CITY.zakh.rows.map(r => line2('zakh', r[1 - i])).join(''))).join('') + legend(LG.free, LG.resv, LG.sold, LG.mine),
+  town: () => `<div class="blocks">${CITY.town.rows.flat().map(g => { const c = g[0] / 100 | 0; return `<section><h3>${TOWN[c]} · ${c}01–${c}10</h3>${line2('town', g)}</section>`; }).join('')}</div>`,
+  resort: () => CITY.resort.kinds.map(([t, p]) => kindHead('resort', t, p)).join('') + strip('resort', CITY.resort.rows.map(r => line2('resort', r.flat())).join('')) + legend(LG.free, LG.resv, LG.sold)
+};
+const kindHead = (k, t, p) => { const [f, a] = count(k, p); return `<h3 class="kh">${t}<span>${f} / ${a} сул</span></h3>`; };
 
 /* ---------- чеклист: даалгавар автоматаар оногдоно, хүн зөвхөн зорилгоо нэмнэ ---------- */
 const WD = ['Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя', 'Ня'], p2 = n => String(n).padStart(2, '0');
@@ -328,17 +343,15 @@ const SHEET = {
     const x = tasks(cur).find(x => x.k === k), old = x.d < NOW;
     return head(esc(x.t), old ? '<span class="pill g">Дууссан</span>' : '') + `<p>${dayN(x.d)}${x.h ? ', ' + x.h : ''} · ${x.mine ? 'Миний зорилго' : 'Автоматаар оногдсон даалгавар'}${old ? '<br>Өнгөрсөн өдрийн бүртгэлийг зөвхөн харна.' : ''}</p><div class="stack">${old ? '' : `<button class="btn" data-done="${k}">${x.on ? 'Дуусаагүй болгох' : 'Дууссан гэж тэмдэглэх'}</button>`}${x.mine ? `<button class="btn bad" data-drop="${x.id}">Устгах</button>` : '<button class="btn o" data-close>Хаах</button>'}</div>`;
   },
-  map: k => {
-    const m = CITY[k];
-    if (k === 'haus') return head(m.n, `<span class="pill g">${FREE.length} сул</span>`) + `<div class="plan"><div class="g">${plan()}</div><div class="lgd"><span style="--c:var(--free)">сул</span><span style="--c:var(--sold)">зарагдсан</span><span style="--c:var(--mine)">таных</span></div></div>` + btn('Байр авах', 'btn');
-    if (k === 'town') return head(m.n) + '<p>Таунхаус бүгд зарагдсан. Авах хүсэлтээ үлдээж болно.</p><div class="stack">' + btn('Үнэ тооцоолох', 'btn') + btn('Борлуулагчаас асуух') + '</div>';
-    return head(m.n) + `<div class="card kinds">${m.kinds.map(([t, p]) => { const [f, a] = count(k, p); return `<div class="row"><span class="t"><b>${t}</b></span><span class="pill g">${f} / ${a} сул</span></div>`; }).join('')}</div><div class="stack">${btn('Байр авах', 'btn')}<div class="two">${btn('Чатлах')}${btn('Үзлэг товлох')}</div></div>`;
-  },
-  unit: n => {
-    const s = state(+n), h = head('Сингл хаус №' + n, `<span class="pill ${NAME[s][1]}">${NAME[s][0]}</span>`);
+  map: k => head(CITY[k].n, k === 'haus' ? `<span class="pill g">${FREE.length} сул</span>` : '') +
+    (k === 'town' ? '<p>Таунхаус бүгд зарагдсан. Авах хүсэлтээ үлдээж болно.</p>' : '') + BIG[k]() +
+    (k === 'town' ? btn('Үнэ тооцоолох', 'btn') : btn('Байр авах', 'btn')),
+  unit: id => {
+    const [k, v] = id.split(':'), u = /^\d+$/.test(v) ? +v : v, m = CITY[k], s = m.st(u);
+    const h = head(m.nm(u), `<span class="pill ${NAME[s][1]}">${NAME[s][0]}</span>`);
     if (s === 'mine') return h + btn('Дэлгэрэнгүй', 'btn');
-    if (s === 'sold') return h + '<p>Энэ нэгж эзэнтэй. Сул нэгжийг ногооноор тэмдэглэсэн.</p>' + btn('Борлуулагчаас асуух');
-    return h + `<div class="stack">${btn('Энэ хаусыг авах', 'btn')}<div class="two">${btn('Чатлах')}${btn('Үзлэг товлох')}</div>${btn('<svg><use href="#calc"/></svg>Үнэ тооцоолох')}</div>`;
+    if (s !== 'free') return h + `<p>${k === 'town' ? 'Таунхаус бүгд зарагдсан. Авах хүсэлтээ үлдээж болно.' : 'Энэ нэгж эзэнтэй. Сул нэгжийг ногооноор тэмдэглэсэн.'}</p>` + btn('Борлуулагчаас асуух');
+    return h + `<div class="stack">${btn(m.buy, 'btn')}<div class="two">${btn('Чатлах')}${btn('Үзлэг товлох')}</div>${btn('<svg><use href="#calc"/></svg>Үнэ тооцоолох')}</div>`;
   }
 };
 const outside = () => $$('#app > :not(#scrim):not(#toast)');
@@ -375,10 +388,15 @@ document.addEventListener('click', e => {
   if (task) return open_(SHEET.task(task));
   if (k) { close_(); return toggle(k); }
   if (drop) { goals = goals.filter(g => g.id !== +drop); close_(); drawList(); return toast('Зорилгыг устгалаа.'); }
-  if (map) return open_(SHEET.map(map));
+  if (map) {
+    open_(SHEET.map(map));
+    const m = $('#sheet .strip .mine');
+    if (m) { const s = m.closest('.strip'); s.scrollLeft = m.offsetLeft - s.clientWidth / 2; }
+    return;
+  }
   if (b.id === 'sale') {
     const on = $('[data-screen=city]').classList.toggle('all');
-    b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-pressed', !on);
     b.textContent = on ? 'Зөвхөн өөрийнхийг харах' : 'Сул нэгж харах';
     return;
   }
