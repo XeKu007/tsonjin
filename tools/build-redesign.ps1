@@ -3,6 +3,8 @@
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/..").Path
 $t = [IO.File]::ReadAllText("$root/tsonjin-v5.html")
+# v5-д нэмсэн [V5+] хэсгийг жишээ загвар өөрөө агуулдаг тул давхардуулахгүй
+$t = [regex]::Replace($t, '(?s)/\* \[V5\+\].*?/\* \[/V5\+\] \*/\n', '')
 $css = [IO.File]::ReadAllText("$root/redesign/redesign.css")
 $js = [IO.File]::ReadAllText("$root/redesign/redesign.js")
 
