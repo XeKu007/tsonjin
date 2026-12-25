@@ -1,0 +1,289 @@
+/* Цонжин · Luxury Green
+   Классын нэрс tsonjin-v5.html-ийнхтэй ижил (.btn .card .row .five .ms .pill …).
+   Дүрэм: алтан = таных / идэвхтэй, тод ногоон = сул нэгж, улаан = аюултай үйлдэл. */
+
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(../v4/fonts/Onest-400.ttf)}
+@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(../v4/fonts/Onest-600.ttf)}
+
+/* ===== 1. Хувьсагч ===== */
+:root{
+  color-scheme:dark;
+
+  /* суурь */
+  --bg:#0B1210;
+  --bg-raised:#0F1A16;
+  --surface:#15241E;
+  --surface-hi:#1B2E26;
+  --surface-glass:rgba(27,46,38,.62);
+  --glass:rgba(11,18,16,.68);
+  --glass-fill:rgba(255,255,255,.06);
+  --press:rgba(255,255,255,.04);
+  --scrim:rgba(4,8,7,.6);
+
+  /* брэнд */
+  --green-700:#1F6B4A;
+  --green-600:#278358;
+  --green-500:#2E9B6A;
+  --gold-600:#C9A227;
+  --gold-400:#E8C547;
+
+  /* текст */
+  --text:#F0F5F2;
+  --text-2:#8BA39A;
+  --on-accent:#0B1210;
+
+  /* төлөв */
+  --free:#3DCF8E;
+  --reserved:#A9762E;
+  --sold:#32443C;
+  --mine:var(--gold-400);
+  --danger:#E05A5A;
+  --danger-text:#F07C7C;
+  --info:#8FC6E6;
+
+  /* gradient. Товчны ногоон 500-аас эхэлнэ: бараг хар бичиг хоёр захад нь уншигдана */
+  --grad-primary:linear-gradient(105deg,var(--green-500) 0%,#6F9E48 52%,var(--gold-600) 100%);
+  --grad-green:linear-gradient(135deg,var(--green-700),var(--green-600));
+  --grad-progress:linear-gradient(90deg,var(--green-500),var(--gold-400));
+
+  /* хүрээ, гэрэл, сүүдэр */
+  --line:rgba(255,255,255,.06);
+  --line-strong:rgba(255,255,255,.14);
+  --edge:inset 0 1px 0 rgba(255,255,255,.05);
+  --shadow-card:0 10px 30px -12px rgba(0,0,0,.55);
+  --shadow-sheet:0 -20px 60px rgba(0,0,0,.55);
+  --glow-primary:0 8px 24px -8px rgba(126,160,68,.5);
+
+  /* хэлбэр */
+  --r-sm:10px;
+  --r-md:14px;
+  --r-lg:20px;
+  --r-xl:24px;
+  --r-full:999px;
+  --blur:blur(20px) saturate(160%);
+
+  /* зай */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:28px;
+
+  /* үсэг */
+  --font:Onest,Inter,-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  --fs-label:12px;
+  --fs-sm:13px;
+  --fs-body:15px;
+  --fs-title:17px;
+  --fs-h1:22px;
+  --fs-display:46px;
+  --track-title:-.015em;
+
+  /* хөдөлгөөн */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --t-fast:.14s;
+  --t-base:.26s;
+
+  /* бүтэц */
+  --hd:calc(56px + env(safe-area-inset-top));
+  --tab:calc(64px + env(safe-area-inset-bottom));
+}
+
+/* ===== 2. Суурь ===== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:#060A09;color:var(--text);font:400 var(--fs-body)/1.45 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3,b{font-weight:600}
+button,input{font:inherit;color:inherit}
+button{padding:0;border:0;background:none;text-align:left;cursor:pointer}
+svg{display:block;flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+small{display:block;color:var(--text-2);font-size:var(--fs-sm);line-height:18px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold-400);outline-offset:2px}
+
+.phone{position:relative;width:100%;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;isolation:isolate;background:
+  radial-gradient(120% 45% at 85% 0%,rgba(46,155,106,.2),transparent 70%),
+  radial-gradient(90% 40% at 0% 100%,rgba(201,162,39,.09),transparent 70%),
+  var(--bg)}
+@media(min-width:600px){
+  body{display:grid;place-items:center}
+  .phone{width:390px;height:min(844px,calc(100vh - 32px));border-radius:36px;box-shadow:0 0 0 1px var(--line-strong),0 30px 80px rgba(0,0,0,.6)}
+}
+
+/* гүйлгэх хэсэг шилэн толгой, табын ДООГУУР өнгөрнө */
+.screen{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;padding:calc(var(--hd) + var(--s2)) var(--s4) calc(var(--tab) + var(--s5));scrollbar-width:none;animation:fade var(--t-base) var(--ease)}
+.screen::-webkit-scrollbar{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+/* ===== 3. Толгой, доод таб ===== */
+.hd,.tabs,.composer{position:absolute;left:0;right:0;z-index:3;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.hd{top:0;display:flex;align-items:center;height:var(--hd);padding:env(safe-area-inset-top) var(--s2) 0;border-bottom:1px solid var(--line)}
+.hd h1{flex:1;min-width:0;overflow:hidden;font-size:var(--fs-title);letter-spacing:var(--track-title);text-align:center;text-overflow:ellipsis;white-space:nowrap}
+.hd .side{display:flex;width:88px}
+.hd .side:last-child{justify-content:flex-end}
+.ib{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%}
+.own{width:34px;height:34px;border-radius:50%;background:url(../v4/logo/tsonjin.jpg) 53% 51%/114%}
+
+.tabs{bottom:0;display:flex;height:var(--tab);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--line)}
+.tabs button{position:relative;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:var(--s1);color:var(--text-2);font-size:11.5px;line-height:14px;transition:color var(--t-base)}
+.tabs button::before{content:"";position:absolute;top:-1px;width:28px;height:2px;border-radius:0 0 2px 2px;background:var(--gold-400);box-shadow:0 2px 12px rgba(232,197,71,.7);opacity:0;transform:scaleX(.3);transition:opacity var(--t-base),transform var(--t-base) var(--ease)}
+.tabs .on{color:var(--text)}
+.tabs .on svg{color:var(--gold-400)}
+.tabs .on::before{opacity:1;transform:none}
+
+.bdg{position:absolute;top:4px;left:calc(50% + 3px);min-width:18px;height:18px;padding:0 5px;border-radius:var(--r-full);background:var(--danger);color:var(--on-accent);font-size:11.5px;font-weight:600;line-height:18px;text-align:center}
+.bdg.y{background:var(--gold-400)}
+
+/* ===== 4. Товч ===== */
+.btn{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:50px;padding:var(--s3) var(--s4);border:1px solid transparent;border-radius:var(--r-md);background:var(--grad-primary) border-box;color:var(--on-accent);font-weight:600;text-align:center;box-shadow:var(--glow-primary),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.o{border-color:var(--line-strong);background:var(--glass-fill);color:var(--text);box-shadow:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn.bad{border-color:rgba(224,90,90,.35);background:rgba(224,90,90,.08);color:var(--danger-text);box-shadow:none}
+.btn:disabled{opacity:.4;box-shadow:none;cursor:default}
+.two{display:flex;gap:var(--s2)}
+.two>*{flex:1}
+.stack{display:grid;gap:var(--s2)}
+
+/* дарахад */
+.btn,.ib,.tabs svg,.five i,.qk button,.u,.ban{transition:transform var(--t-fast) var(--ease),color var(--t-base)}
+.btn:active:not(:disabled),.ib:active,.tabs button:active svg,.five button:active i,.qk button:active,.u:active,.ban:active{transform:scale(.97)}
+
+/* ===== 5. Карт, мөр ===== */
+.card{border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--surface);box-shadow:var(--shadow-card),var(--edge);overflow:hidden}
+.card+.card{margin-top:var(--s3)}
+.pad{padding:var(--s4)}
+.lbl{margin:var(--s6) var(--s1) var(--s3);font-size:var(--fs-title);line-height:22px;letter-spacing:var(--track-title)}
+
+.row{position:relative;display:flex;align-items:center;gap:var(--s3);width:100%;min-height:56px;padding:10px var(--s4);transition:background var(--t-fast)}
+.row+.row::before{content:"";position:absolute;top:0;left:var(--inset,50px);right:0;height:1px;background:var(--line)}
+button.row:active{background:var(--press)}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:400;overflow-wrap:anywhere}
+.row>.chr{width:18px;height:18px;color:var(--text-2)}
+.row .mi{color:var(--green-500);filter:brightness(1.25)}
+.assets{--inset:74px}
+.assets .row{min-height:70px}
+
+/* лого */
+.lg{position:relative;flex:none;width:46px;height:46px;border-radius:var(--r-md);background:var(--surface-hi) center/cover}
+.lg .bdg{top:-6px;left:auto;right:-6px}
+.lg.soh{display:grid;place-items:center;border:1px solid rgba(232,197,71,.35);background:rgba(232,197,71,.1);color:var(--gold-400);font-size:12px;font-weight:600}
+.haus{background-image:url(../v4/logo/single-house.jpg)}
+.zakh{background-image:url(../v4/logo/tsonjin-zakh.jpg)}
+.resort{background-image:url(../v4/logo/tsonjin-resort.jpg)}
+.school{background-image:url(../v4/logo/tsonjin-school.jpg)}
+.kg{background-image:url(../v4/logo/zuzu.jpg)}
+
+/* таван чиглэл: таных = алтан цагираг */
+.five{display:flex}
+.five button{flex:1;min-width:0;color:var(--text-2);font-size:var(--fs-label);text-align:center}
+.five i{display:block;width:50px;height:50px;margin:0 auto 7px;border:3px solid var(--bg-raised);border-radius:50%;background-color:var(--surface-hi);background-position:center;background-size:cover;background-clip:padding-box;box-shadow:0 0 0 1px var(--line-strong)}
+.five .on{color:var(--text)}
+.five .on i{box-shadow:0 0 0 1.5px var(--gold-400),0 4px 16px -2px rgba(232,197,71,.3)}
+
+/* төлөв, явц */
+.pill{flex:none;padding:3px 10px;border-radius:var(--r-full);background:color-mix(in srgb,currentColor 13%,transparent);font-size:var(--fs-label);line-height:18px;white-space:nowrap}
+.pill.g{color:var(--free)}
+.pill.y{color:var(--gold-400)}
+.pill.b{color:var(--info)}
+.pill.m{color:var(--text-2)}
+.bar{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:2px;background:var(--grad-progress)}
+
+/* ===== 6. Нүүр ===== */
+.hero{position:relative;margin:calc(-1*(var(--hd) + var(--s2))) calc(-1*var(--s4)) 0;padding:calc(var(--hd) + 132px) var(--s4) 0;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0 0 64px;z-index:-1;background:
+  linear-gradient(180deg,rgba(11,18,16,.35) 0%,rgba(11,18,16,.05) 30%,rgba(11,18,16,.75) 72%,var(--bg) 100%),
+  linear-gradient(rgba(31,107,74,.42),rgba(31,107,74,.42)),
+  url(../v4/home/hero.webp) 50% 0/auto 138%;
+  -webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+.hero .eb{color:var(--gold-400);font-size:var(--fs-label);font-weight:600;letter-spacing:.06em}
+.hero .n{font-size:var(--fs-display);font-weight:600;line-height:54px;letter-spacing:-.03em}
+.hero .n span{color:var(--text-2);font-size:22px;font-weight:400;letter-spacing:0}
+.hero .sub{margin-bottom:var(--s5);color:#C5D3CC;font-size:var(--fs-sm)}
+
+/* миний хаус: зурагтай том карт */
+.estate{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;min-height:208px;padding:var(--s4);isolation:isolate}
+.estate img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.estate::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,18,16,.05) 25%,rgba(11,18,16,.92) 88%)}
+.estate b{font-size:20px;line-height:26px;letter-spacing:var(--track-title)}
+.estate .p{display:flex;justify-content:space-between;margin:2px 0 10px;color:#D3DED8;font-size:var(--fs-sm)}
+.estate .p span:last-child{color:var(--gold-400);font-weight:600}
+
+/* түргэн үйлдэл */
+.qk{display:flex;gap:var(--s2);margin-bottom:var(--s3)}
+.qk button{flex:1;min-width:0;padding:14px 2px 12px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--glass-fill);font-size:var(--fs-label);line-height:16px;text-align:center}
+.qk svg{width:24px;height:24px;margin:0 auto var(--s2);color:var(--gold-400)}
+
+/* хотхоны план: сул нэгж зөөлөн лугшина */
+.plan h3{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s4);font-size:var(--fs-body)}
+.plan h3 span{color:var(--free);font-size:var(--fs-sm);white-space:nowrap}
+.plan .g{display:grid;grid-template-columns:1fr 14px 1fr 1fr 14px 1fr 1fr 14px 1fr;gap:5px 4px}
+.plan .road{grid-row:1/10;width:1px;margin:0 auto;background:repeating-linear-gradient(var(--line-strong) 0 8px,transparent 8px 16px)}
+.u{position:relative;height:30px;border-radius:7px;background:var(--sold);color:#A9BBB2;font-size:var(--fs-label);text-align:center}
+.u.free{background:rgba(61,207,142,.16);box-shadow:inset 0 0 0 1px var(--free);color:var(--free);font-weight:600}
+.u.free::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 12px 1px var(--free);opacity:0;animation:pulse 2.8s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}
+.u.resv{background:var(--reserved);color:#fff}
+.u.mine{background:linear-gradient(135deg,var(--gold-400),var(--gold-600));color:var(--on-accent);font-weight:600}
+@keyframes pulse{50%{opacity:.65}}
+.lgd{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2) var(--s4);margin:var(--s4) 0;color:var(--text-2);font-size:var(--fs-label)}
+.lgd span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:3px;background:var(--c)}
+
+/* мэдээ */
+.ban{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;aspect-ratio:16/10;margin-bottom:var(--s3);padding:var(--s4);isolation:isolate}
+.ban img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.ban::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,18,16,.1) 20%,rgba(11,18,16,.94) 90%)}
+.ban b{display:-webkit-box;overflow:hidden;font-size:var(--fs-title);line-height:23px;letter-spacing:var(--track-title);-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.ban small{margin-top:6px;color:#C5D3CC}
+
+/* ===== 7. Чат ===== */
+.fi{display:block;width:100%;height:46px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:rgba(255,255,255,.05);font-size:16px;transition:border-color var(--t-base),box-shadow var(--t-base)}
+.fi::placeholder{color:var(--text-2);opacity:1}
+.fi:focus{border-color:var(--green-500);box-shadow:0 0 0 3px rgba(46,155,106,.22);outline:0}
+.fi::-webkit-search-cancel-button{filter:invert(.7)}
+.sr{position:relative;display:block;margin-bottom:var(--s5)}
+.sr .fi{padding-left:44px}
+.sr svg{position:absolute;top:14px;left:15px;width:18px;height:18px;color:var(--text-2)}
+/* жагсаалт карт биш, дэлгэцийн өргөнөөр: нэр, сүүлийн үг хоёр л үлдэнэ */
+.chat{--inset:80px;margin:var(--s4) calc(-1*var(--s4)) 0;border-top:1px solid var(--line)}
+.chat .row{min-height:76px}
+.chat .lg{width:52px;height:52px}
+.chat .row b{font-size:16px;line-height:22px}
+.chat .row small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat .un b{font-weight:600}
+.chat .un small{color:#C5D3CC}
+.chat time{align-self:flex-start;padding-top:5px;color:var(--text-2);font-size:var(--fs-label)}
+.em0{padding:40px 0;color:var(--text-2);text-align:center}
+
+.msgs{display:flex;flex-direction:column;gap:var(--s3)}
+.msgs>:first-child{margin-top:auto}
+.ms{max-width:80%;align-self:flex-start}
+.ms p{padding:10px 14px;border:1px solid var(--line);border-radius:18px 18px 18px 6px;background:var(--surface-glass);box-shadow:var(--edge);white-space:pre-wrap;overflow-wrap:anywhere}
+.ms small{margin:5px 6px 0;font-size:11.5px;line-height:15px}
+.ms .by{margin:0 6px 5px}
+.ms.me{align-self:flex-end}
+.ms.me p{border-color:transparent;border-radius:18px 18px 6px 18px;background:var(--grad-green)}
+.ms.me small{text-align:right}
+
+.composer{bottom:0;display:flex;align-items:center;gap:var(--s1);height:var(--tab);padding:0 var(--s2) env(safe-area-inset-bottom);border-top:1px solid var(--line)}
+.composer .fi{flex:1;min-width:0;height:44px;border-radius:var(--r-full)}
+.composer .sd{background:var(--grad-green);color:#fff}
+.composer .sd svg{width:19px;height:19px;fill:currentColor;stroke:none}
+
+/* ===== 8. Профайл ===== */
+.pf{gap:var(--s4);padding:var(--s5) var(--s4);background:radial-gradient(110% 160% at 100% 0%,rgba(46,155,106,.38),transparent 65%)}
+.pf .t b{font-size:var(--fs-h1);font-weight:600;line-height:28px;letter-spacing:var(--track-title)}
+.pf small{margin-top:2px;overflow-wrap:anywhere}
+.pav{display:grid;place-items:center;flex:none;width:68px;height:68px;border:3px solid var(--bg-raised);border-radius:50%;background:var(--surface-hi);background-clip:padding-box;box-shadow:0 0 0 1.5px var(--gold-400);color:#C5D3CC}
+.pav svg{width:30px;height:30px}
+.lout{margin-top:var(--s6)}
+
+/* ===== 9. Цонх (bottom sheet), мэдэгдэл ===== */
+.scrim{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;background:var(--scrim);animation:dim var(--t-base)}
+.sheet{position:relative;width:100%;padding:var(--s6) var(--s4) calc(var(--s5) + env(safe-area-inset-bottom));border-top:1px solid var(--line-strong);border-radius:var(--r-xl) var(--r-xl) 0 0;background:rgba(21,36,30,.78);box-shadow:var(--shadow-sheet);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);animation:up .34s var(--ease)}
+.sheet::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.22)}
+.sheet .h{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s4)}
+.sheet h2{font-size:20px;line-height:26px;letter-spacing:var(--track-title)}
+.sheet p{margin:-4px 0 var(--s4);color:var(--text-2)}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes dim{from{opacity:0}}
+
+.toast{position:absolute;left:var(--s4);right:var(--s4);bottom:calc(var(--tab) + var(--s3));z-index:6;padding:14px var(--s4);border:1px solid var(--line-strong);border-radius:var(--r-md);background:rgba(27,46,38,.94);box-shadow:var(--shadow-card);font-size:14px;animation:fade var(--t-base) var(--ease)}
+
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
