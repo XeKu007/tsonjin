@@ -166,7 +166,6 @@ nav{display:flex}nav button{position:relative;flex:1;height:56px;padding-top:9px
 .q4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 12px}.q4 button{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--cell);font-weight:400}.q4 button:active{background:#1a241f}.q4 i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:#17402c;color:#5fe0a0}.q4 svg{width:22px;height:22px}
 .steps{margin-bottom:12px}.steps .row{min-height:60px}.steps .row+.row:before{left:60px}.steps .n{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#17402c;color:#5fe0a0;font-weight:400}.steps .row:first-child .n{background:var(--ac);color:#fff}
 #hd.gm{flex-direction:column}#hd.gm h1{line-height:21px}.gst{padding:0 9px;border-radius:9px;background:rgba(0,0,0,.3);color:#f0cf86;font-size:11.5px;line-height:17px}
-#ph.in .btn.w{margin:0 0 14px}#ph.in .steps{width:100%;margin:22px 0 14px;text-align:left}#ph.in .steps .row{min-height:52px;cursor:default}
 .tk .c{position:relative}.cf{position:absolute;top:50%;left:50%;width:6px;height:6px;margin:-3px;border-radius:2px;pointer-events:none}
 .cm{margin:-8px -11px -16px}.fl{position:sticky;top:-8px;z-index:2;display:flex;gap:8px;padding:12px 11px;overflow-x:auto;background:linear-gradient(var(--bg) 70%,transparent);scrollbar-width:none}.fl::-webkit-scrollbar{display:none}.fl button{flex:none;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.13);border-radius:20px;background:#1b2520;font-size:13.5px;box-shadow:0 6px 18px rgba(0,0,0,.35)}.fl .on{border-color:var(--ac);background:#17402c;color:#eafff3;font-weight:400}
 .cs{position:relative;padding:12px 11px 18px;background:var(--cell)}.cs+.cs{margin-top:12px}.cs+.cs:before{content:"";position:absolute;top:-7px;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,#f2b705 0 14px,#0000 14px 26px);opacity:.6}
@@ -626,7 +625,7 @@ const _pickV4=A.pick;A.pick=(d,b)=>d.k==='chat'&&!online()?sayErr():_pickV4(d,b)
 const PRICE = { zakh: [42, '42 сая ₮-өөс'], resort: [252, '252 сая ₮-өөс'], town: [500, '500 сая ₮'], haus: [650, '650 сая ₮'] };
 const news = () => `${lbl('Мэдээ')}${carousel(DATA.news)}<button class="btn o" data-go="news">Бүх мэдээ</button>`;
 const STEPS = [['Байр харах', 'Сул нэгжээ хотын зургаас сонгоно', 'data-a="tab" data-k="city"'], ['Үнэ бодох', 'Төлбөрийн нөхцөлөө харьцуулна', 'data-go="calc:haus"'], ['Үзлэг товлох', 'Өдөр, цагаа сонгоно', 'data-go="visit:haus"']];
-const steps = tag => `<div class="card steps">${STEPS.map(([t, s, a], i) => `<${tag} class="row" ${tag === 'button' ? a : ''}><span class="n">${i + 1}</span><span class="t"><b>${t}</b>${tag === 'button' ? `<small>${s}</small>` : ''}</span>${tag === 'button' ? ic('chr', 18) : ''}</${tag}>`).join('')}</div>`;
+const steps = () => `<div class="card steps">${STEPS.map(([t, s, a], i) => `<button class="row" ${a}><span class="n">${i + 1}</span><span class="t"><b>${t}</b><small>${s}</small></span>${ic('chr', 18)}</button>`).join('')}</div>`;
 
 /* ===== Нүүр ===== */
 const banner = h => `<section class="hb"><img src="home/hero.webp" alt="">${h}</section>`;
@@ -640,7 +639,7 @@ T.home[3] = () => {
     S.req.filter(r => r.st < 3).slice(0, 1).map(reqRow).join('') + news();
 };
 /* зочин: нэвтрэлгүй хийх гурван алхам */
-GT.home = () => banner('<h2>Цонжин Кибер Сити</h2><p>Монголын анхны хувийн хот</p>') + steps('button') +
+GT.home = () => banner('<h2>Цонжин Кибер Сити</h2><p>Монголын анхны хувийн хот</p>') + steps() +
   `<button class="btn" data-go="buys">Байр авах</button>${lbl('Хотын газрууд')}${five()}${news()}`;
 
 /* ===== Чеклист: өнөөдрийн явцын цагираг, зурвас ===== */
@@ -746,21 +745,13 @@ F.buy = f => {
 const _me = T.me[3];
 T.me[3] = () => _me().replace('</button>', '</button><dl class="card sts"><div><dt>Гэрээ А-101</dt><dd>№ЖИШЭЭ-1</dd></div><div><dt>Гэрчилгээ</dt><dd class="y">Шилжүүлээгүй</dd></div><div><dt>Барилгын явц</dt><dd class="g">62%</dd></div></dl>');
 
-/* ===== толгойн «Зочин горим», нэвтрэх дэлгэц ===== */
+/* ===== толгойн «Зочин горим» ===== */
 const _draw = draw;
 draw = function (kp) {
   _draw(kp);
   const g = S.guest && (S.in || cur());
   $('#hd').classList.toggle('gm', !!g);
   if (g) $('#hd h1')?.insertAdjacentHTML('afterend', '<span class="gst">Зочин горим</span>');
-  if (!S.in && !cur()) {
-    const w = $('#bd [data-a=login]'), o = $('#bd [data-a=guest]');
-    o.className = 'btn';
-    o.removeAttribute('style');
-    o.style.marginBottom = '10px';
-    w.before(o);
-    o.insertAdjacentHTML('beforebegin', steps('div'));
-  }
 };
 
 /* ===== интернэт буцаж ирэхэд: зурвас хураагдаж, «Холбогдлоо» ===== */
