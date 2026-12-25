@@ -152,7 +152,8 @@ small{display:block;color:var(--text-2);font-size:var(--fs-sm);line-height:18px}
 
 .row{position:relative;display:flex;align-items:center;gap:var(--s3);width:100%;min-height:56px;padding:10px var(--s4);transition:background var(--t-fast)}
 .row+.row::before{content:"";position:absolute;top:0;left:var(--inset,50px);right:0;height:1px;background:var(--line)}
-button.row:active{background:var(--press)}
+a.row{color:inherit;text-decoration:none}
+button.row:active,a.row:active{background:var(--press)}
 .row .t{flex:1;min-width:0}
 .row .t b{display:block;font-weight:400;overflow-wrap:anywhere}
 .row>.chr{width:18px;height:18px;color:var(--text-2)}
@@ -274,9 +275,74 @@ button.row:active{background:var(--press)}
 .pav svg{width:30px;height:30px}
 .lout{margin-top:var(--s6)}
 
-/* ===== 9. Цонх (bottom sheet), мэдэгдэл ===== */
+/* ===== 9. Чеклист ===== */
+.intro{margin:var(--s3) var(--s1) var(--s5)}
+.intro h2{font-size:var(--fs-h1);line-height:28px;letter-spacing:var(--track-title)}
+.intro p{margin-top:2px;color:var(--text-2)}
+.intro .bar{margin-top:var(--s4)}
+.intro .bar i{transition:width var(--t-base) var(--ease)}
+.lbl:has(small,button){display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3)}
+.lbl small{font-weight:400;letter-spacing:0}
+.lbl button{margin:-12px 0;padding:12px 0 12px var(--s4);color:var(--gold-400);font-size:14px}
+
+.wk{padding:var(--s2) var(--s2) var(--s3)}
+.wk .m{display:flex;align-items:center;justify-content:space-between}
+.wk .m b{font-size:14px}
+.wk .m .ib{color:var(--text-2)}
+.wk .m svg{width:18px;height:18px}
+.wk .m .ib:first-child svg{transform:scaleX(-1)}
+.wk .d{display:flex;gap:2px}
+.wk .d button{position:relative;flex:1;min-width:0;padding:var(--s2) 0 15px;border-radius:var(--r-md);font-size:16px;font-weight:600;line-height:22px;text-align:center}
+.wk .d small{font-size:var(--fs-label);font-weight:400}
+.wk .now{color:var(--gold-400)}
+.wk .on{background:var(--grad-green);color:#fff}
+.wk .on small{color:#D9EBE2}
+.wk .has::after{content:"";position:absolute;bottom:7px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold-400)}
+.wk .dn::after{background:var(--text-2)}
+
+.tks{--inset:56px}
+.tk{gap:0;min-height:64px;padding:0 var(--s4) 0 0}
+.ck{display:grid;place-items:center;flex:none;width:56px;min-height:64px}
+.ck i{display:grid;place-items:center;width:24px;height:24px;border:1.5px solid #5F7A6E;border-radius:50%;transition:transform var(--t-fast) var(--ease)}
+.ck:active i{transform:scale(.88)}
+.ck svg{width:15px;height:15px;stroke-width:2.6}
+.ck[aria-checked=true] i{border-color:transparent;background:var(--grad-green);color:#fff}
+.tk .t{min-height:64px;padding:10px var(--s3) 10px 0}
+.tk .t b{line-height:20px}
+.tk.fin b{color:var(--text-2)}
+.em1{padding:var(--s5) var(--s4);color:var(--text-2);font-size:14px;text-align:center}
+
+/* ===== 10. Хот: эхлээд зөвхөн таных тод, .all үед борлуулалтын өнгө ===== */
+.mp{display:block;width:100%;padding:14px var(--s4) var(--s4);transition:transform var(--t-fast) var(--ease)}
+.mp:active{transform:scale(.985)}
+.mp .h{display:flex;align-items:center;gap:var(--s2);margin-bottom:14px}
+.mp .h b{flex:1;min-width:0}
+.mp .h svg{width:20px;height:20px;color:var(--gold-400)}
+.mp .h .chr{width:18px;height:18px;color:var(--text-2)}
+.mini{display:grid;gap:4px}
+.mini span{display:flex;gap:3px}
+.mini i{flex:1;height:14px;border-radius:3px;background:#263730;transition:background var(--t-base)}
+.mini .gp{flex:none;width:8px;background:none}
+.mini.m-zakh span{gap:1px}
+.mini.m-zakh i{height:22px;border-radius:1px}
+.mini.m-zakh .gp{width:5px}
+.mini.m-resort span{gap:2px}
+.mini.m-resort i{border-radius:2px}
+.mini .mine{background:var(--mine);box-shadow:0 0 10px 1px rgba(232,197,71,.65)}
+.all .mini .sold{background:var(--sold)}
+.all .mini .resv{background:var(--reserved)}
+.all .mini .free{background:var(--free)}
+.all .mini.m-haus .free{animation:soft 2.8s ease-in-out infinite}
+@keyframes soft{50%{opacity:.6}}
+.lgx .sale{display:none}
+.all .lgx .sale{display:inline}
+.lg.pin{display:grid;place-items:center;color:var(--gold-400)}
+.sheet .kinds{margin-bottom:var(--s4)}
+.kinds{--inset:16px}
+
+/* ===== 11. Цонх (bottom sheet), мэдэгдэл ===== */
 .scrim{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;background:var(--scrim);animation:dim var(--t-base)}
-.sheet{position:relative;width:100%;padding:var(--s6) var(--s4) calc(var(--s5) + env(safe-area-inset-bottom));border-top:1px solid var(--line-strong);border-radius:var(--r-xl) var(--r-xl) 0 0;background:rgba(21,36,30,.78);box-shadow:var(--shadow-sheet);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);animation:up .34s var(--ease)}
+.sheet{position:relative;width:100%;max-height:92%;overflow:auto;padding:var(--s6) var(--s4) calc(var(--s5) + env(safe-area-inset-bottom));border-top:1px solid var(--line-strong);border-radius:var(--r-xl) var(--r-xl) 0 0;background:rgba(21,36,30,.78);box-shadow:var(--shadow-sheet);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);animation:up .34s var(--ease)}
 .sheet::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.22)}
 .sheet .h{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s4)}
 .sheet h2{font-size:20px;line-height:26px;letter-spacing:var(--track-title)}

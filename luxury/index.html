@@ -38,6 +38,14 @@
   <symbol id="news" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.100.9-2 2-2h2M18 14h-8M15 18h-5M10 6h8v4h-8z"/></symbol>
   <symbol id="gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
   <symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.500h16M8 3v4M16 3v4M13 13h3v3h-3z"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.500 9h7M8.500 12.500h7M8.500 16h4"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 3.800 2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5M8 10.500h5M10.500 8v5"/></symbol>
+  <symbol id="store" viewBox="0 0 24 24"><path d="m3 9 1.500-5h15L21 9M4 11.500V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8.500M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 21v-5h6v5"/></symbol>
+  <symbol id="bed" viewBox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
 </svg>
 
 <div class="phone" id="app">
@@ -83,7 +91,7 @@
 
     <h2 class="lbl">Худалдан авах</h2>
     <div class="qk">
-      <button><svg><use href="#house"/></svg>Байр харах</button>
+      <button data-tab="city"><svg><use href="#house"/></svg>Байр харах</button>
       <button><svg><use href="#key"/></svg>Байр авах</button>
       <button><svg><use href="#date"/></svg>Үзлэг товлох</button>
       <button><svg><use href="#calc"/></svg>Үнэ бодох</button>
@@ -141,6 +149,28 @@
     <div class="ms"><small class="by">Борлуулагч (жишээ)</small><p>Болно. Үзлэгийн цагийг баталгаажууллаа.</p><small>2026-12-25 10:24</small></div>
   </main>
 
+  <!-- ================= ЧЕКЛИСТ (агуулгыг drawList зурна) ================= -->
+  <main class="screen" data-screen="list" data-title="Чеклист" hidden></main>
+
+  <!-- ================= ХОТ ================= -->
+  <main class="screen" data-screen="city" data-title="Хот" hidden>
+    <div class="intro">
+      <h2>Цонжин Кибер Сити</h2>
+      <p>Таны хаус 12, талбай А-101 шараар тодорсон.</p>
+    </div>
+    <div id="maps"></div>
+    <div class="lgx">
+      <div class="lgd"><span class="sale" style="--c:var(--free)">сул</span><span class="sale" style="--c:var(--reserved)">захиалсан</span><span class="sale" style="--c:var(--sold)">зарагдсан</span><span style="--c:var(--mine)">таных</span></div>
+      <button class="btn o" id="sale" aria-pressed="false">Сул нэгж харах</button>
+    </div>
+    <h2 class="lbl">Хотын газрууд</h2>
+    <div class="card assets">
+      <button class="row"><span class="lg school"></span><span class="t"><b>Цонжин Кибер Боардинг Сургууль</b></span><svg class="chr"><use href="#chr"/></svg></button>
+      <button class="row"><span class="lg kg"></span><span class="t"><b>Зузугийн найзууд цэцэрлэг</b></span><svg class="chr"><use href="#chr"/></svg></button>
+      <a class="row" href="https://www.google.com/maps/search/?api=1&amp;query=47.805883%2C107.551020" target="_blank" rel="noopener"><span class="lg pin"><svg><use href="#pin"/></svg></span><span class="t"><b>Газрын зураг · хэрхэн очих</b></span><svg class="chr"><use href="#chr"/></svg></a>
+    </div>
+  </main>
+
   <!-- ================= ПРОФАЙЛ ================= -->
   <main class="screen" data-screen="me" data-title="Миний профайл" hidden>
     <button class="card row pf" aria-label="Хувийн мэдээлэл засах"><span class="pav"><svg><use href="#me"/></svg></span><span class="t"><b>Жишээ Хэрэглэгч</b><small>jishee@example.com</small></span><svg class="chr"><use href="#chr"/></svg></button>
@@ -165,7 +195,7 @@
       <button class="row"><span class="mi"><svg><use href="#key"/></svg></span><span class="t"><b>Байр авах</b></span><svg class="chr"><use href="#chr"/></svg></button>
       <button class="row"><span class="mi"><svg><use href="#calc"/></svg></span><span class="t"><b>Үнэ тооцоолох</b></span><svg class="chr"><use href="#chr"/></svg></button>
       <button class="row"><span class="mi"><svg><use href="#date"/></svg></span><span class="t"><b>Үзлэгийн цаг товлох</b></span><svg class="chr"><use href="#chr"/></svg></button>
-      <button class="row"><span class="mi"><svg><use href="#map"/></svg></span><span class="t"><b>Хотын зураг</b></span><svg class="chr"><use href="#chr"/></svg></button>
+      <button class="row" data-tab="city"><span class="mi"><svg><use href="#map"/></svg></span><span class="t"><b>Хотын зураг</b></span><svg class="chr"><use href="#chr"/></svg></button>
       <button class="row"><span class="mi"><svg><use href="#news"/></svg></span><span class="t"><b>Мэдээ</b></span><svg class="chr"><use href="#chr"/></svg></button>
     </div>
 
@@ -179,8 +209,8 @@
   <nav class="tabs" id="tabs">
     <button data-tab="chat"><svg><use href="#chat"/></svg>Чат<span class="bdg">1</span></button>
     <button data-tab="home"><svg><use href="#home"/></svg>Нүүр</button>
-    <button><svg><use href="#list"/></svg>Чеклист<span class="bdg y">4</span></button>
-    <button><svg><use href="#map"/></svg>Хот</button>
+    <button data-tab="list"><svg><use href="#list"/></svg>Чеклист<span class="bdg y" id="left"></span></button>
+    <button data-tab="city"><svg><use href="#map"/></svg>Хот</button>
     <button data-tab="me"><svg><use href="#me"/></svg>Би</button>
   </nav>
 
@@ -220,12 +250,71 @@ const FREE = [2, 9, 14, 23, 24, 26, 32, 34, 38, 40, 44, 46, 52, 53, 54], MINE = 
 const state = n => n === MINE ? 'mine' : FREE.includes(n) ? 'free' : 'sold';
 const NAME = { free: ['Сул', 'g'], sold: ['Зарагдсан', 'm'], mine: ['Таных', 'y'] };
 const COL = [1, 3, 4, 6, 7, 9];
-$('#plan').innerHTML = [2, 5, 8].map(c => `<i class="road" style="grid-column:${c}"></i>`).join('') +
+const plan = () => [2, 5, 8].map(c => `<i class="road" style="grid-column:${c}"></i>`).join('') +
   Array.from({ length: 9 }, (_, r) => COL.map((c, i) => {
     const n = (8 - r) * 6 + i + 1, s = state(n);
     return `<button class="u ${s}" style="grid-area:${r + 1}/${c};--d:-${n % 7 * .4}s" data-u="${n}" aria-label="Сингл хаус №${n}, ${NAME[s][0]}">${n}</button>`;
   }).join('')).join('');
+$('#plan').innerHTML = plan();
 $('#free').textContent = FREE.length + ' сул';
+
+/* ---------- хот: дөрвөн план (v5-ын өгөгдөл) ---------- */
+const rng = (a, b) => Array.from({ length: Math.abs(b - a) + 1 }, (_, i) => a < b ? a + i : a - i);
+const pre = (p, a) => a.map(n => p + n);
+const ZS = 'А5,А59,А69,А91,А92,А93,А94,А95,Б28,Б29,Б30,Б31,Б32,А74,А104,Б48,А88,Б33,Б34,А66,А50,А102,А103,Б46,Б47,Б25,А51,А52,А80,А99,А100,Б49,Б50,А37,А38,А39,А40,А75,А76,А77,Б35,Б36,Б37,Б38,Б39,Б40,Б41,Б42,Б43,Б44,А41,А42,А43,А45,А46,А47,А98,Б26,Б27,А44,А81,А97,А85,А86,А68,А48,А49,А108,А70,А89,А26,А27,А28,А29'.split(',');
+const ZR = 'А106,Б45,А107,А84,А82,А83,А71,А72,Б19,Б18'.split(',');
+const RS = [416, 329, 428, 328, 425, 422, 518, 421, 505, 519], RR = [205, 225, 525, 530, 521, 507, 517, 224, 404, 407, 420, 411, 301, 419, 501, 512, 528, 527, 427, 211];
+const CITY = {
+  haus: { i: 'house', n: 'Сингл хаус · Бөртэ хотхон', st: state, rows: rng(8, 0).map(r => [[1], [2, 3], [4, 5], [6]].map(g => g.map(c => r * 6 + c))) },
+  zakh: { i: 'store', n: 'Цонжин Зах', st: u => u === 'А101' ? 'mine' : ZS.includes(u) ? 'sold' : ZR.includes(u) ? 'resv' : 'free', rows: [[pre('Б', rng(25, 1)), pre('А', rng(54, 1))], [pre('Б', rng(50, 26)), pre('А', rng(108, 55))]], kinds: [['Захын хуурай талбай, 20 м²', 'А'], ['Захын нойтон талбай, 40 м²', 'Б']] },
+  town: { i: 'bld', n: 'Таунхаус · Баатрууд хотхон', st: () => 'sold', rows: [8, 6, 4, 2].map(b => [rng(1, 10).map(n => b * 100 + n), rng(10, 1).map(n => (b - 1) * 100 + n)]) },
+  resort: { i: 'bed', n: 'Цонжин Ресорт', st: u => RS.includes(u) ? 'sold' : RR.includes(u) ? 'resv' : 'free', rows: [5, 4, 3, 2].map(f => [rng(1, 16).map(n => f * 100 + n), rng(17, 32).map(n => f * 100 + n)]), kinds: [['Ресортын өрөө, 72 м²', '']] }
+};
+const count = (k, p = '') => { const a = CITY[k].rows.flat(2).filter(u => String(u).startsWith(p)); return [a.filter(u => CITY[k].st(u) === 'free').length, a.length]; };
+$('#maps').innerHTML = Object.entries(CITY).map(([k, m]) => `<button class="card mp" data-map="${k}" aria-haspopup="dialog"><span class="h"><svg><use href="#${m.i}"/></svg><b>${m.n}</b><svg class="chr"><use href="#zoom"/></svg></span><span class="mini m-${k}" aria-hidden="true">${m.rows.map(r => `<span>${r.map(g => g.map(u => `<i class="${m.st(u)}"></i>`).join('')).join('<i class="gp"></i>')}</span>`).join('')}</span></button>`).join('');
+
+/* ---------- чеклист: даалгавар автоматаар оногдоно, хүн зөвхөн зорилгоо нэмнэ ---------- */
+const WD = ['Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя', 'Ня'], p2 = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`, day = s => new Date(s + 'T00:00');
+const addD = (s, n) => { const d = day(s); d.setDate(d.getDate() + n); return iso(d); }, wd = s => (day(s).getDay() + 6) % 7;
+const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const NOW = iso(new Date());
+const RULE = [[[0, 1, 2, 3, 4], '07:30', 'Хүүхдээ цэцэрлэгт хүргэх', 'grp'], [[0, 4], '10:00', 'Захын талбайгаа шалгах', 'note'], [[2], '15:00', 'Хаусын явцын зураг үзэх', 'home']];
+const done = new Set();
+let cur = NOW, goals = [{ id: 1, t: '10,000 алхам алхах (жишээ)', d: NOW }];
+const duty = d => {
+  const a = RULE.filter(r => r[0].includes(wd(d))).map(([, h, t, i]) => ({ k: d + '|' + t, t, h, i }));
+  if (d === NOW) a.push({ k: 'req', t: 'Хүсэлтийн явцаа шалгах: Угаалгын өрөөний крант гоожиж байна.', i: 'wrench' }, { k: 'poll', t: 'СӨХ-ийн санал асуулгад оролцох', i: 'list' });
+  return a.map(x => ({ ...x, d, on: d < NOW || done.has(x.k) }));
+};
+const mine = d => goals.filter(g => g.d === d).map(g => ({ ...g, k: 'g' + g.id, i: 'star', mine: 1, on: done.has('g' + g.id) }));
+const tasks = d => [...duty(d), ...mine(d)];
+const dayN = s => s === NOW ? 'Өнөөдөр' : s === addD(NOW, 1) ? 'Маргааш' : `${day(s).getMonth() + 1}-р сарын ${day(s).getDate()}`;
+const tk = x => `<div class="row tk${x.on ? ' fin' : ''}"><button class="ck" role="checkbox" aria-checked="${x.on}" aria-label="${esc(x.t)}" data-done="${x.k}"${x.d < NOW ? ' disabled' : ''}><i>${x.on ? '<svg><use href="#ok"/></svg>' : ''}</i></button><button class="t" data-task="${x.k}"><b>${esc(x.t)}</b><small>${x.h || 'Өдөртөө'}${x.d < NOW ? ', дууссан' : ''}</small></button><svg class="chr"><use href="#${x.i}"/></svg></div>`;
+const group = (L, empty) => `<div class="card tks">${L.map(tk).join('') || `<p class="em1">${empty}</p>`}</div>`;
+function drawList() {
+  const mon = addD(cur, -wd(cur)), t = tasks(NOW), left = t.filter(x => !x.on).length, h = new Date().getHours(), past = cur < NOW, A = duty(cur);
+  $('[data-screen=list]').innerHTML = `
+    <div class="intro">
+      <h2>${h < 12 ? 'Өглөөний мэнд' : h < 18 ? 'Өдрийн мэнд' : 'Оройн мэнд'}, Хэрэглэгч</h2>
+      <p>${left ? `Өнөөдөр ${left} зүйл үлдсэн байна.` : 'Өнөөдрийнхөө бүгдийг дуусгасан байна.'}</p>
+      <span class="bar"><i style="width:${100 * (t.length - left) / t.length}%"></i></span>
+    </div>
+    <section class="card wk">
+      <div class="m"><button class="ib" data-day="${addD(cur, -7)}" aria-label="Өмнөх долоо хоног"><svg><use href="#chr"/></svg></button><b>${day(cur).getFullYear()} оны ${day(cur).getMonth() + 1}-р сар</b><button class="ib" data-day="${addD(cur, 7)}" aria-label="Дараагийн долоо хоног"><svg><use href="#chr"/></svg></button></div>
+      <div class="d">${WD.map((w, i) => { const d = addD(mon, i); return `<button class="${d === cur ? 'on ' : ''}${d === NOW ? 'now ' : ''}${tasks(d).length ? d >= NOW && tasks(d).some(x => !x.on) ? 'has' : 'has dn' : ''}" data-day="${d}"${d === cur ? ' aria-current="date"' : ''}><small>${w}</small>${day(d).getDate()}</button>`; }).join('')}</div>
+    </section>
+    <h2 class="lbl">${cur === NOW ? 'Өнөөдрийн даалгавар' : dayN(cur)}<small>${past ? A.length + ' дууссан' : 'Автоматаар оногдсон'}</small></h2>
+    ${group(A, past ? 'Энэ өдөр дуусгасан даалгавар алга.' : 'Энэ өдөр оногдсон даалгавар алга.')}
+    <h2 class="lbl">Миний зорилго${past ? '' : '<button data-sheet="goal">+ Нэмэх</button>'}</h2>
+    ${group(mine(cur), 'Энэ өдөр зорилго тавиагүй байна.')}`;
+  $('#left').textContent = left;
+  $('#left').hidden = !left;
+}
+/* дахин зурсны дараа фокусыг буцааж тавина */
+const redraw = sel => { drawList(); $(sel)?.focus({ preventScroll: true }); };
+const toggle = k => { done.has(k) ? done.delete(k) : done.add(k); redraw(`[data-done="${CSS.escape(k)}"]`); };
+drawList();
 
 /* ---------- доод цонх ---------- */
 const btn = (t, c = 'btn o') => `<button class="${c}">${t}</button>`;
@@ -234,6 +323,17 @@ const line = (i, t) => `<button class="row"><span class="mi"><svg><use href="#${
 const SHEET = {
   plus: () => head('Чат') + `<div class="card">${line('chat', 'Шинэ чат')}${line('grp', 'Групп чат')}</div>`,
   out: () => head('Гарах') + `<div class="two"><button class="btn o" data-close>Болих</button>${btn('Гарах', 'btn bad')}</div>`,
+  goal: () => head('Зорилго нэмэх') + `<form class="stack" id="goalf"><input class="fi" id="tn" maxlength="120" placeholder="Жишээ: 30 минут ном унших" aria-label="Зорилго" autocomplete="off" required><button class="btn">Нэмэх</button></form>`,
+  task: k => {
+    const x = tasks(cur).find(x => x.k === k), old = x.d < NOW;
+    return head(esc(x.t), old ? '<span class="pill g">Дууссан</span>' : '') + `<p>${dayN(x.d)}${x.h ? ', ' + x.h : ''} · ${x.mine ? 'Миний зорилго' : 'Автоматаар оногдсон даалгавар'}${old ? '<br>Өнгөрсөн өдрийн бүртгэлийг зөвхөн харна.' : ''}</p><div class="stack">${old ? '' : `<button class="btn" data-done="${k}">${x.on ? 'Дуусаагүй болгох' : 'Дууссан гэж тэмдэглэх'}</button>`}${x.mine ? `<button class="btn bad" data-drop="${x.id}">Устгах</button>` : '<button class="btn o" data-close>Хаах</button>'}</div>`;
+  },
+  map: k => {
+    const m = CITY[k];
+    if (k === 'haus') return head(m.n, `<span class="pill g">${FREE.length} сул</span>`) + `<div class="plan"><div class="g">${plan()}</div><div class="lgd"><span style="--c:var(--free)">сул</span><span style="--c:var(--sold)">зарагдсан</span><span style="--c:var(--mine)">таных</span></div></div>` + btn('Байр авах', 'btn');
+    if (k === 'town') return head(m.n) + '<p>Таунхаус бүгд зарагдсан. Авах хүсэлтээ үлдээж болно.</p><div class="stack">' + btn('Үнэ тооцоолох', 'btn') + btn('Борлуулагчаас асуух') + '</div>';
+    return head(m.n) + `<div class="card kinds">${m.kinds.map(([t, p]) => { const [f, a] = count(k, p); return `<div class="row"><span class="t"><b>${t}</b></span><span class="pill g">${f} / ${a} сул</span></div>`; }).join('')}</div><div class="stack">${btn('Байр авах', 'btn')}<div class="two">${btn('Чатлах')}${btn('Үзлэг товлох')}</div></div>`;
+  },
   unit: n => {
     const s = state(+n), h = head('Сингл хаус №' + n, `<span class="pill ${NAME[s][1]}">${NAME[s][0]}</span>`);
     if (s === 'mine') return h + btn('Дэлгэрэнгүй', 'btn');
@@ -244,11 +344,11 @@ const SHEET = {
 const outside = () => $$('#app > :not(#scrim):not(#toast)');
 let last;
 function open_(html) {
-  last = document.activeElement;
+  if ($('#scrim').hidden) last = document.activeElement;
   $('#sheet').innerHTML = html;
   $('#scrim').hidden = false;
   outside().forEach(e => e.inert = true);
-  $('#sheet button').focus({ preventScroll: true });
+  $('#sheet input, #sheet button').focus({ preventScroll: true });
 }
 function close_() {
   if ($('#scrim').hidden) return;
@@ -270,7 +370,18 @@ document.addEventListener('click', e => {
   if (e.target.id === 'scrim') return close_();
   const b = e.target.closest('button');
   if (!b || b.closest('form')) return;
-  const { tab, sheet, u } = b.dataset;
+  const { tab, sheet, u, map, day, task, done: k, drop } = b.dataset;
+  if (day) { cur = day; return redraw(`[data-day="${day}"]`); }
+  if (task) return open_(SHEET.task(task));
+  if (k) { close_(); return toggle(k); }
+  if (drop) { goals = goals.filter(g => g.id !== +drop); close_(); drawList(); return toast('Зорилгыг устгалаа.'); }
+  if (map) return open_(SHEET.map(map));
+  if (b.id === 'sale') {
+    const on = $('[data-screen=city]').classList.toggle('all');
+    b.setAttribute('aria-pressed', on);
+    b.textContent = on ? 'Зөвхөн өөрийнхийг харах' : 'Сул нэгж харах';
+    return;
+  }
   if (tab) return show(tab);
   if (u) return open_(SHEET.unit(u));
   if (sheet) return open_(SHEET[sheet]());
@@ -278,6 +389,17 @@ document.addEventListener('click', e => {
   if (!('close' in b.dataset)) toast('Загварын жишээнд энэ хэсэг ороогүй.');
 });
 document.addEventListener('keydown', e => e.key === 'Escape' && close_());
+
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'goalf') return;
+  e.preventDefault();
+  const t = $('#tn').value.trim();
+  if (!t) return;
+  goals.push({ id: Math.max(0, ...goals.map(g => g.id)) + 1, t, d: cur });
+  close_();
+  drawList();
+  toast('Зорилго нэмлээ.');
+});
 
 $('#q').addEventListener('input', e => {
   const q = e.target.value.trim().toLowerCase();
@@ -302,7 +424,7 @@ $('#composer').addEventListener('submit', e => {
   $('#mt').value = '';
 });
 
-show(['chat', 'talk', 'me'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
+show(['chat', 'talk', 'list', 'city', 'me'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 </script>
 </body>
 </html>
