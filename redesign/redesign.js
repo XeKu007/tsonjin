@@ -128,7 +128,7 @@ F.buy = f => {
 
 /* ===== Профайл ===== */
 const _me = T.me[3];
-T.me[3] = () => `<section class="pt"><button class="avb" data-go="prof" aria-label="Хувийн мэдээлэл засах">${mava()}<i>${lu('pencil')}</i></button><h2>${esc(full())}</h2><p>${esc(S.me.m)}</p></section><dl class="card sts"><div><dt>Гэрээ А-101</dt><dd>№ЖИШЭЭ-1</dd></div><div><dt>Гэрчилгээ</dt><dd class="y">Шилжүүлээгүй</dd></div><div><dt>Барилгын явц</dt><dd class="g">62%</dd></div></dl>` +
+T.me[3] = () => `<section class="ppt"><button class="avb" data-go="prof" aria-label="Хувийн мэдээлэл засах">${mava()}<i>${lu('pencil')}</i></button><h2>${esc(full())}</h2><p>${esc(S.me.m)}</p></section><dl class="card sts"><div><dt>Гэрээ А-101</dt><dd>№ЖИШЭЭ-1</dd></div><div><dt>Гэрчилгээ</dt><dd class="y">Шилжүүлээгүй</dd></div><div><dt>Барилгын явц</dt><dd class="g">62%</dd></div></dl>` +
   _me().replace(/^<button class="card hero.*?<\/button>/s, '');
 
 /* ===== толгойн «Зочин горим», нэвтрэх дэлгэц ===== */

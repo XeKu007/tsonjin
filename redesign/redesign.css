@@ -183,11 +183,11 @@ nav .bdg.y{background:var(--gold);color:var(--on-ac)}
 .ut>.btn{margin-top:14px}
 
 /* ===== Профайл ===== */
-.pt{display:grid;justify-items:center;padding:14px 0 18px;text-align:center}
-.pt .pav{width:108px;height:108px;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--ac)}
-.pt .avb>i{background:var(--elev)}
-.pt h2{margin-top:14px;font-size:22px;line-height:28px;letter-spacing:-.01em}
-.pt p{color:var(--mut);font-size:14px}
+.ppt{display:grid;justify-items:center;padding:14px 0 18px;text-align:center}
+.ppt .pav{width:108px;height:108px;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--ac)}
+.ppt .avb>i{background:var(--elev)}
+.ppt h2{margin-top:14px;font-size:22px;line-height:28px;letter-spacing:-.01em}
+.ppt p{color:var(--mut);font-size:14px}
 .sts{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 0}
 .sts div{padding:0 8px;text-align:center}
 .sts div+div{border-left:1px solid var(--line)}
